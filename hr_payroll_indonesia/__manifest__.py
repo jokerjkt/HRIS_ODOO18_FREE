@@ -103,13 +103,7 @@ Fitur utama:
         # Dashboard Admin
         'views/dashboard_views.xml',
         'views/hr_loan_views.xml',
-        # Menu (references all actions above)
-        'views/menu_views.xml',
-        # Security (ACL for TransientModel — loaded after Python models)
-        'security/hr_payroll_security.xml',
-        # PWA
-        'views/pwa_views.xml',
-        # Phase 6: E-Filing DJP
+        # Phase 6: E-Filing DJP (must be before menu which references them)
         'views/hr_ebupot_views.xml',
         'views/hr_spt_tahunan_views.xml',
         # Phase 7: API BPJS
@@ -117,6 +111,12 @@ Fitur utama:
         # Wizards (Phase 6-7) — loaded before bpjs_submission which references download_csv
         'wizard/hr_efiling_wizard_views.xml',
         'views/hr_bpjs_submission_views.xml',
+        # Menu (references all actions above)
+        'views/menu_views.xml',
+        # Security (ACL for TransientModel — loaded after Python models)
+        'security/hr_payroll_security.xml',
+        # PWA
+        'views/pwa_views.xml',
     ],
     'demo': [
         'data/hr_demo_data.xml',
