@@ -98,6 +98,8 @@ Fitur utama:
         'views/hr_my_dashboard_views.xml',
         # HR User Dashboard
         'views/hr_user_dashboard_views.xml',
+        # BPJS Submission actions (must be before dashboard which references them)
+        'views/hr_bpjs_submission_actions.xml',
         # Dashboard Admin
         'views/dashboard_views.xml',
         'views/hr_loan_views.xml',
