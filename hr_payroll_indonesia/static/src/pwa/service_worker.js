@@ -1,5 +1,5 @@
-// HRIS PWA Service Worker
-const CACHE_NAME = 'hris-absen-v1';
+// NusaHR PWA Service Worker
+const CACHE_NAME = 'nusahr-absen-v2';
 const STATIC_ASSETS = [
   '/hr_payroll_indonesia/static/src/pwa/manifest.json',
   '/hr_payroll_indonesia/static/description/icon.png',

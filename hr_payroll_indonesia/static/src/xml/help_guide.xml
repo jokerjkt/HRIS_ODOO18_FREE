@@ -2,20 +2,24 @@
 <templates xml:space="preserve">
 
     <t t-name="hr_payroll_indonesia.HelpGuide">
-        <div class="o_help_guide container-fluid" style="padding: 20px;">
-            <div class="row">
+        <div class="o_help_guide container-fluid" style="padding: 20px; background: var(--ng-content-bg, #f8fafc); min-height: 100%;">
+            <div class="row g-3">
                 <!-- Sidebar -->
                 <div class="col-md-3">
-                    <div class="card">
-                        <div class="card-header" style="background: #0a6ed1; color: white;">
-                            <h5 class="mb-0"><i class="fa fa-question-circle"/> Panduan Penggunaan</h5>
+                    <div class="card shadow-sm" style="border: 1px solid var(--ng-border-color, #e2e8f0); border-radius: 12px; overflow: hidden;">
+                        <div class="card-header" style="background: linear-gradient(135deg, #0f172a 0%, var(--ng-accent, #2563eb) 100%); color: #ffffff; padding: 14px 16px;">
+                            <h5 class="mb-0" style="font-weight: 700; color: #ffffff !important;">
+                                <i class="fa fa-book me-2" style="color: #ffffff !important;"/>Panduan NusaHR
+                            </h5>
+                            <small style="color: rgba(255,255,255,0.88) !important;">HRIS, PPh 21 TER, BPJS &amp; Nusa Suite</small>
                         </div>
                         <div class="list-group list-group-flush">
                             <t t-foreach="sections" t-as="section" t-key="section.id">
-                                <button class="list-group-item list-group-item-action d-flex align-items-center"
+                                <button type="button"
+                                        class="list-group-item list-group-item-action d-flex align-items-center"
                                         t-att-class="{'active': state.activeSection === section.id}"
                                         t-on-click="() => this.selectSection(section.id)">
-                                    <i t-attf-class="fa #{section.icon} mr-2" style="width: 20px;"/>
+                                    <i t-attf-class="fa #{section.icon} me-2" style="width: 20px;"/>
                                     <span t-esc="section.title"/>
                                 </button>
                             </t>
@@ -25,27 +29,39 @@
 
                 <!-- Content -->
                 <div class="col-md-9">
-                    <div class="card">
-                        <div class="card-header" style="background: #f8f9fa;">
-                            <h4 class="mb-0" t-esc="currentGuide.title"/>
+                    <div class="card shadow-sm" style="border: 1px solid var(--ng-border-color, #e2e8f0); border-radius: 12px; background: var(--ng-surface-bg, #ffffff);">
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"
+                             style="background: var(--ng-surface-subtle, #f1f5f9); border-bottom: 1px solid var(--ng-border-color, #e2e8f0); padding: 14px 18px;">
+                            <h4 class="mb-0" style="font-weight: 700; color: var(--ng-text-primary, #0f172a);" t-esc="currentGuide.title"/>
+                            <span t-if="currentGuide.regulasi"
+                                  class="badge rounded-pill"
+                                  style="background: rgba(37, 99, 235, 0.12); color: #1d4ed8; font-size: 11px; padding: 6px 12px;"
+                                  t-esc="currentGuide.regulasi"/>
                         </div>
-                        <div class="card-body">
-                            <!-- Setup, Karyawan, Payroll, dll (steps) -->
+                        <div class="card-body" style="padding: 20px;">
+                            <div t-if="currentGuide.note"
+                                 class="alert alert-light mb-3"
+                                 style="background: var(--ng-surface-subtle, #f8fafc); border: 1px solid var(--ng-border-color, #e2e8f0); border-left: 4px solid var(--ng-accent, #2563eb); color: var(--ng-text-primary, #0f172a);">
+                                <i class="fa fa-lightbulb-o me-2" style="color: var(--ng-accent, #2563eb);"/>
+                                <span t-esc="currentGuide.note"/>
+                            </div>
+
+                            <!-- Operational steps -->
                             <t t-if="currentGuide.steps">
-                                <ol style="font-size: 14px; line-height: 2;">
-                                    <t t-foreach="currentGuide.steps" t-as="step" t-key="step">
-                                        <li t-esc="step"/>
+                                <ol style="font-size: 14px; line-height: 1.9; padding-left: 20px; color: var(--ng-text-primary, #1e293b);">
+                                    <t t-foreach="currentGuide.steps" t-as="step" t-key="step_index">
+                                        <li class="mb-1" t-esc="step"/>
                                     </t>
                                 </ol>
                             </t>
 
-                            <!-- Role table -->
+                            <!-- Reference table (Integrasi / Role) -->
                             <t t-if="currentGuide.items">
-                                <table class="table table-bordered table-sm">
-                                    <thead style="background: #0a6ed1; color: white;">
+                                <table class="table table-bordered table-sm" style="font-size: 13.5px;">
+                                    <thead style="background: #0f172a; color: #ffffff;">
                                         <tr>
-                                            <th>Role</th>
-                                            <th>Hak Akses</th>
+                                            <th style="width: 32%;">Komponen / Role</th>
+                                            <th>Detail / Hak Akses</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -60,11 +76,11 @@
                             </t>
 
                             <!-- Info box -->
-                            <div class="alert alert-info mt-3" style="border-left: 4px solid #0a6ed1;">
-                                <strong><i class="fa fa-info-circle"/> Info:</strong>
-                                Untuk bantuan lebih lanjut, hubungi:
-                                <br/>📧 susilo.cdv@gmail.com
-                                <br/>🔗 linkedin.com/in/susilo-raden-68a19049
+                            <div class="alert alert-info mt-4 mb-0" style="border-left: 4px solid var(--ng-accent, #2563eb);">
+                                <strong><i class="fa fa-info-circle me-1"/> Dukungan NusaHR:</strong>
+                                Untuk aktivasi lisensi penuh NusaHR PRO, konsultasi PPh 21 TER / Coretax, atau add-on NusaBoard:
+                                <br/>📧 <a href="mailto:susilojkt@gmail.com">susilojkt@gmail.com</a>
+                                · Dokumen lengkap tersedia di <code>HELP.md</code> &amp; <code>SUMMARY.md</code>.
                             </div>
                         </div>
                     </div>

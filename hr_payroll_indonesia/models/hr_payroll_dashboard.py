@@ -10,7 +10,7 @@ from odoo import models, fields, api
 
 class HrPayrollDashboard(models.TransientModel):
     _name = 'hr.payroll.dashboard'
-    _description = 'Dashboard Payroll Indonesia'
+    _description = 'NusaHR Control Center'
 
     # ── Attendance Fields ────────────────────────────────────────────────────
     hadir_hari_ini = fields.Integer(
@@ -123,6 +123,28 @@ class HrPayrollDashboard(models.TransientModel):
     # ────────────────────────────────────────────────────────────────────────
     # Compute Methods
     # ────────────────────────────────────────────────────────────────────────
+
+    @api.depends()
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = 'NusaHR Control Center'
+
+    @api.model
+    def default_get(self, fields_list):
+        """Pastikan KPI langsung terhitung saat form dashboard dibuka tanpa record tersimpan."""
+        res = super().default_get(fields_list)
+        tmp = self.new(res)
+        tmp._compute_display_name()
+        tmp._compute_trial_info()
+        tmp._compute_attendance()
+        tmp._compute_leave()
+        tmp._compute_skills()
+        tmp._compute_expense()
+        tmp._compute_summary()
+        for fname in fields_list:
+            if fname in tmp._fields and fname not in ('id',):
+                res[fname] = tmp[fname]
+        return res
 
     @api.depends()
     def _compute_trial_info(self):

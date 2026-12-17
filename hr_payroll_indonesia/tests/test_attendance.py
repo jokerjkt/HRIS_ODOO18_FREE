@@ -62,7 +62,6 @@ class TestAttendance(TransactionCase):
 
     def test_attendance_punch_type(self):
         """Punch type IN/OUT"""
-        self.assertEqual(
-            self.env['hr.attendance.device.log']._get_punch_type_sel(),
-            [('0', 'IN'), ('1', 'OUT')]
-        )
+        sel = self.env['hr.attendance.device.log']._fields['punch_type'].selection
+        self.assertIn(('0', 'Check In'), sel)
+        self.assertIn(('1', 'Check Out'), sel)

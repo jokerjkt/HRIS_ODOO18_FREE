@@ -54,7 +54,7 @@
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>NPWP</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.npwp or 'Tidak Ada (tarif +20%)'"/></td>
+                                            <td>: <t t-esc="slip.employee_id.npwp or slip.employee_id.nik or 'Tidak Ada'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>Jabatan</strong></td>

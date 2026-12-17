@@ -5,6 +5,8 @@ BPJS Upload Wizard
 Wizard untuk generate CSV upload ke BPJS SPT Management.
 """
 import base64
+import calendar
+from datetime import date
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
@@ -41,9 +43,12 @@ class HrBpjsUploadWizard(models.TransientModel):
     def _get_payslip_lines(self):
         """Ambil data BPJS dari payslip."""
         self.ensure_one()
+        last_day = calendar.monthrange(self.period_year, self.period_month)[1]
+        start_dt = date(self.period_year, self.period_month, 1)
+        end_dt = date(self.period_year, self.period_month, last_day)
         domain = [
-            ('date_from.month', '=', self.period_month),
-            ('date_from.year', '=', self.period_year),
+            ('date_from', '>=', start_dt),
+            ('date_from', '<=', end_dt),
             ('state', 'in', ('computed', 'done')),
         ]
         if self.employee_ids:

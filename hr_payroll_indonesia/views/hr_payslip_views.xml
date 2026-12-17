@@ -193,15 +193,14 @@
                                 <page name="tab_pph21" string="PPh 21">
                                     <field name="pph21_ids" readonly="1">
                                         <list>
+                                            <field name="calculation_method" string="Metode"/>
+                                            <field name="ter_category" string="Kat. TER"/>
+                                            <field name="ter_rate" string="TER (%)"/>
                                             <field name="penghasilan_bruto" widget="monetary" string="Bruto Bulanan"/>
-                                            <field name="biaya_jabatan" widget="monetary" string="Biaya Jabatan"/>
+                                            <field name="premi_asuransi_comp" widget="monetary" string="Premi BPJS Perush" optional="show"/>
                                             <field name="ptkp_status"/>
-                                            <field name="ptkp_amount" widget="monetary" string="PTKP/tahun"/>
-                                            <field name="pkp_tahunan" widget="monetary" string="PKP/tahun"/>
-                                            <field name="pph21_bulanan" widget="monetary" string="PPh21/bulan"/>
-                                            <field name="npwp_has" string="Ada NPWP?"/>
-                                            <field name="pph21_surcharge" widget="monetary" string="Surcharge +20%"/>
-                                            <field name="pph21_final" widget="monetary" string="PPh21 Final"/>
+                                            <field name="pkp_tahunan" widget="monetary" string="PKP/tahun" optional="show"/>
+                                            <field name="pph21_final" widget="monetary" string="PPh 21 Bulan Ini"/>
                                         </list>
                                     </field>
 
@@ -329,6 +328,18 @@
                                         <field name="thr_amount" widget="monetary"
                                                invisible="not include_thr"/>
                                     </group>
+                                </page>
+
+                                <page name="tab_accounting" string="Akuntansi &amp; Jurnal GL">
+                                    <group string="Integrasi Jurnal Akuntansi">
+                                        <field name="journal_id"/>
+                                        <field name="move_id" readonly="1"/>
+                                    </group>
+                                    <div class="mt-2" invisible="not move_id">
+                                        <button name="action_open_move" type="object"
+                                                string="Buka Jurnal Akuntansi"
+                                                class="btn btn-outline-primary" icon="fa-book"/>
+                                    </div>
                                 </page>
                             </notebook>
                         </div>

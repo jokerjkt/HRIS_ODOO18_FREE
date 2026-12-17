@@ -27,7 +27,7 @@ class TestBpjsRates(TransactionCase):
         self.assertEqual(BPJS_KES_EMPLOYER_RATE, 0.04)
 
     def test_jp_max_wage(self):
-        self.assertEqual(JP_MAX_WAGE, 9_077_600)
+        self.assertEqual(JP_MAX_WAGE, 11_086_300)
 
     def test_kes_max_wage(self):
         self.assertEqual(BPJS_KES_MAX_WAGE, 12_000_000)

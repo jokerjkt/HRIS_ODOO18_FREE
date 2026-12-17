@@ -10,17 +10,16 @@
             <field name="name">hr.user.dashboard.form</field>
             <field name="model">hr.user.dashboard</field>
             <field name="arch" type="xml">
-                <form string="Dashboard HR" create="false" edit="false">
+                <form string="NusaHR Dashboard" create="false" edit="false">
                     <sheet>
                         <div class="l10n_id_dashboard">
 
                             <!-- Trial Banner — Expired -->
                             <div class="sapTrialBanner sapTrialBanner--danger" role="alert"
                                  invisible="not trial_expired">
-                                <strong>Masa Uji Coba Berakhir / Trial Expired</strong><br/>
-                                Fitur payroll terbatas (read-only). Hubungi vendor untuk lisensi.
-                                <br/>Email: susilo.cdv@gmail.com |
-                                LinkedIn: linkedin.com/in/susilo-raden-68a19049
+                                <strong>Masa Uji Coba NusaHR Berakhir / Trial Expired</strong><br/>
+                                Fitur payroll terbatas (read-only). Hubungi tim NusaHR untuk lisensi.
+                                <br/>Email: susilojkt@gmail.com
                             </div>
                             <!-- Trial Banner — Warning -->
                             <div class="sapTrialBanner sapTrialBanner--warning" role="alert"

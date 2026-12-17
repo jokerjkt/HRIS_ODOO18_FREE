@@ -177,6 +177,20 @@ class HrPayslip(models.Model):
         store=True,
     )
 
+    # ── Accounting Integration (NusaAccounting Sync) ──────────────────────────
+    journal_id = fields.Many2one(
+        'account.journal',
+        string='Jurnal Gaji',
+        domain="[('type', '=', 'general'), ('company_id', '=', company_id)]",
+        help='Jurnal umum untuk pencatatan akuntansi slip gaji (otomatis terhubung dengan NusaAccounting).',
+    )
+    move_id = fields.Many2one(
+        'account.move',
+        string='Jurnal Akuntansi',
+        readonly=True,
+        copy=False,
+    )
+
     # ── Bank Info (related dari employee) ─────────────────────────────────────
     bank_name = fields.Char(
         string='Nama Bank',
@@ -312,9 +326,12 @@ class HrPayslip(models.Model):
             bpjs_engine = self.env['hr.bpjs']
             bpjs_result = bpjs_engine.compute_for_payslip(slip, lines_dict)
 
-            # Feed BPJS employee deductions back into lines_dict for PPh 21
+            # Feed BPJS employee deductions & employer insurance premiums into lines_dict for PPh 21 (PMK 168/2023)
             lines_dict['IDN_BPJS_TK_JHT_EMP'] = bpjs_result.get('IDN_BPJS_TK_JHT_EMP', 0.0)
             lines_dict['IDN_BPJS_TK_JP_EMP'] = bpjs_result.get('IDN_BPJS_TK_JP_EMP', 0.0)
+            lines_dict['IDN_BPJS_TK_JKK'] = bpjs_result.get('IDN_BPJS_TK_JKK', 0.0)
+            lines_dict['IDN_BPJS_TK_JKM'] = bpjs_result.get('IDN_BPJS_TK_JKM', 0.0)
+            lines_dict['IDN_BPJS_KES_COMP'] = bpjs_result.get('IDN_BPJS_KES_COMP', 0.0)
 
             # 4. Compute PPh 21
             pph21_engine = self.env['hr.pph21']
@@ -396,22 +413,180 @@ class HrPayslip(models.Model):
             'hr_payroll_indonesia.action_report_bukti_potong'
         ).report_action(self)
 
+    def action_open_move(self):
+        """Buka jurnal akuntansi terkait slip gaji."""
+        self.ensure_one()
+        if not self.move_id:
+            return False
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Jurnal Slip Gaji',
+            'res_model': 'account.move',
+            'view_mode': 'form',
+            'res_id': self.move_id.id,
+        }
+
+    def _find_account(self, company, preferred_codes, fallback_types):
+        """Cari akun berdasarkan urutan kode COA NusaAccounting lalu fallback tipe akun."""
+        Account = self.env['account.account'].sudo()
+        for code in preferred_codes:
+            acc = Account.search([
+                ('company_ids', 'in', [company.id]),
+                ('code', '=', code),
+            ], limit=1) if 'company_ids' in Account._fields else Account.search([
+                ('company_id', '=', company.id),
+                ('code', '=', code),
+            ], limit=1)
+            if acc:
+                return acc
+        domain = [('account_type', 'in', fallback_types)]
+        if 'company_ids' in Account._fields:
+            domain.append(('company_ids', 'in', [company.id]))
+        else:
+            domain.append(('company_id', '=', company.id))
+        return Account.search(domain, limit=1)
+
+    def _create_accounting_move(self):
+        """Buat dan posting jurnal akuntansi slip gaji ke NusaAccounting / GL Odoo."""
+        self.ensure_one()
+        if self.move_id and self.move_id.state == 'posted':
+            return self.move_id
+        company = self.company_id or self.env.company
+        journal = self.journal_id or self.env['account.journal'].sudo().search([
+            ('type', '=', 'general'),
+            ('company_id', '=', company.id),
+        ], limit=1)
+        if not journal:
+            return False
+
+        # Resolve akun sesuai PSAK / COA NusaAccounting (dengan fallback aman)
+        acc_gaji = self._find_account(company, ['610001'], ['expense', 'expense_direct_cost'])
+        acc_tunj = self._find_account(company, ['610002'], ['expense', 'expense_direct_cost'])
+        acc_lembur = self._find_account(company, ['610003'], ['expense', 'expense_direct_cost'])
+        acc_thr = self._find_account(company, ['610005'], ['expense', 'expense_direct_cost'])
+        acc_bpjs_kes_exp = self._find_account(company, ['610007'], ['expense', 'expense_direct_cost'])
+        acc_bpjs_tk_exp = self._find_account(company, ['610008'], ['expense', 'expense_direct_cost'])
+
+        acc_hutang_gaji = self._find_account(company, ['211011'], ['liability_current', 'liability_payable'])
+        acc_hutang_pph21 = self._find_account(company, ['211007'], ['liability_current', 'liability_payable'])
+        acc_hutang_bpjs_kes = self._find_account(company, ['211023', '211017', '211011'], ['liability_current', 'liability_payable'])
+        acc_hutang_bpjs_tk = self._find_account(company, ['211024', '211017', '211011'], ['liability_current', 'liability_payable'])
+        acc_piutang_emp = self._find_account(company, ['113002', '211011'], ['asset_receivable', 'asset_current', 'liability_current'])
+
+        if not acc_gaji or not acc_hutang_gaji:
+            return False
+
+        bpjs_rec = self.bpjs_ids[:1]
+        bpjs_kes_comp = bpjs_rec.bpjs_kes_comp if bpjs_rec else 0.0
+        bpjs_kes_emp = bpjs_rec.bpjs_kes_emp if bpjs_rec else 0.0
+        bpjs_tk_comp = bpjs_rec.total_tk_comp if bpjs_rec else 0.0
+        bpjs_tk_emp = bpjs_rec.total_tk_emp if bpjs_rec else 0.0
+        thr_val = self.thr_amount if self.include_thr else 0.0
+        tunj_total = (self.tunjangan_tetap or 0.0) + (self.tunjangan_tidak_tetap or 0.0)
+
+        partner_id = self.employee_id.work_contact_id.id if self.employee_id.work_contact_id else False
+        lines = []
+
+        def add_line(account, label, debit=0.0, credit=0.0):
+            debit = round(debit, 2)
+            credit = round(credit, 2)
+            if debit == 0.0 and credit == 0.0:
+                return
+            if debit < 0:
+                credit += abs(debit)
+                debit = 0.0
+            if credit < 0:
+                debit += abs(credit)
+                credit = 0.0
+            vals = {
+                'name': label,
+                'account_id': account.id,
+                'debit': debit,
+                'credit': credit,
+            }
+            if partner_id:
+                vals['partner_id'] = partner_id
+            lines.append((0, 0, vals))
+
+        # Debit: Beban
+        add_line(acc_gaji, f'Gaji Pokok - {self.employee_id.name}', debit=self.gaji_pokok)
+        add_line(acc_tunj or acc_gaji, f'Tunjangan - {self.employee_id.name}', debit=tunj_total)
+        add_line(acc_lembur or acc_gaji, f'Lembur - {self.employee_id.name}', debit=self.overtime_total)
+        add_line(acc_thr or acc_gaji, f'THR - {self.employee_id.name}', debit=thr_val)
+        add_line(acc_bpjs_kes_exp or acc_gaji, f'Beban BPJS Kesehatan - {self.employee_id.name}', debit=bpjs_kes_comp)
+        add_line(acc_bpjs_tk_exp or acc_gaji, f'Beban BPJS TK - {self.employee_id.name}', debit=bpjs_tk_comp)
+
+        # Credit: Liabilitas & Potongan
+        add_line(acc_hutang_pph21 or acc_hutang_gaji, f'PPh 21 Terutang - {self.employee_id.name}', credit=self.pph21_amount)
+        add_line(acc_hutang_bpjs_kes or acc_hutang_gaji, f'Hutang BPJS Kesehatan - {self.employee_id.name}', credit=bpjs_kes_emp + bpjs_kes_comp)
+        add_line(acc_hutang_bpjs_tk or acc_hutang_gaji, f'Hutang BPJS TK - {self.employee_id.name}', credit=bpjs_tk_emp + bpjs_tk_comp)
+        if self.loan_amount:
+            add_line(acc_piutang_emp or acc_hutang_gaji, f'Potongan Pinjaman - {self.employee_id.name}', credit=self.loan_amount)
+        add_line(acc_hutang_gaji, f'Hutang Gaji Bersih - {self.employee_id.name}', credit=self.net_wage)
+
+        if not lines:
+            return False
+
+        # Pastikan selisih pembulatan kecil (<= 1 Rp) diseimbangkan ke Hutang Gaji
+        total_debit = sum(l[2]['debit'] for l in lines)
+        total_credit = sum(l[2]['credit'] for l in lines)
+        diff = round(total_debit - total_credit, 2)
+        if diff != 0.0 and abs(diff) <= 1.0:
+            for _, _, lvals in reversed(lines):
+                if lvals['account_id'] == acc_hutang_gaji.id:
+                    lvals['credit'] = round(lvals['credit'] + diff, 2)
+                    break
+
+        move_vals = {
+            'move_type': 'entry',
+            'date': self.date_to or fields.Date.today(),
+            'journal_id': journal.id,
+            'company_id': company.id,
+            'ref': f'{self.name} ({self.employee_id.name})',
+            'line_ids': lines,
+        }
+        # Kompatibel dengan aturan backdate NusaAccounting (id_accounting_core)
+        if 'backdate_reason' in self.env['account.move']._fields:
+            move_date = move_vals['date']
+            today_dt = fields.Date.context_today(self)
+            if move_date and (today_dt - move_date).days > 7:
+                move_vals['backdate_reason'] = f'Posting jurnal payroll NusaHR periode {self.date_from} s.d. {self.date_to} ({self.name})'
+        if self.move_id and self.move_id.state == 'draft':
+            self.move_id.line_ids.unlink()
+            self.move_id.write(move_vals)
+            move = self.move_id
+        else:
+            move = self.env['account.move'].sudo().create(move_vals)
+        move.action_post()
+        self.move_id = move.id
+        return move
+
     def action_confirm(self):
-        """Konfirmasi slip gaji."""
+        """Konfirmasi slip gaji dan posting jurnal akuntansi otomatis."""
         self._enforce_trial()
         for slip in self:
             if slip.state not in ('computed', 'draft'):
                 raise UserError('Slip gaji harus dihitung terlebih dahulu sebelum dikonfirmasi.')
+            if slip.state == 'draft':
+                slip.action_compute()
             slip.state = 'done'
+            slip._create_accounting_move()
 
     def action_cancel(self):
-        """Batalkan slip gaji."""
+        """Batalkan slip gaji dan jurnal terkait jika masih draft/posted."""
         for slip in self:
+            if slip.move_id:
+                if slip.move_id.state == 'posted':
+                    slip.move_id.sudo().button_draft()
+                if slip.move_id.state == 'draft':
+                    slip.move_id.sudo().button_cancel()
             slip.state = 'cancel'
 
     def action_reset_draft(self):
         """Reset ke draft."""
         for slip in self:
+            if slip.move_id and slip.move_id.state == 'posted':
+                slip.move_id.sudo().button_draft()
             slip.state = 'draft'
 
     # ────────────────────────────────────────────────────────────────────────

@@ -178,21 +178,21 @@ class HrAttendanceConnectorCsv(models.Model):
                 continue
 
             # Parse values
-            user_id = str(row.get(user_id_col, '')).strip()
+            user_id = str(normalized.get(user_id_col, '')).strip()
             if not user_id:
                 continue
 
-            dt_str = str(row.get(datetime_col, '')).strip()
+            dt_str = str(normalized.get(datetime_col, '')).strip()
             timestamp = self._parse_datetime(dt_str)
             if not timestamp:
                 continue
 
             # Status
-            status_str = str(row.get(status_col, '0')).strip().lower() if status_col else '0'
+            status_str = str(normalized.get(status_col, '0')).strip().lower() if status_col else '0'
             punch_type = self._map_status(status_str)
 
             # Verify mode
-            verify_str = str(row.get(verify_col, '1')).strip().lower() if verify_col else '1'
+            verify_str = str(normalized.get(verify_col, '1')).strip().lower() if verify_col else '1'
             verify_mode = self._map_verify(verify_str)
 
             # Raw data

@@ -1,9 +1,9 @@
-# Indonesian HR Payroll System — Odoo 18
+# NusaHR — Indonesian HR & Payroll System (Odoo 18)
 
-**Modul HR Payroll Indonesia untuk Odoo 18 Community**
-Integrated HR payroll solution for Indonesian companies.
+**NusaHR — Modul HR & Payroll Indonesia untuk Odoo 18 Community**
+Integrated HR & payroll solution for Indonesian companies (Nusa Suite Ecosystem).
 
-*Last updated: 2026-07-23 (Phase 7: Bug Fixes, Odoo 18 Compatibility)*
+*Last updated: 2026-12-17 (NusaHR Rebrand, PP 58/2023 TER, BPJS 2026, & Nusa Suite Sync)*
 
 ---
 
@@ -15,8 +15,8 @@ Complete HR payroll system built as a standalone module for Odoo 18 Community (n
 
 | # | Feature | Description |
 |---|---------|-------------|
-| 1 | **PPh 21** | Auto progressive tax 5%-35% (UU HPP No. 7/2021) |
-| 2 | **BPJS Ketenagakerjaan** | JKK, JKM, JHT, JP with risk-based rates |
+| 1 | **PPh 21 (TER & Psl 17)** | TER Kategori A/B/C (PP 58/2023) Jan–Nov + Rekonsiliasi Desember Pasal 17 (PMK 168/2023) |
+| 2 | **BPJS Ketenagakerjaan** | JKK, JKM, JHT, JP (cap 2026 Rp 11.086.300, konfigurasi dinamis) |
 | 3 | **BPJS Kesehatan** | 1% employee, 4% employer (cap Rp 12M) |
 | 4 | **Payslip** | Transaction number GJ.MM.YYYY/DDD/NNN, workflow draft→computed→done |
 | 5 | **Bulk Payslip** | Wizard to generate payslips for all employees at once |
@@ -47,7 +47,9 @@ Complete HR payroll system built as a standalone module for Odoo 18 Community (n
 | 30 | **SPT Tahunan** | Annual tax return data |
 | 31 | **E-Filing DJP** | Direct submission to DJP Online |
 | 32 | **BPJS Submission** | CSV export for BPJS portal upload |
-| 33 | **Unit Tests** | 42+ tests covering all modules |
+| 34 | **Pinjaman Karyawan** | Employee loans with auto-installment deduction (`hr.loan`) |
+| 35 | **Auto-Jurnal GL** | Auto-posting `account.move` ke Jurnal Umum Odoo Accounting |
+| 36 | **NusaBoard Sync (Opsional)** | Tab `NusaHR & Payroll` saat add-on berbayar NusaBoard terpasang |
 
 ---
 
@@ -94,14 +96,14 @@ docker-compose up -d
 1. Open browser: `http://localhost:8069`
 2. Login: `admin` / `admin`
 3. Go to **Apps** → **Update Apps List**
-4. Search "Indonesian HR Payroll"
+4. Search `"NusaHR"` (`hr_payroll_indonesia`)
 5. Click **Install**
 
 ### Option 2: Direct Installation
 
 #### 1. Copy module
 ```bash
-cp -r l10n_id_hr_payroll /path/to/odoo/addons/
+cp -r hr_payroll_indonesia /path/to/odoo/addons/
 ```
 
 #### 2. Restart Odoo
@@ -112,7 +114,7 @@ cp -r l10n_id_hr_payroll /path/to/odoo/addons/
 #### 3. Install module
 1. Open browser: `http://localhost:8069`
 2. Go to **Apps** → **Update Apps List**
-3. Search "Indonesian HR Payroll"
+3. Search `"NusaHR"` (`hr_payroll_indonesia`)
 4. Click **Install**
 
 ### Option 3: Docker with docker-compose.yml
@@ -161,7 +163,7 @@ docker-compose up -d
 ### 1. Setup Karyawan
 
 1. Go to **Employees** → select employee
-2. Click **Indonesia HR** tab
+2. Click **NusaHR (Indonesia)** tab
 3. Fill in:
    - **NIK** (Nomor Induk Kependudukan)
    - **NPWP** (Nomor Pokok Wajib Pajak)
@@ -184,9 +186,9 @@ docker-compose up -d
 2. Click **New**
 3. Select employee and period
 4. Click **Hitung Gaji** (Compute Salary)
-5. PPh 21 & BPJS auto-calculated
-6. Review tabs: PPh 21 | BPJS | Lembur | THR
-7. Click **Konfirmasi** → Done
+5. PPh 21 (TER/Pasal 17) & BPJS auto-calculated
+6. Review tabs: PPh 21 | BPJS | Lembur | THR | Akuntansi (NusaAccounting)
+7. Click **Konfirmasi** → Done & Auto-post GL journal (`account.move`)
 
 ### 4. Bulk Payslip Generation
 
@@ -268,9 +270,10 @@ docker-compose up -d
 
 | Menu | Path | Description |
 |------|------|-------------|
-| Dashboard Saya | HR → Dashboard Saya | Personal employee dashboard |
-| Dashboard HR | HR → Dashboard HR | HR team dashboard |
-| Dashboard Admin | HR → Dashboard Admin | Admin dashboard with full stats |
+| NusaHR Saya | HR → NusaHR Saya | Personal employee dashboard |
+| NusaHR Dashboard | Dashboards → NusaHR Dashboard | HR team dashboard |
+| NusaHR Control Center | NusaHR → NusaHR Control Center | Admin dashboard with full stats |
+| Panduan NusaHR | HR → Panduan NusaHR | In-app operational guide |
 
 ### Payroll
 
@@ -334,8 +337,9 @@ docker-compose up -d
 
 | Regulation | Subject |
 |------------|---------|
+| PP No. 58/2023 | PPh 21 Effective Average Rates (TER A/B/C) |
 | UU HPP No. 7/2021 | Progressive PPh 21 rates |
-| PMK No. 168/PMK.010/2023 | PPh 21 withholding procedures |
+| PMK No. 168/PMK.010/2023 | PPh 21 withholding & Dec reconciliation |
 | PMK No. 101/PMK.010/2016 | PTKP table |
 | PP No. 44/2015 | BPJS TK — JKK & JKM |
 | PP No. 46/2015 | BPJS TK — JHT |
@@ -358,7 +362,6 @@ docker-compose up -d
 
 ## Contact
 
-- **Email**: susilo.cdv@gmail.com
-- **LinkedIn**: [Susilo Raden](https://www.linkedin.com/in/susilo-raden-68a19049)
-- **GitHub Free**: https://github.com/jokerjkt/HRIS_ODOO18_FREE
-- **GitHub Pro**: https://github.com/jokerjkt/HRIS_ODOO18
+- **Team**: NusaHR (Nusa Suite)
+- **Email**: susilojkt@gmail.com
+- **Help Guide**: See [HELP.md](HELP.md) or **Employees → Panduan NusaHR** in Odoo.

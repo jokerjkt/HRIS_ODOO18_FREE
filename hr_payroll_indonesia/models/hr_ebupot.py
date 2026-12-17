@@ -23,7 +23,7 @@ class HrEbupot(models.Model):
     name = fields.Char(string='No. Bukti Potong', readonly=True, copy=False)
     employee_id = fields.Many2one('hr.employee', string='Karyawan', required=True)
     npwp = fields.Char(string='NPWP', related='employee_id.npwp', store=True)
-    nik = fields.Char(string='NIK', related='employee_id.passport_id', store=True)
+    nik = fields.Char(string='NIK', related='employee_id.nik', store=True)
     year = fields.Integer(string='Tahun', required=True, default=lambda self: fields.Date.today().year)
     form_type = fields.Selection([
         ('1721A1', '1721-A1 (Karyawan Tetap)'),
@@ -96,7 +96,7 @@ class HrEbupot(models.Model):
 
     sequence_id = fields.Many2one('ir.sequence', string='Sequence')
 
-    @api.model
+    @api.model_create_multi
     def create(self, vals_list):
         self._enforce_trial()
         for vals in vals_list:
@@ -107,33 +107,46 @@ class HrEbupot(models.Model):
         return super().create(vals_list)
 
     def action_compute_from_payslip(self):
-        """Pull data dari hr.pph21 payslip terkait."""
+        """Pull dan agregasi data PPh 21 dari seluruh payslip dalam tahun pajak."""
         for rec in self:
-            pph21 = self.env['hr.pph21'].search([
+            pph21_records = self.env['hr.pph21'].search([
                 ('employee_id', '=', rec.employee_id.id),
                 ('period_year', '=', rec.year),
-            ], order='period_year desc, period_month desc')
-            if not pph21:
+                ('payslip_id.state', '!=', 'cancel'),
+            ], order='period_month asc')
+            if not pph21_records:
                 raise UserError(f'Tidak ada data PPh 21 untuk {rec.employee_id.name} tahun {rec.year}')
 
-            pph_agg = pph21[0]
+            pph_latest = pph21_records[-1]
+            months = max(len(pph21_records), 1)
+            bruto_total = sum(pph21_records.mapped('penghasilan_bruto'))
+            biaya_jabatan_total = min(bruto_total * 0.05, 500_000 * min(months, 12), 6_000_000)
+            jht_total = sum(pph21_records.mapped('bpjs_tk_jht_emp'))
+            jp_total = sum(pph21_records.mapped('bpjs_tk_jp_emp'))
+            neto_total = max(bruto_total - biaya_jabatan_total - jht_total - jp_total, 0.0)
+            pkp_total = (max(neto_total - (pph_latest.ptkp_amount or 54_000_000), 0.0) // 1000) * 1000
+            from .hr_pph21 import hitung_pph21_progresif
+            pph21_setahun = pph_latest.pph21_tahunan if pph_latest.is_december_adj else hitung_pph21_progresif(pkp_total)
+            pph21_dipotong = sum(pph21_records.mapped('pph21_final'))
+
             rec.write({
-                'ptkp_status': pph_agg.ptkp_status,
-                'ptkp_amount': pph_agg.ptkp_amount,
-                'gaji_pokok': pph_agg.gaji_pokok,
-                'tunjangan_tetap': pph_agg.tunjangan_tetap,
-                'tunjangan_lain': pph_agg.tunjangan_lain,
-                'bonus_thr': pph_agg.bonus_thr,
-                'penghasilan_bruto': pph_agg.penghasilan_bruto_tahunan,
-                'biaya_jabatan': pph_agg.biaya_jabatan * 12,
-                'bpjs_tk_jht': pph_agg.bpjs_tk_jht_emp * 12,
-                'bpjs_tk_jp': pph_agg.bpjs_tk_jp_emp * 12,
-                'penghasilan_neto': pph_agg.penghasilan_neto,
-                'pkp': pph_agg.pkp_tahunan,
-                'pph21_gaji': pph_agg.pph21_tahunan,
-                'pph21_bonus_thr': pph_agg.pph21_bonus_thr,
-                'pph21_total': pph_agg.pph21_tahunan + pph_agg.pph21_bonus_thr,
-                'pph21_dipotong': sum(pph21.mapped('pph21_final')),
+                'ptkp_status': pph_latest.ptkp_status,
+                'ptkp_amount': pph_latest.ptkp_amount,
+                'gaji_pokok': sum(pph21_records.mapped('gaji_pokok')),
+                'tunjangan_tetap': sum(pph21_records.mapped('tunjangan_tetap')),
+                'tunjangan_lain': sum(pph21_records.mapped('tunjangan_lain')),
+                'bonus_thr': sum(pph21_records.mapped('bonus_thr')),
+                'penghasilan_bruto': bruto_total,
+                'biaya_jabatan': biaya_jabatan_total,
+                'bpjs_tk_jht': jht_total,
+                'bpjs_tk_jp': jp_total,
+                'penghasilan_neto': neto_total,
+                'pkp': pkp_total,
+                'pph21_gaji': pph21_setahun,
+                'pph21_bonus_thr': sum(pph21_records.mapped('pph21_bonus_thr')),
+                'pph21_total': pph21_setahun,
+                'pph21_dipotong': pph21_dipotong,
+                'pph21_kurang_bayar': pph21_setahun - pph21_dipotong,
                 'nama_penandatangan': rec.employee_id.company_id.name or '',
             })
 
@@ -151,34 +164,37 @@ class HrEbupot(models.Model):
                 'state': 'exported',
             })
 
-    def _build_bppu_xml(self, rec):
-        """Build XML BPPU sesuai format Coretax DJP."""
-        root = ET.Element('Root')
-        root.set('xmlns', 'http://www.pajak.go.id/coretax')
-
+    def _append_bppu_element(self, root, rec):
+        """Tambahkan elemen BPPU Coretax (PPh 21 KAP 411121-100) ke XML root."""
         bppu = ET.SubElement(root, 'BPPU')
 
         def add(parent, tag, value):
             el = ET.SubElement(parent, tag)
             el.text = str(value) if value is not None else ''
 
-        npwp_pemotong = self._format_npwp(rec.employee_id.company_id.npwp or '')
-        npwp_penerima = self._format_npwp(rec.npwp or '')
+        comp = rec.employee_id.company_id
+        comp_npwp_raw = getattr(comp, 'npwp', False) or comp.vat or ''
+        npwp_pemotong = self._format_npwp(comp_npwp_raw)
+        npwp_penerima = self._format_npwp(rec.npwp or rec.nik or '')
+        eff_rate = round((rec.pph21_total / rec.penghasilan_bruto) * 100, 2) if rec.penghasilan_bruto > 0 else 0
 
         add(bppu, 'NPWP_PEMOTONG', npwp_pemotong)
-        add(bppu, 'NAMA_PEMOTONG', rec.employee_id.company_id.name or '')
+        add(bppu, 'NAMA_PEMOTONG', comp.name or '')
         add(bppu, 'NITKU_PEMOTONG', rec.nitku_pemotong or '')
-        add(bppu, 'MPWP', npwp_penerima)
+        add(bppu, 'NPWP_PENERIMA', npwp_penerima)
+        add(bppu, 'NIK_PENERIMA', rec.nik or '')
         add(bppu, 'NAMA_PENERIMA', rec.employee_id.name or '')
         add(bppu, 'NITKU_PENERIMA', rec.nitku_penerima or '')
         add(bppu, 'MASA_PAJAK', f'{rec.tanggal_pemotongan.month:02d}')
         add(bppu, 'TAHUN_PAJAK', str(rec.year))
-        add(bppu, 'KODE_PAJAK', '411128')
+        add(bppu, 'KODE_PAJAK', '411121')
+        add(bppu, 'KJS', '100')
+        add(bppu, 'JENIS_FORMULIR', rec.form_type or '1721A1')
         add(bppu, 'SIFAT_PPH', rec.sifat_pph or 'Tanpa Fasilitas')
         add(bppu, 'STATUS_BUPOT', rec.status_bupot or 'Normal')
-        add(bppu, 'DPP', rec.pkp)
-        add(bppu, 'TARIF', 5)
-        add(bppu, 'PPH_DIPOTONG', rec.pph21_total)
+        add(bppu, 'DPP', round(rec.pkp))
+        add(bppu, 'TARIF', eff_rate)
+        add(bppu, 'PPH_DIPOTONG', round(rec.pph21_total))
         add(bppu, 'KODE_DOK_REFERENSI', rec.kode_dok_referensi or '01')
         add(bppu, 'NOMOR_DOK_REFERENSI', rec.nomor_dok_referensi or '')
         add(bppu, 'TANGGAL_DOK_REFERENSI',
@@ -186,7 +202,13 @@ class HrEbupot(models.Model):
         add(bppu, 'TANGGAL_PEMOTONGAN', rec.tanggal_pemotongan.isoformat())
         add(bppu, 'NAMA_PENANDATANGAN', rec.nama_penandatangan or '')
         add(bppu, 'TANGGAL_TTD', rec.tanggal_ttd.isoformat() if rec.tanggal_ttd else '')
+        return bppu
 
+    def _build_bppu_xml(self, rec):
+        """Build XML BPPU sesuai format Coretax DJP."""
+        root = ET.Element('Root')
+        root.set('xmlns', 'http://www.pajak.go.id/coretax')
+        self._append_bppu_element(root, rec)
         xml_str = ET.tostring(root, encoding='unicode', xml_declaration=False)
         dom = minidom.parseString(xml_str)
         return dom.toprettyxml(indent='  ', encoding=None)
@@ -247,12 +269,15 @@ class HrEbupot(models.Model):
     <NPWP_PEMOTONG>1234567890123456</NPWP_PEMOTONG>
     <NAMA_PEMOTONG>Nama Perusahaan</NAMA_PEMOTONG>
     <NITKU_PEMOTONG></NITKU_PEMOTONG>
-    <MPWP>1234567890123456</MPWP>
+    <NPWP_PENERIMA>1234567890123456</NPWP_PENERIMA>
+    <NIK_PENERIMA>1234567890123456</NIK_PENERIMA>
     <NAMA_PENERIMA>Nama Karyawan</NAMA_PENERIMA>
     <NITKU_PENERIMA></NITKU_PENERIMA>
     <MASA_PAJAK>12</MASA_PAJAK>
     <TAHUN_PAJAK>2026</TAHUN_PAJAK>
-    <KODE_PAJAK>411128</KODE_PAJAK>
+    <KODE_PAJAK>411121</KODE_PAJAK>
+    <KJS>100</KJS>
+    <JENIS_FORMULIR>1721A1</JENIS_FORMULIR>
     <SIFAT_PPH>Tanpa Fasilitas</SIFAT_PPH>
     <STATUS_BUPOT>Normal</STATUS_BUPOT>
     <DPP>50000000</DPP>
@@ -289,8 +314,8 @@ class HrEbupot(models.Model):
             if not config:
                 raise UserError(
                     'Konfigurasi DJP API belum diatur.\n'
-                    'Silakan hubungi vendor untuk aktivasi e-Filing.\n'
-                    '📧 susilo.cdv@gmail.com'
+                    'Silakan hubungi Support NusaHR untuk aktivasi e-Filing.\n'
+                    '📧 susilojkt@gmail.com'
                 )
             rec.submission_date = fields.Datetime.now()
             rec.state = 'submitted'
@@ -305,41 +330,9 @@ class HrEbupot(models.Model):
         root.set('xmlns', 'http://www.pajak.go.id/coretax')
 
         for rec in ebupots:
-            if rec.pph21_total <= 0:
+            if rec.pph21_total <= 0 or not rec.tanggal_pemotongan:
                 continue
-            if not rec.tanggal_pemotongan:
-                continue
-
-            bppu = ET.SubElement(root, 'BPPU')
-
-            def add(parent, tag, value):
-                el = ET.SubElement(parent, tag)
-                el.text = str(value) if value is not None else ''
-
-            npwp_pemotong = self._format_npwp(rec.employee_id.company_id.npwp or '')
-            npwp_penerima = self._format_npwp(rec.npwp or '')
-
-            add(bppu, 'NPWP_PEMOTONG', npwp_pemotong)
-            add(bppu, 'NAMA_PEMOTONG', rec.employee_id.company_id.name or '')
-            add(bppu, 'NITKU_PEMOTONG', rec.nitku_pemotong or '')
-            add(bppu, 'MPWP', npwp_penerima)
-            add(bppu, 'NAMA_PENERIMA', rec.employee_id.name or '')
-            add(bppu, 'NITKU_PENERIMA', rec.nitku_penerima or '')
-            add(bppu, 'MASA_PAJAK', f'{rec.tanggal_pemotongan.month:02d}')
-            add(bppu, 'TAHUN_PAJAK', str(rec.year))
-            add(bppu, 'KODE_PAJAK', '411128')
-            add(bppu, 'SIFAT_PPH', rec.sifat_pph or 'Tanpa Fasilitas')
-            add(bppu, 'STATUS_BUPOT', rec.status_bupot or 'Normal')
-            add(bppu, 'DPP', rec.pkp)
-            add(bppu, 'TARIF', 5)
-            add(bppu, 'PPH_DIPOTONG', rec.pph21_total)
-            add(bppu, 'KODE_DOK_REFERENSI', rec.kode_dok_referensi or '01')
-            add(bppu, 'NOMOR_DOK_REFERENSI', rec.nomor_dok_referensi or '')
-            add(bppu, 'TANGGAL_DOK_REFERENSI',
-                rec.tanggal_dok_referensi.isoformat() if rec.tanggal_dok_referensi else '')
-            add(bppu, 'TANGGAL_PEMOTONGAN', rec.tanggal_pemotongan.isoformat())
-            add(bppu, 'NAMA_PENANDATANGAN', rec.nama_penandatangan or '')
-            add(bppu, 'TANGGAL_TTD', rec.tanggal_ttd.isoformat() if rec.tanggal_ttd else '')
+            self._append_bppu_element(root, rec)
 
         xml_str = ET.tostring(root, encoding='unicode', xml_declaration=False)
         dom = minidom.parseString(xml_str)

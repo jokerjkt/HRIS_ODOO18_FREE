@@ -29,40 +29,40 @@ class HrBpjsRate(models.Model):
         required=True,
     )
     jkk_rate = fields.Float(
-        string='Tarif JKK (%)',
+        string='Tarif JKK',
         required=True,
-        default=0.24,
-        help='Persentase iuran Jaminan Kecelakaan Kerja',
+        default=0.0024,
+        help='Persentase iuran Jaminan Kecelakaan Kerja (desimal, mis. 0.0024 = 0.24%)',
     )
     jkm_rate = fields.Float(
-        string='Tarif JKM (%)',
+        string='Tarif JKM',
         required=True,
-        default=0.30,
-        help='Persentase iuran Jaminan Kematian',
+        default=0.0030,
+        help='Persentase iuran Jaminan Kematian (desimal, mis. 0.0030 = 0.30%)',
     )
     jht_rate_employer = fields.Float(
-        string='JHT Perusahaan (%)',
+        string='JHT Perusahaan',
         required=True,
-        default=3.70,
-        help='Persentase iuran JHT pihak perusahaan',
+        default=0.0370,
+        help='Persentase iuran JHT pihak perusahaan (desimal, mis. 0.0370 = 3.70%)',
     )
     jht_rate_employee = fields.Float(
-        string='JHT Karyawan (%)',
+        string='JHT Karyawan',
         required=True,
-        default=2.00,
-        help='Persentase iuran JHT pihak karyawan',
+        default=0.0200,
+        help='Persentase iuran JHT pihak karyawan (desimal, mis. 0.0200 = 2.00%)',
     )
     jp_rate_employer = fields.Float(
-        string='JP Perusahaan (%)',
+        string='JP Perusahaan',
         required=True,
-        default=2.00,
-        help='Persentase iuran JP pihak perusahaan',
+        default=0.0200,
+        help='Persentase iuran JP pihak perusahaan (desimal, mis. 0.0200 = 2.00%)',
     )
     jp_rate_employee = fields.Float(
-        string='JP Karyawan (%)',
+        string='JP Karyawan',
         required=True,
-        default=1.00,
-        help='Persentase iuran JP pihak karyawan',
+        default=0.0100,
+        help='Persentase iuran JP pihak karyawan (desimal, mis. 0.0100 = 1.00%)',
     )
     description = fields.Text(
         string='Deskripsi',

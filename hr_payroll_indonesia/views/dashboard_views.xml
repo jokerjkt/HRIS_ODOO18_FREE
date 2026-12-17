@@ -10,14 +10,14 @@
             <field name="name">hr.payroll.dashboard.form</field>
             <field name="model">hr.payroll.dashboard</field>
             <field name="arch" type="xml">
-                <form string="Dashboard Payroll Indonesia" create="false" edit="false">
+                <form string="NusaHR Control Center" create="false" edit="false">
                     <sheet>
                         <div class="l10n_id_dashboard">
                             <div class="sapPageHeader">
                                 <h1 class="sapPageHeader__title">
-                                    <span>Dashboard Payroll Indonesia</span>
+                                    <span>NusaHR Control Center</span>
                                 </h1>
-                                <p class="sapPageHeader__subtitle">Ringkasan Absensi, Cuti, Payroll, Expense &amp; Skill</p>
+                                <p class="sapPageHeader__subtitle">NusaHR — Ringkasan Absensi, Cuti, Payroll, Pajak &amp; BPJS</p>
                             </div>
 
                             <!-- Trial Banners -->
@@ -25,19 +25,18 @@
                                  invisible="not trial_expired">
                                 <i class="fa fa-exclamation-circle"/>
                                 <div>
-                                    <strong>Masa Uji Coba Berakhir / Trial Expired</strong><br/>
-                                    Fitur payroll terbatas (read-only). Hubungi vendor untuk lisensi penuh.<br/>
-                                    Email: susilo.cdv@gmail.com |
-                                    LinkedIn: linkedin.com/in/susilo-raden-68a19049
+                                    <strong>Masa Uji Coba NusaHR Berakhir / Trial Expired</strong><br/>
+                                    Fitur payroll terbatas (read-only). Hubungi tim NusaHR untuk lisensi penuh.<br/>
+                                    Email: susilojkt@gmail.com
                                 </div>
                             </div>
                             <div class="sapTrialBanner sapTrialBanner--warning" role="alert"
                                  invisible="trial_expired or trial_days_left >= 3">
                                 <i class="fa fa-exclamation-triangle"/>
                                 <div>
-                                    <strong>Sisa masa uji coba: </strong>
+                                    <strong>Sisa masa uji coba NusaHR: </strong>
                                     <field name="trial_days_left" readonly="1" nolabel="1"/> hari
-                                    — Hubungi vendor untuk lisensi penuh.
+                                    — Hubungi tim NusaHR (susilojkt@gmail.com) untuk lisensi penuh.
                                 </div>
                             </div>
 
@@ -346,13 +345,13 @@
              ================================================================ -->
 
         <record id="action_indonesia_hr_dashboard" model="ir.actions.act_window">
-            <field name="name">Dashboard</field>
+            <field name="name">NusaHR Control Center</field>
             <field name="res_model">hr.payroll.dashboard</field>
             <field name="view_mode">form</field>
             <field name="views" eval="[(ref('view_indonesia_hr_dashboard_form'), 'form')]"/>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Selamat Datang di Dashboard Payroll Indonesia!
+                    Selamat Datang di NusaHR Control Center!
                 </p>
             </field>
         </record>

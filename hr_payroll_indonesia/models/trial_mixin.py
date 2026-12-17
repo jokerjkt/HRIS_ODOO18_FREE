@@ -19,14 +19,13 @@ TRIAL_DAYS = 5
 _DEFAULT_SECRET = 'a]3$x7K!mP2vQ9wR!z#L'
 
 TRIAL_EXPIRED_MSG = (
-    '⚠️ Masa uji coba modul HR Payroll Indonesia sudah berakhir.\n'
-    'Trial period for Indonesian HR Payroll module has expired.\n\n'
+    '⚠️ Masa uji coba modul NusaHR sudah berakhir.\n'
+    'Trial period for NusaHR module has expired.\n\n'
     f'Fitur terbatas selama {TRIAL_DAYS} hari sejak instalasi.\n'
     f'Features are limited for {TRIAL_DAYS} days from installation.\n\n'
-    'Untuk lisensi penuh, silakan hubungi:\n'
-    'For full license, please contact:\n'
-    '📧 Email: susilo.cdv@gmail.com\n'
-    '🔗 LinkedIn: linkedin.com/in/susilo-raden-68a19049'
+    'Untuk lisensi penuh, silakan hubungi tim NusaHR:\n'
+    'For full license, please contact NusaHR:\n'
+    '📧 Email: susilojkt@gmail.com'
 )
 
 
@@ -120,6 +119,17 @@ class TrialMixin(models.AbstractModel):
     @api.model
     def _get_trial_info(self):
         """Return trial status info for dashboard display."""
+        if self.env['ir.module.module'].sudo().search_count([
+            ('name', '=', 'hr_payroll_indonesia_pro'),
+            ('state', '=', 'installed'),
+        ]):
+            return {
+                'days_left': 999,
+                'expired': False,
+                'install_date': False,
+                'message': '',
+            }
+
         install_date_str = self._get_trial_install_date()
         if not install_date_str:
             return {
@@ -141,9 +151,9 @@ class TrialMixin(models.AbstractModel):
             message = (
                 f'⚠️ Sisa masa uji coba: {days_left} hari\n'
                 f'Trial days remaining: {days_left}\n'
-                'Hubungi vendor untuk lisensi penuh.\n'
-                'Contact vendor for full license.\n'
-                '📧 susilo.cdv@gmail.com'
+                'Hubungi tim NusaHR untuk lisensi penuh.\n'
+                'Contact NusaHR for full license.\n'
+                '📧 susilojkt@gmail.com'
             )
 
         return {

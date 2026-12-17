@@ -4,6 +4,9 @@ BPJS Submission Tracking
 ========================
 Tracks BPJS contribution submissions (TK & Kes).
 """
+import calendar
+import json
+from datetime import date
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
@@ -45,7 +48,7 @@ class HrBpjsSubmission(models.Model):
             rec.total_amount = sum(rec.line_ids.mapped('total_iuran'))
             rec.total_employee = len(rec.line_ids)
 
-    @api.model
+    @api.model_create_multi
     def create(self, vals_list):
         self._enforce_trial()
         for vals in vals_list:
@@ -62,9 +65,12 @@ class HrBpjsSubmission(models.Model):
             if rec.line_ids:
                 raise UserError('Data sudah ada. Hapus dulu jika ingin regenerate.')
 
+            last_day = calendar.monthrange(rec.period_year, rec.period_month)[1]
+            start_dt = date(rec.period_year, rec.period_month, 1)
+            end_dt = date(rec.period_year, rec.period_month, last_day)
             payslips = self.env['hr.payslip'].search([
-                ('date_from.month', '=', rec.period_month),
-                ('date_from.year', '=', rec.period_year),
+                ('date_from', '>=', start_dt),
+                ('date_from', '<=', end_dt),
                 ('state', 'in', ('computed', 'done')),
             ])
 
@@ -159,7 +165,7 @@ class HrBpjsSubmission(models.Model):
             data = []
             for line in rec.line_ids:
                 row = {
-                    'nik': line.employee_id.passport_id or '',
+                    'nik': line.employee_id.nik or '',
                     'no_bpjs': line.bpjs_no,
                     'nama': line.employee_id.name,
                     'upah': line.wage_base,

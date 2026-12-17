@@ -20,15 +20,20 @@ BPJS_TK_RATES = {
     'JKM': {'employee': 0.0,   'employer': 0.003},   # Jaminan Kematian
 }
 
-# Batas upah JP per Juli 2024 (diupdate tiap tahun oleh pemerintah)
-JP_MAX_WAGE = 9_077_600   # Rp 9.077.600/bulan
-
-
+# Batas upah JP efektif Maret 2026 (diupdate tiap tahun oleh pemerintah; bisa dioverride via ir.config_parameter)
+JP_MAX_WAGE = 11_086_300   # Rp 11.086.300/bulan (SE BPJS TK 2026)
 
 # ── Rate BPJS Kesehatan ──────────────────────────────────────────────────────
 BPJS_KES_EMPLOYEE_RATE = 0.01   # 1% ditanggung karyawan
 BPJS_KES_EMPLOYER_RATE = 0.04   # 4% ditanggung perusahaan
 BPJS_KES_MAX_WAGE      = 12_000_000  # Rp 12.000.000/bulan
+
+
+def _normalize_bpjs_rate(val, fallback):
+    """Normalisasi nilai rate (mendukung desimal 0.0024 maupun persen 0.24)."""
+    if not val or val <= 0:
+        return fallback
+    return val / 100.0 if val > 0.1 else val
 
 
 class HrBpjs(models.Model):
@@ -96,31 +101,47 @@ class HrBpjs(models.Model):
         )
 
         # ── BPJS Ketenagakerjaan ──────────────────────────────────────────
-        # JHT
-        jht_emp  = upah_dasar * BPJS_TK_RATES['JHT']['employee']
-        jht_comp = upah_dasar * BPJS_TK_RATES['JHT']['employer']
-
-        # JP — upah dibatasi JP_MAX_WAGE
-        upah_jp = min(upah_dasar, JP_MAX_WAGE)
-        jp_emp   = upah_jp * BPJS_TK_RATES['JP']['employee']
-        jp_comp  = upah_jp * BPJS_TK_RATES['JP']['employer']
-
-        # JKK — rate sesuai kelompok risiko karyawan
         jkk_class = emp.bpjs_tk_jkk_class or 'I'
         rate_rec = self.env['hr.bpjs.rate'].search(
             [('code', '=', jkk_class)], limit=1
         )
-        jkk_rate = rate_rec.jkk_rate if rate_rec else 0.0024
+        jht_emp_rate  = _normalize_bpjs_rate(rate_rec.jht_rate_employee, BPJS_TK_RATES['JHT']['employee']) if rate_rec else BPJS_TK_RATES['JHT']['employee']
+        jht_comp_rate = _normalize_bpjs_rate(rate_rec.jht_rate_employer, BPJS_TK_RATES['JHT']['employer']) if rate_rec else BPJS_TK_RATES['JHT']['employer']
+        jp_emp_rate   = _normalize_bpjs_rate(rate_rec.jp_rate_employee, BPJS_TK_RATES['JP']['employee']) if rate_rec else BPJS_TK_RATES['JP']['employee']
+        jp_comp_rate  = _normalize_bpjs_rate(rate_rec.jp_rate_employer, BPJS_TK_RATES['JP']['employer']) if rate_rec else BPJS_TK_RATES['JP']['employer']
+        jkk_rate      = _normalize_bpjs_rate(rate_rec.jkk_rate, 0.0024) if rate_rec else 0.0024
+        jkm_rate      = _normalize_bpjs_rate(rate_rec.jkm_rate, BPJS_TK_RATES['JKM']['employer']) if rate_rec else BPJS_TK_RATES['JKM']['employer']
+
+        params = self.env['ir.config_parameter'].sudo()
+        try:
+            jp_max_wage = float(params.get_param('hr_payroll_indonesia.bpjs_jp_max_wage', JP_MAX_WAGE) or JP_MAX_WAGE)
+        except (TypeError, ValueError):
+            jp_max_wage = JP_MAX_WAGE
+        try:
+            kes_max_wage = float(params.get_param('hr_payroll_indonesia.bpjs_kes_max_wage', BPJS_KES_MAX_WAGE) or BPJS_KES_MAX_WAGE)
+        except (TypeError, ValueError):
+            kes_max_wage = BPJS_KES_MAX_WAGE
+
+        # JHT
+        jht_emp  = upah_dasar * jht_emp_rate
+        jht_comp = upah_dasar * jht_comp_rate
+
+        # JP — upah dibatasi jp_max_wage
+        upah_jp = min(upah_dasar, jp_max_wage)
+        jp_emp   = upah_jp * jp_emp_rate
+        jp_comp  = upah_jp * jp_comp_rate
+
+        # JKK — rate sesuai kelompok risiko karyawan
         jkk_comp = upah_dasar * jkk_rate
 
         # JKM
-        jkm_comp = upah_dasar * BPJS_TK_RATES['JKM']['employer']
+        jkm_comp = upah_dasar * jkm_rate
 
         total_tk_emp  = jht_emp + jp_emp
         total_tk_comp = jkk_comp + jkm_comp + jht_comp + jp_comp
 
         # ── BPJS Kesehatan ────────────────────────────────────────────────
-        upah_kes = min(upah_dasar, BPJS_KES_MAX_WAGE)
+        upah_kes = min(upah_dasar, kes_max_wage)
         bpjs_kes_emp  = upah_kes * BPJS_KES_EMPLOYEE_RATE
         bpjs_kes_comp = upah_kes * BPJS_KES_EMPLOYER_RATE
 

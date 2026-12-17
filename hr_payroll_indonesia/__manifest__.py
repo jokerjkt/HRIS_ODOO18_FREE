@@ -1,45 +1,39 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Indonesian HR Payroll (PPh 21 & BPJS)',
+    'name': 'NusaHR Free — Indonesian HR & Payroll (PPh 21 & BPJS)',
     'version': '18.0.7.0.0',
     'category': 'Human Resources/Payroll',
-    'summary': 'Payroll Indonesia: PPh 21, BPJS, Lembur, THR, Pinjaman, e-Bupot, SPT Tahunan, API BPJS & DJP, Shift Scheduling, Dashboard, Attendance Device Integration, Geofence, Mobile PWA',
+    'summary': 'NusaHR Free Edition (Evaluasi 5 Hari): PPh 21 TER PP 58/2023, BPJS 2026, Slip Gaji, Auto-Jurnal GL Odoo Accounting, Dashboard Internal, Absensi Mobile & Kiosk',
     'description': """
-Modul HR Payroll Indonesia untuk Odoo 18
-=========================================
-Fitur utama:
-- PPh 21 otomatis (tarif progresif 5%-35%)
-- THR & Bonus dihitung PPh 21 terpisah
-- Rekonsiliasi Desember (akumulasi Jan-Nov)
-- BPJS Ketenagakerjaan (JKK, JKM, JHT, JP)
-- BPJS Kesehatan
-- Manajemen Lembur dengan validasi atasan
-- Perhitungan THR (Tunjangan Hari Raya)
-- Pinjaman Karyawan dengan cicilan otomatis dari slip gaji
-- Bukti Potong 1721-A1/A2
-- e-Bupot XML export untuk DJP
-- SPT Tahunan PPh 21 aggregation
-- E-Filing DJP (API integration)
-- BPJS API integration (TK & Kes)
-- BPJS CSV upload untuk SPT Management
-- Rekap iuran BPJS
-- Dashboard pribadi untuk setiap karyawan
-- Shift Scheduling dengan rotasi (3-shift weekly, 4-shift daily)
-- Bulk Assign Shift ke banyak karyawan
-- Sistem role/grup 4 tingkat
-- Integrasi Mesin Absensi (Multi-brand):
-  - ZKTeco (Direct TCP/UDP via PyZK)
-  - Solution, Fingerspot, ATT2000 (via CSV/Excel import)
-  - ADMS Cloud Push (Flask server)
-  - Generic CSV/Excel import untuk semua merek
-- Mobile PWA + GPS + Selfie Attendance
-- SAP Fiori-inspired UI/UX design
-- Masa uji coba 5 hari (trial mode)
+NusaHR Free — Modul HR & Payroll Indonesia untuk Odoo 18 (Edisi Gratis / Evaluasi 5 Hari)
+=========================================================================================
+
+Fitur yang tersedia di NusaHR Free (evaluasi 5 hari):
+- PPh 21 TER PP 58/2023 & PMK 168/2023 (Kategori A/B/C Jan-Nov) + Rekonsiliasi Pasal 17 Desember
+- Inklusi premi JKK, JKM, dan BPJS Kesehatan perusahaan ke bruto pajak sesuai regulasi terbaru
+- BPJS Ketenagakerjaan (JKK, JKM, JHT, JP batas upah 2026 Rp 11.086.300) & BPJS Kesehatan (cap Rp 12.000.000)
+- Slip Gaji Indonesia, Daftar Pembayaran Gaji, & Bukti Potong 1721-A1/A2 PDF
+- Auto-Jurnal Akuntansi GL langsung ke Odoo Accounting / Invoicing (account.move) saat konfirmasi slip gaji
+- Dashboard Internal NusaHR (Control Center, Dashboard HR, Dashboard Personal) & Panduan 14 Bagian
+- Tampilan modern Absensi Mobile (PWA Selfie + GPS) & NusaHR Attendance Kiosk (during trial / PRO)
+
+Membutuhkan NusaHR PRO (modul berbayar terpisah: hr_payroll_indonesia_pro):
+- Menghapus batas trial 5 hari menjadi penggunaan produksi Unlimited
+- Membuka permanen Lembur Workflow, THR Massal, Pinjaman Karyawan, Shift Scheduling, e-Bupot Coretax XML, SPT Tahunan XML, BPJS Submission CSV, serta konektor ZKTeco/CSV & Geofencing
+
+Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
+- NusaBoard Executive Dashboard (nusaboard_executive_dashboard): dashboard analitik bisnis eksekutif lintas channel; memiliki tab opsional NusaHR & Payroll jika NusaBoard dibeli & diinstall terpisah.
     """,
-    'author': 'Susilo Raden',
-    'website': 'https://www.linkedin.com/in/susilo-raden-68a19049',
+    'author': 'NusaHR',
+    'maintainer': 'NusaHR',
+    'support': 'susilojkt@gmail.com',
+    'website': 'https://demo.nusahr.id',
+    'live_test_url': 'https://demo.nusahr.id',
+    'price': 0.0,
+    'currency': 'USD',
     'license': 'LGPL-3',
     'depends': [
+        'account',
         'hr',
         'hr_contract',
         'hr_work_entry',
@@ -50,7 +44,7 @@ Fitur utama:
         'spreadsheet_dashboard',
     ],
     'external_dependencies': {
-        'python': ['pyzk', 'openpyxl', 'requests'],
+        'python': ['openpyxl', 'requests'],
     },
     'data': [
         # Security (groups first, then ACLs)
@@ -124,15 +118,33 @@ Fitur utama:
     'assets': {
         'web.assets_backend': [
             'hr_payroll_indonesia/static/src/scss/hr_payroll_indonesia.scss',
+            'hr_payroll_indonesia/static/src/scss/nusahr_attendance_kiosk.scss',
             'hr_payroll_indonesia/static/src/js/selfie_checkin.js',
             'hr_payroll_indonesia/static/src/xml/selfie_checkin.xml',
+            'hr_payroll_indonesia/static/src/xml/kiosk_branding.xml',
             'hr_payroll_indonesia/static/src/js/help_guide.js',
             'hr_payroll_indonesia/static/src/xml/help_guide.xml',
+        ],
+        'hr_attendance.assets_public_attendance': [
+            'hr_payroll_indonesia/static/src/scss/nusahr_attendance_kiosk.scss',
+            'hr_payroll_indonesia/static/src/xml/kiosk_branding.xml',
         ],
     },
     'post_init_hook': 'post_init_hook',
     'installable': True,
-    'application': False,
+    'application': True,
     'auto_install': False,
-    'images': ['static/description/icon.png'],
+    'images': [
+        'static/description/banner.png',
+        'static/description/main_screenshot.png',
+        'static/description/img/01_control_center.png',
+        'static/description/img/02_payslip_ter.png',
+        'static/description/img/03_payslip_accounting.png',
+        'static/description/img/04_ebupot_coretax.png',
+        'static/description/img/05_panduan_nusahr.png',
+        'static/description/img/06_nusaboard_hr.png',
+        'static/description/img/07_bpjs_rekap.png',
+        'static/description/img/08_absensi_mobile.png',
+        'static/description/img/09_kiosk_mode.png',
+    ],
 }

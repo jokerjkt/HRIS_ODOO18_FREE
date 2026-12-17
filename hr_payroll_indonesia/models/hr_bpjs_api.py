@@ -89,7 +89,7 @@ class HrBpjsApiConnector(models.AbstractModel):
         if not config:
             raise UserError(
                 f'Konfigurasi API {"BPJS Ketenagakerjaan" if service_type == "tk" else "BPJS Kesehatan"} belum diatur.\n'
-                'Email: susilo.cdv@gmail.com'
+                'Hubungi Support NusaHR: susilojkt@gmail.com'
             )
         return config
 

@@ -3,6 +3,9 @@ from odoo.tests.common import TransactionCase
 from odoo.exceptions import ValidationError
 from ..models.hr_pph21 import (
     hitung_pph21_progresif,
+    hitung_pph21_ter,
+    get_ter_category,
+    get_ter_rate,
     PTKP_TABLE,
     BIAYA_JABATAN_RATE,
     BIAYA_JABATAN_MAX,
@@ -44,7 +47,7 @@ class TestPPh21Progresif(TransactionCase):
         """PKP 6 miliar = max tier"""
         result = hitung_pph21_progresif(6_000_000_000)
         expected = (60_000_000 * 0.05 + 190_000_000 * 0.15 +
-                    250_000_000 * 0.25 + 5_000_000_000 * 0.30 +
+                    250_000_000 * 0.25 + 4_500_000_000 * 0.30 +
                     1_000_000_000 * 0.35)
         self.assertAlmostEqual(result, expected, places=0)
 
@@ -104,3 +107,52 @@ class TestPPh21Model(TransactionCase):
         }
         pph21 = self.env['hr.pph21'].compute_for_payslip(payslip, lines_dict)
         self.assertGreaterEqual(pph21, 0)
+
+    def test_ter_categories_and_rates(self):
+        """TER PP 58/2023 kategori dan tarif bulanan sesuai tabel resmi"""
+        self.assertEqual(get_ter_category('TK/0'), 'A')
+        self.assertEqual(get_ter_category('K/1'), 'B')
+        self.assertEqual(get_ter_category('K/3'), 'C')
+
+        # Kategori A: bruto 10,000,000 -> 2.00% = 200,000
+        tax_a, cat_a, rate_a = hitung_pph21_ter(10_000_000, 'TK/0')
+        self.assertEqual(cat_a, 'A')
+        self.assertAlmostEqual(rate_a, 0.02, places=4)
+        self.assertEqual(tax_a, 200_000)
+
+        # Kategori B: bruto 10,000,000 -> 1.50% = 150,000
+        tax_b, cat_b, rate_b = hitung_pph21_ter(10_000_000, 'K/1')
+        self.assertEqual(cat_b, 'B')
+        self.assertAlmostEqual(rate_b, 0.015, places=4)
+        self.assertEqual(tax_b, 150_000)
+
+        # Kategori C: bruto <= 6,600,000 -> 0%
+        tax_c0, cat_c0, rate_c0 = hitung_pph21_ter(6_600_000, 'K/3')
+        self.assertEqual(cat_c0, 'C')
+        self.assertEqual(rate_c0, 0.0)
+        self.assertEqual(tax_c0, 0)
+
+    def test_ter_includes_employer_bpjs_premiums(self):
+        """Premi JKK, JKM, dan BPJS Kes perusahaan masuk bruto PPh 21 (PMK 168/2023)"""
+        payslip = self.env['hr.payslip'].create({
+            'employee_id': self.employee.id,
+            'contract_id': self.contract.id,
+            'date_from': '2026-01-01',
+            'date_to': '2026-01-31',
+        })
+        lines_dict = {
+            'IDN_BASIC': 10_000_000,
+            'IDN_TUNJ_TETAP': 0,
+            'IDN_TUNJ_TIDAK_TETAP': 0,
+            'IDN_BONUS': 0,
+            'IDN_THR': 0,
+            'IDN_OVERTIME': 0,
+            'IDN_BPJS_TK_JHT_EMP': 200_000,
+            'IDN_BPJS_TK_JP_EMP': 100_000,
+            'IDN_BPJS_TK_JKK': 24_000,
+            'IDN_BPJS_TK_JKM': 30_000,
+            'IDN_BPJS_KES_COMP': 400_000,
+        }
+        pph21 = self.env['hr.pph21'].compute_for_payslip(payslip, lines_dict)
+        # Bruto = 10,000,000 + 24,000 + 30,000 + 400,000 = 10,454,000 -> TER A 2.5% = 261,350
+        self.assertEqual(pph21, round(10_454_000 * 0.025))

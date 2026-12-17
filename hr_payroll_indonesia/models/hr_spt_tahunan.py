@@ -72,7 +72,7 @@ class HrSptTahunan(models.Model):
             emp = rec.employee_id.name or ''
             rec.display_name = f'SPT {rec.year} — {emp}'
 
-    @api.model
+    @api.model_create_multi
     def create(self, vals_list):
         self._enforce_trial()
         for vals in vals_list:
@@ -88,7 +88,8 @@ class HrSptTahunan(models.Model):
             pph21_records = self.env['hr.pph21'].search([
                 ('employee_id', '=', rec.employee_id.id),
                 ('period_year', '=', rec.year),
-            ], order='period_month')
+                ('payslip_id.state', '!=', 'cancel'),
+            ], order='period_month asc')
 
             if not pph21_records:
                 raise UserError(
@@ -96,43 +97,37 @@ class HrSptTahunan(models.Model):
                     'Hitung gaji terlebih dahulu.'
                 )
 
-            # Aggregate income (12 months, exclude THR/bonus yang sudah terpisah)
-            rec.total_gaji_pokok = sum(pph21_records.mapped('gaji_pokok')) * 12
-            rec.total_tunj_tetap = sum(pph21_records.mapped('tunjangan_tetap')) * 12
-            rec.total_tunj_lain = sum(pph21_records.mapped('tunjangan_lain')) * 12
+            rec.total_gaji_pokok = sum(pph21_records.mapped('gaji_pokok'))
+            rec.total_tunj_tetap = sum(pph21_records.mapped('tunjangan_tetap'))
+            rec.total_tunj_lain = sum(pph21_records.mapped('tunjangan_lain')) + sum(pph21_records.mapped('overtime'))
             rec.total_bonus_thr = sum(pph21_records.mapped('bonus_thr'))
             rec.total_bruto_12_bulan = rec.total_gaji_pokok + rec.total_tunj_tetap + rec.total_tunj_lain
-            rec.total_bruto = rec.total_bruto_12_bulan + rec.total_bonus_thr
+            rec.total_bruto = sum(pph21_records.mapped('penghasilan_bruto'))
 
-            # BPJS
-            rec.total_bpjs_tk = sum(pph21_records.mapped('bpjs_tk_jht_emp')) * 12
-            rec.total_bpjs_kes = 0.0  # BPJS Kes is separate from PPh 21 deduction
+            # BPJS Karyawan (JHT + JP pengurang pajak, BPJS Kes terpisah)
+            jht_total = sum(pph21_records.mapped('bpjs_tk_jht_emp'))
+            jp_total = sum(pph21_records.mapped('bpjs_tk_jp_emp'))
+            rec.total_bpjs_tk = jht_total + jp_total
+            rec.total_bpjs_kes = 0.0
 
-            # Pengurang
-            biaya_jabatan = sum(pph21_records.mapped('biaya_jabatan')) * 12
-            iuran_pensiun = sum(pph21_records.mapped('iuran_pensiun_emp')) * 12
+            months = max(len(pph21_records), 1)
+            biaya_jabatan = min(rec.total_bruto * 0.05, 500_000 * min(months, 12), 6_000_000)
+            iuran_pensiun = sum(pph21_records.mapped('iuran_pensiun_emp'))
             rec.total_pengurang = biaya_jabatan + iuran_pensiun + rec.total_bpjs_tk
 
-            # PTKP & PKP
-            pph_first = pph21_records[0]
-            rec.ptkp_status = pph_first.ptkp_status
-            rec.ptkp_amount = pph_first.ptkp_amount
-            rec.pkp_annual = pph_first.pkp_tahunan
+            pph_latest = pph21_records[-1]
+            rec.ptkp_status = pph_latest.ptkp_status
+            rec.ptkp_amount = pph_latest.ptkp_amount
+            neto_annual = max(rec.total_bruto - rec.total_pengurang, 0.0)
+            rec.pkp_annual = (max(neto_annual - (rec.ptkp_amount or 54_000_000), 0.0) // 1000) * 1000
 
-            # PPh 21 terutang
-            rec.pph21_terutang = pph_first.pph21_tahunan
-
-            # PPh 21 sudah dipotong (Jan-Nov reguler + Desember + bonus/THR)
+            from .hr_pph21 import hitung_pph21_progresif
+            rec.pph21_terutang = pph_latest.pph21_tahunan if pph_latest.is_december_adj else hitung_pph21_progresif(rec.pkp_annual)
             rec.pph21_sudah_dipotong = sum(pph21_records.mapped('pph21_final'))
-
-            # PPh 21 bonus/THR
             rec.pph21_bonus_thr = sum(pph21_records.mapped('pph21_bonus_thr'))
 
-            # PPh 21 Desember
             des_record = pph21_records.filtered(lambda r: r.period_month == 12)
-            rec.pph21_bulan_desember = des_record.pph21_final if des_record else 0.0
-
-            # Sisa
+            rec.pph21_bulan_desember = des_record[0].pph21_final if des_record else 0.0
             rec.sisa_kurang_bayar = rec.pph21_terutang - rec.pph21_sudah_dipotong
 
     def action_confirm(self):
@@ -164,14 +159,17 @@ class HrSptTahunan(models.Model):
             el = ET.SubElement(parent, tag)
             el.text = str(value) if value is not None else ''
 
-        npwp = self._format_npwp(rec.employee_id.company_id.npwp or '')
+        comp = rec.employee_id.company_id
+        comp_npwp = getattr(comp, 'npwp', False) or comp.vat or ''
+        npwp = self._format_npwp(comp_npwp)
 
         add(induk, 'NPWP', npwp)
-        add(induk, 'NAMA_WP', rec.employee_id.company_id.name or '')
+        add(induk, 'NAMA_WP', comp.name or '')
         add(induk, 'MASA_PAJAK', rec.period_month or '12')
         add(induk, 'TAHUN_PAJAK', str(rec.year))
-        add(induk, 'JENIS_PAJAK', 'PPh Unifikasi')
-        add(induk, 'KJS', '411128')
+        add(induk, 'JENIS_PAJAK', 'PPh Pasal 21')
+        add(induk, 'KAP', '411121')
+        add(induk, 'KJS', '100')
         add(induk, 'JUMLAH_PPH_DIPOTONG', rec.pph21_sudah_dipotong)
         add(induk, 'JUMLAH_PPH_DIBAYAR', rec.pph21_sudah_dipotong)
         add(induk, 'JUMLAH_PPH_DIPERBETULKAN', 0)

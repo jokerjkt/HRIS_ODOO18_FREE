@@ -2,159 +2,226 @@
 <templates xml:space="preserve">
 
     <t t-name="hr_payroll_indonesia.SelfieCheckIn">
-        <div class="o_selfie_checkin p-3">
+        <div class="o_nusahr_mobile_shell">
+            <div class="o_selfie_checkin">
 
-            <!-- ── Header ─────────────────────────────────────────── -->
-            <div class="text-center mb-4">
-                <h3 class="fw-bold">
-                    <i class="fa fa-camera"/> Absensi Mobile
-                </h3>
-                <p class="text-muted mb-0">Selfie + GPS untuk check-in/check-out</p>
-            </div>
-
-            <!-- ── GPS Status ─────────────────────────────────────── -->
-            <div class="card mb-3" t-if="state.gpsReady">
-                <div class="card-body py-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge bg-success">GPS Aktif</span>
-                        <small class="text-muted">
-                            Lat: <t t-esc="state.latitude?.toFixed(6)"/>
-                            | Lng: <t t-esc="state.longitude?.toFixed(6)"/>
-                            | Akurasi: <t t-esc="state.accuracy?.toFixed(1)"/>m
-                        </small>
+                <!-- ── NusaHR Hero Header ───────────────────────────── -->
+                <div class="nhr-mobile-hero">
+                    <div class="nhr-mobile-hero__top">
+                        <span class="nhr-mobile-badge">
+                            <i class="fa fa-shield me-1"/>NusaHR Mobile
+                        </span>
+                        <span class="nhr-mobile-date" t-esc="state.clockDate"/>
+                    </div>
+                    <div class="nhr-mobile-hero__main">
+                        <div>
+                            <h2 class="nhr-mobile-title">Absensi Mobile</h2>
+                            <p class="nhr-mobile-subtitle">Selfie Verifikasi + GPS &amp; Geofencing</p>
+                        </div>
+                        <div class="nhr-mobile-clock" aria-live="polite" t-esc="state.clockTime"/>
                     </div>
                 </div>
-            </div>
 
-            <div class="alert alert-warning py-2" t-if="state.gpsError">
-                <i class="fa fa-exclamation-triangle"/>
-                <t t-esc="state.gpsError"/>
-            </div>
-
-            <!-- ── Mode: Idle (Start) ─────────────────────────────── -->
-            <div t-if="state.mode === 'idle'" class="text-center py-5">
-                <div class="mb-4">
-                    <i class="fa fa-camera fa-4x text-muted" style="opacity: 0.3"/>
-                </div>
-                <p class="text-muted mb-4">
-                    Tekan tombol di bawah untuk mulai absensi dengan selfie
-                </p>
-                <button class="btn btn-primary btn-lg px-5 py-3"
-                        t-on-click="onStartCamera"
-                        t-att-disabled="!state.gpsReady">
-                    <i class="fa fa-camera me-2"/>
-                    Mulai Selfie
-                </button>
-                <p class="text-muted mt-2" t-if="!state.gpsReady">
-                    <small>Menunggu GPS siap...</small>
-                </p>
-            </div>
-
-            <!-- ── Mode: Camera (Preview) ─────────────────────────── -->
-            <div t-if="state.mode === 'camera'" class="text-center">
-                <div class="position-relative d-inline-block mb-3" style="max-width: 480px; width: 100%;">
-                    <video t-ref="video"
-                           t-att-class="'rounded-3 w-100' + (state.facingMode === 'user' ? '' : '')"
-                           autoplay="autoplay"
-                           playsinline="playsinline"
-                           style="transform: scaleX(-1); background: #000; max-height: 400px; object-fit: cover;"/>
-                    <div class="position-absolute bottom-0 start-0 end-0 p-2 text-center"
-                         style="background: linear-gradient(transparent, rgba(0,0,0,0.7));">
-                        <small class="text-white">
-                            <i class="fa fa-map-marker"/>
-                            <t t-esc="state.latitude?.toFixed(5)"/>
-                            , <t t-esc="state.longitude?.toFixed(5)"/>
-                        </small>
-                    </div>
-                </div>
-                <div class="d-flex justify-content-center gap-3">
-                    <button class="btn btn-outline-secondary btn-lg px-4"
-                            t-on-click="onSwitchCamera">
-                        <i class="fa fa-refresh"/>
-                    </button>
-                    <button class="btn btn-primary btn-lg px-5"
-                            t-on-click="onCapture">
-                        <i class="fa fa-camera me-2"/>
-                        Ambil Foto
-                    </button>
-                    <button class="btn btn-outline-danger btn-lg px-4"
-                            t-on-click="onReset">
-                        <i class="fa fa-times"/>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ── Mode: Capturing (Preview Photo) ────────────────── -->
-            <div t-if="state.mode === 'capturing'" class="text-center">
-                <div class="mb-3">
-                    <img t-att-src="state.photoData"
-                         class="img-fluid rounded-3 shadow"
-                         style="max-height: 400px;"/>
-                </div>
-                <p class="text-muted mb-3">
-                    <small>Foto sudah diambil. Kirim atau ambil ulang?</small>
-                </p>
-                <div class="d-flex justify-content-center gap-3">
-                    <button class="btn btn-outline-secondary btn-lg px-4"
-                            t-on-click="onRetake">
-                        <i class="fa fa-redo me-2"/>
-                        Ambil Ulang
-                    </button>
-                    <button class="btn btn-success btn-lg px-5"
-                            t-on-click="onSubmit">
-                        <i class="fa fa-paper-plane me-2"/>
-                        Kirim Absensi
-                    </button>
-                </div>
-            </div>
-
-            <!-- ── Mode: Sending ──────────────────────────────────── -->
-            <div t-if="state.mode === 'sending'" class="text-center py-5">
-                <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="text-muted">Mengirim data absensi...</p>
-            </div>
-
-            <!-- ── Mode: Done (Success) ───────────────────────────── -->
-            <div t-if="state.mode === 'done'" class="text-center py-4">
-                <div class="mb-3">
-                    <i class="fa fa-check-circle text-success" style="font-size: 4rem;"/>
-                </div>
-                <h4 class="text-success fw-bold mb-2">Absensi Berhasil!</h4>
-                <div class="card mx-auto mb-3" style="max-width: 400px;">
-                    <div class="card-body">
-                        <div class="row text-start">
-                            <div class="col-6 text-muted">Karyawan:</div>
-                            <div class="col-6 fw-bold" t-esc="state.result?.employee"/>
-                            <div class="col-6 text-muted">Aksi:</div>
-                            <div class="col-6">
-                                <span class="badge"
-                                      t-att-class="state.result?.action === 'check_out' ? 'bg-warning' : 'bg-success'"
-                                      t-esc="state.result?.action === 'check_out' ? 'Check Out' : 'Check In'"/>
+                <!-- ── Employee & Today Attendance Strip ────────────── -->
+                <div class="nhr-surface-card nhr-employee-card" t-if="state.employeeProfile">
+                    <div class="nhr-employee-card__identity">
+                        <div class="nhr-avatar-pill" t-esc="employeeInitials"/>
+                        <div class="nhr-employee-meta">
+                            <div class="nhr-employee-name" t-esc="state.employeeProfile.name"/>
+                            <div class="nhr-employee-role">
+                                <t t-esc="state.employeeProfile.job_title or state.employeeProfile.department or 'Karyawan Aktif'"/>
+                                <t t-if="state.employeeProfile.job_title and state.employeeProfile.department">
+                                    • <t t-esc="state.employeeProfile.department"/>
+                                </t>
                             </div>
-                            <div class="col-6 text-muted">Zona:</div>
-                            <div class="col-6" t-esc="state.result?.zone"/>
-                            <div class="col-6 text-muted">Waktu:</div>
-                            <div class="col-6" t-esc="state.result?.timestamp"/>
                         </div>
                     </div>
+                    <div class="nhr-employee-status">
+                        <span t-if="state.todayStatus === 'checked_in'" class="nhr-status-pill nhr-status-pill--active">
+                            <i class="fa fa-sign-in me-1"/>Check-In <t t-esc="state.checkInTime"/>
+                        </span>
+                        <span t-elif="state.todayStatus === 'checked_out'" class="nhr-status-pill nhr-status-pill--done">
+                            <i class="fa fa-check-circle me-1"/>Selesai (<t t-esc="state.checkInTime"/>–<t t-esc="state.checkOutTime"/>)
+                        </span>
+                        <span t-else="" class="nhr-status-pill nhr-status-pill--idle">
+                            <i class="fa fa-clock-o me-1"/>Belum Check-In
+                        </span>
+                    </div>
                 </div>
-                <button class="btn btn-primary btn-lg px-5"
-                        t-on-click="onReset">
-                    <i class="fa fa-redo me-2"/>
-                    Absensi Lagi
-                </button>
-            </div>
 
-            <!-- ── Error ──────────────────────────────────────────── -->
-            <div t-if="state.errorMsg" class="alert alert-danger mt-3">
-                <i class="fa fa-exclamation-circle me-2"/>
-                <t t-esc="state.errorMsg"/>
-            </div>
+                <!-- ── GPS & Geofence Telemetry ─────────────────────── -->
+                <div class="nhr-surface-card nhr-telemetry-card">
+                    <div class="nhr-telemetry-row" t-if="state.gpsReady">
+                        <div class="nhr-telemetry-badges">
+                            <span class="nhr-chip nhr-chip--success">
+                                <i class="fa fa-map-marker me-1"/>GPS Aktif (±<t t-esc="Math.round(state.accuracy or 0)"/>m)
+                            </span>
+                            <span t-if="state.insideFence" class="nhr-chip nhr-chip--accent">
+                                <i class="fa fa-check-circle me-1"/>Zona: <t t-esc="state.zoneName"/>
+                            </span>
+                            <span t-elif="state.zonesCount > 0" class="nhr-chip nhr-chip--warn">
+                                <i class="fa fa-exclamation-triangle me-1"/>Di Luar Zona Geofence
+                            </span>
+                        </div>
+                        <div class="nhr-telemetry-coords">
+                            <span>Lat <t t-esc="state.latitude?.toFixed(6)"/></span>
+                            <span>•</span>
+                            <span>Lng <t t-esc="state.longitude?.toFixed(6)"/></span>
+                            <button type="button" class="nhr-icon-link" t-on-click="onRetryGPS" title="Perbarui Lokasi GPS" aria-label="Perbarui Lokasi GPS">
+                                <i class="fa fa-refresh"/>
+                            </button>
+                        </div>
+                    </div>
 
-            <!-- Hidden canvas for photo capture -->
-            <canvas t-ref="canvas" style="display: none;"/>
+                    <div class="nhr-telemetry-loading" t-elif="state.gpsLoading">
+                        <span class="spinner-border spinner-border-sm text-primary me-2" role="status"/>
+                        <span>Mengunci koordinat GPS &amp; mengecek zona geofence...</span>
+                    </div>
+
+                    <div class="nhr-telemetry-alert" t-if="state.gpsError" role="alert">
+                        <div class="nhr-telemetry-alert__text">
+                            <i class="fa fa-exclamation-triangle me-2"/>
+                            <span t-esc="state.gpsError"/>
+                        </div>
+                        <button type="button" class="btn btn-sm nhr-btn-outline" t-on-click="onRetryGPS">
+                            <i class="fa fa-refresh me-1"/>Coba Lagi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── Mode: Idle (Start) ───────────────────────────── -->
+                <div t-if="state.mode === 'idle'" class="nhr-surface-card nhr-stage-card text-center">
+                    <div class="nhr-stage-icon">
+                        <i class="fa fa-camera"/>
+                    </div>
+                    <h4 class="nhr-stage-heading">Siap Mencatat Kehadiran</h4>
+                    <p class="nhr-stage-desc">
+                        Pastikan wajah terlihat jelas di dalam bingkai kamera. Timestamp dan koordinat GPS akan disematkan otomatis pada foto.
+                    </p>
+                    <button type="button"
+                            class="btn nhr-btn-primary nhr-btn-lg"
+                            t-on-click="onStartCamera"
+                            t-att-disabled="!state.gpsReady">
+                        <i class="fa fa-camera me-2"/>
+                        <span t-esc="primaryActionLabel"/>
+                    </button>
+                    <div class="nhr-helper-note" t-if="!state.gpsReady">
+                        <i class="fa fa-info-circle me-1"/>Tombol aktif otomatis setelah GPS terkunci.
+                    </div>
+                </div>
+
+                <!-- ── Mode: Camera (Preview) ───────────────────────── -->
+                <div t-if="state.mode === 'camera'" class="nhr-surface-card nhr-stage-card text-center">
+                    <div class="nhr-camera-frame">
+                        <video t-ref="video"
+                               class="nhr-camera-video"
+                               autoplay="autoplay"
+                               playsinline="playsinline"
+                               t-att-style="state.facingMode === 'user' ? 'transform: scaleX(-1);' : ''"/>
+                        <div class="nhr-camera-corners" aria-hidden="true"/>
+                        <div class="nhr-camera-overlay">
+                            <span>
+                                <i class="fa fa-map-marker me-1"/>
+                                <t t-esc="state.latitude?.toFixed(5)"/>, <t t-esc="state.longitude?.toFixed(5)"/>
+                            </span>
+                            <span t-if="state.zoneName" class="nhr-camera-zone">
+                                <t t-esc="state.zoneName"/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="nhr-camera-actions">
+                        <button type="button"
+                                class="btn nhr-btn-ghost"
+                                t-on-click="onSwitchCamera"
+                                title="Ganti Kamera Depan/Belakang"
+                                aria-label="Ganti Kamera">
+                            <i class="fa fa-refresh"/>
+                        </button>
+                        <button type="button"
+                                class="btn nhr-btn-primary nhr-btn-shutter"
+                                t-on-click="onCapture">
+                            <i class="fa fa-camera me-2"/>
+                            Ambil Foto
+                        </button>
+                        <button type="button"
+                                class="btn nhr-btn-danger-ghost"
+                                t-on-click="onReset"
+                                title="Batal"
+                                aria-label="Batal">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── Mode: Capturing (Preview Photo) ──────────────── -->
+                <div t-if="state.mode === 'capturing'" class="nhr-surface-card nhr-stage-card text-center">
+                    <div class="nhr-preview-wrap">
+                        <img t-att-src="state.photoData"
+                             alt="Pratinjau foto absensi"
+                             class="nhr-preview-img"/>
+                    </div>
+                    <p class="nhr-stage-desc mb-3">
+                        Periksa hasil foto verifikasi sebelum mengirim catatan kehadiran.
+                    </p>
+                    <div class="nhr-camera-actions">
+                        <button type="button" class="btn nhr-btn-outline" t-on-click="onRetake">
+                            <i class="fa fa-undo me-2"/>Ambil Ulang
+                        </button>
+                        <button type="button" class="btn nhr-btn-success" t-on-click="onSubmit">
+                            <i class="fa fa-paper-plane me-2"/>Kirim Absensi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── Mode: Sending ────────────────────────────────── -->
+                <div t-if="state.mode === 'sending'" class="nhr-surface-card nhr-stage-card text-center py-5">
+                    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                        <span class="visually-hidden">Mengirim...</span>
+                    </div>
+                    <h5 class="nhr-stage-heading">Menyimpan Data Kehadiran...</h5>
+                    <p class="nhr-stage-desc mb-0">Memvalidasi foto, koordinat GPS, dan zona geofence.</p>
+                </div>
+
+                <!-- ── Mode: Done (Success) ─────────────────────────── -->
+                <div t-if="state.mode === 'done'" class="nhr-surface-card nhr-stage-card text-center">
+                    <div class="nhr-success-badge">
+                        <i class="fa fa-check"/>
+                    </div>
+                    <h4 class="nhr-stage-heading text-success">Absensi Tercatat!</h4>
+                    <div class="nhr-receipt">
+                        <div class="nhr-receipt__row">
+                            <span class="nhr-receipt__label">Karyawan</span>
+                            <span class="nhr-receipt__val" t-esc="state.result?.employee"/>
+                        </div>
+                        <div class="nhr-receipt__row">
+                            <span class="nhr-receipt__label">Tipe</span>
+                            <span class="nhr-receipt__val">
+                                <span t-att-class="state.result?.action === 'check_out' ? 'nhr-chip nhr-chip--warn' : 'nhr-chip nhr-chip--success'"
+                                      t-esc="state.result?.action === 'check_out' ? 'Check Out' : 'Check In'"/>
+                            </span>
+                        </div>
+                        <div class="nhr-receipt__row">
+                            <span class="nhr-receipt__label">Zona Geofence</span>
+                            <span class="nhr-receipt__val" t-esc="state.result?.zone"/>
+                        </div>
+                        <div class="nhr-receipt__row">
+                            <span class="nhr-receipt__label">Waktu Server</span>
+                            <span class="nhr-receipt__val nhr-mono" t-esc="state.result?.timestamp"/>
+                        </div>
+                    </div>
+                    <button type="button" class="btn nhr-btn-primary nhr-btn-lg" t-on-click="onReset">
+                        <i class="fa fa-refresh me-2"/>Kembali ke Beranda Absen
+                    </button>
+                </div>
+
+                <!-- ── Error Banner ─────────────────────────────────── -->
+                <div t-if="state.errorMsg" class="alert alert-danger nhr-error-banner" role="alert">
+                    <i class="fa fa-exclamation-circle me-2"/>
+                    <span t-esc="state.errorMsg"/>
+                </div>
+
+                <canvas t-ref="canvas" style="display: none;"/>
+            </div>
         </div>
     </t>
 

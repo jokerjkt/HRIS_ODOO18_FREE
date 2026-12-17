@@ -97,7 +97,7 @@ class HrDjpApiConnector(models.AbstractModel):
         if not config:
             raise UserError(
                 'Konfigurasi DJP API belum diatur.\n'
-                'Email: susilo.cdv@gmail.com'
+                'Hubungi Support NusaHR: susilojkt@gmail.com'
             )
         return config
 

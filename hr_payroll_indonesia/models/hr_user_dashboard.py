@@ -11,7 +11,7 @@ from odoo import models, fields, api
 
 class HrUserDashboard(models.TransientModel):
     _name = 'hr.user.dashboard'
-    _description = 'Dashboard HR User'
+    _description = 'NusaHR Dashboard User'
 
     # ── Attendance ───────────────────────────────────────────────────────────
     hadir_hari_ini = fields.Integer(
@@ -71,6 +71,23 @@ class HrUserDashboard(models.TransientModel):
     trial_message = fields.Text(
         compute='_compute_trial_info',
     )
+
+    @api.depends()
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = 'NusaHR Dashboard User'
+
+    @api.model
+    def default_get(self, fields_list):
+        res = super().default_get(fields_list)
+        tmp = self.new(res)
+        tmp._compute_display_name()
+        tmp._compute_stats()
+        tmp._compute_trial_info()
+        for fname in fields_list:
+            if fname in tmp._fields and fname not in ('id',):
+                res[fname] = tmp[fname]
+        return res
 
     @api.depends()
     def _compute_stats(self):

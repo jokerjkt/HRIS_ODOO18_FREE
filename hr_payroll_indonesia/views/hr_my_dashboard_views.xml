@@ -10,7 +10,7 @@
             <field name="name">hr.my.dashboard.form</field>
             <field name="model">hr.my.dashboard</field>
             <field name="arch" type="xml">
-                <form string="Dashboard Saya" create="false" edit="false">
+                <form string="NusaHR — Dashboard Saya" create="false" edit="false">
                     <sheet>
                         <div class="l10n_id_dashboard">
 
@@ -41,7 +41,7 @@
                             <!-- Trial Banner -->
                             <div class="sapTrialBanner sapTrialBanner--danger" role="alert"
                                  invisible="not trial_expired">
-                                <strong>Masa Uji Coba Berakhir</strong> — Hubungi vendor untuk lisensi.
+                                <strong>Masa Uji Coba NusaHR Berakhir</strong> — Hubungi tim NusaHR (susilojkt@gmail.com) untuk lisensi.
                             </div>
 
                             <!-- ════════════════════════════════════════════════════════ -->

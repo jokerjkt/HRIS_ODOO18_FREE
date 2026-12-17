@@ -2019,3 +2019,33 @@ body {
     }
   }
 }
+
+// ── Nusa Suite / NusaGlass Token Alignment ─────────────────────────────
+// Selaras dengan NusaBoard & NusaAccounting tanpa merusak fallback LibSass
+.l10n_id_dashboard {
+  background: var(--ng-content-bg, #f8fafc);
+  color: var(--ng-text-primary, #0f172a);
+
+  .sapPageHeader {
+    border-bottom: 1px solid var(--ng-border-color, #e2e8f0);
+  }
+
+  .sapPageHeader__title {
+    color: var(--ng-text-primary, #0f172a);
+    font-weight: 700;
+  }
+
+  .sapPageHeader__subtitle {
+    color: var(--ng-text-muted, #64748b);
+  }
+
+  .sapKpiTile {
+    background: var(--ng-surface-bg, #ffffff);
+    border: 1px solid var(--ng-border-color, #e2e8f0);
+    border-radius: 12px;
+  }
+
+  .sapKpiTile--info {
+    border-top: 3px solid var(--ng-accent, #2563eb);
+  }
+}

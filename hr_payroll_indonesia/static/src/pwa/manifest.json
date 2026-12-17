@@ -1,20 +1,20 @@
 {
-  "name": "HRIS - Absensi Mobile",
-  "short_name": "HRIS Absen",
-  "description": "Aplikasi absensi mobile dengan selfie dan GPS",
-  "start_url": "/web#action=l10n_id_hr_payroll.selfie_checkin",
+  "name": "NusaHR — Absensi Mobile",
+  "short_name": "NusaHR Absen",
+  "description": "Aplikasi absensi mobile NusaHR dengan selfie, GPS, dan geofencing",
+  "start_url": "/odoo/action-hr_payroll_indonesia.action_hr_selfie_checkin",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0a6ed1",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/l10n_id_hr_payroll/static/description/icon.png",
+      "src": "/hr_payroll_indonesia/static/description/icon.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/l10n_id_hr_payroll/static/description/icon.png",
+      "src": "/hr_payroll_indonesia/static/description/icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }

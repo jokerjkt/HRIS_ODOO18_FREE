@@ -10,7 +10,7 @@ from odoo import models, fields, api
 
 class HrMyDashboard(models.TransientModel):
     _name = 'hr.my.dashboard'
-    _description = 'Dashboard Personal Karyawan'
+    _description = 'NusaHR Dashboard Personal Karyawan'
 
     # ── Employee Info ────────────────────────────────────────────────────────
     employee_name = fields.Char(string='Nama', compute='_compute_my_data')
@@ -58,6 +58,23 @@ class HrMyDashboard(models.TransientModel):
     # ── Trial ────────────────────────────────────────────────────────────────
     trial_days_left = fields.Integer(compute='_compute_trial_info')
     trial_expired = fields.Boolean(compute='_compute_trial_info')
+
+    @api.depends()
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = 'NusaHR Dashboard Personal'
+
+    @api.model
+    def default_get(self, fields_list):
+        res = super().default_get(fields_list)
+        tmp = self.new(res)
+        tmp._compute_display_name()
+        tmp._compute_trial_info()
+        tmp._compute_my_data()
+        for fname in fields_list:
+            if fname in tmp._fields and fname not in ('id',):
+                res[fname] = tmp[fname]
+        return res
 
     @api.depends()
     def _compute_trial_info(self):

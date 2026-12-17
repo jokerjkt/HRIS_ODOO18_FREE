@@ -29,3 +29,7 @@ Thumbs.db
 # Odoo
 *.bak
 *.log
+
+# Paid / separate addons kept outside HRIS_ODOO18_FREE
+hr_payroll_indonesia_pro/
+l10n_id_hr_payroll/

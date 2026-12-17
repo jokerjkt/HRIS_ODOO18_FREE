@@ -265,7 +265,7 @@ PPh 21 Final
 |----------|----------|------------|----------|
 | BPJS Kesehatan | 1% | 4% | Rp 12.000.000 |
 | JHT | 2% | 3.7% | — |
-| JP | 1% | 2% | Rp 9.077.600 |
+| JP | 1% | 2% | Rp 11.086.300 (2026) |
 | JKK | 0% | 0.24–1.74% | — |
 | JKM | 0% | 0.30% | — |
 
@@ -344,5 +344,5 @@ Layer 3: Earliest hr.thr.create_date (cross-validation)
 
 ## Contact
 
-- **Email**: susilo.cdv@gmail.com
-- **LinkedIn**: [Susilo Raden](https://www.linkedin.com/in/susilo-raden-68a19049)
+- **Team**: NusaHR (Nusa Suite)
+- **Email**: susilojkt@gmail.com
