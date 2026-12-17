@@ -24,8 +24,8 @@ Membutuhkan NusaHR PRO (modul berbayar terpisah: hr_payroll_indonesia_pro):
 Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
 - NusaBoard Executive Dashboard (nusaboard_executive_dashboard): dashboard analitik bisnis eksekutif lintas channel; memiliki tab opsional NusaHR & Payroll jika NusaBoard dibeli & diinstall terpisah.
     """,
-    'author': 'NusaHR',
-    'maintainer': 'NusaHR',
+    'author': 'Susilo Raden',
+    'maintainer': 'Susilo Raden',
     'support': 'susilojkt@gmail.com',
     'website': 'https://demo.nusahr.id',
     'live_test_url': 'https://demo.nusahr.id',
