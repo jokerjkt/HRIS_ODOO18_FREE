@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaHR Free &amp; PRO — Promo Media Showcase (Odoo 18, 19 &amp; 20 CE)</title>
+<style>
+  :root {
+    --bg: #060b18; --card: #0f172a; --border: rgba(148,163,184,0.22);
+    --text: #f8fafc; --muted: #94a3b8; --gold: #fbbf24; --emerald: #34d399; --blue: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 10% 10%, rgba(16,185,129,0.22), transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(245,158,11,0.16), transparent 45%), var(--bg);
+    color: var(--text); line-height: 1.55; padding: 36px 24px 64px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 34px; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); color: #a7f3d0; margin-bottom: 12px; }
+  h1 { font-size: 40px; font-weight: 900; letter-spacing: -0.6px; margin-bottom: 10px; }
+  h1 span { color: var(--emerald); }
+  header p { color: var(--muted); max-width: 820px; margin: 0 auto; font-size: 16px; }
+  .tabs { display: flex; justify-content: center; gap: 10px; margin: 26px 0 22px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .tab-btn.active { background: linear-gradient(135deg, #34d399, #059669); color: #06281e; border-color: transparent; }
+  .section { background: rgba(15,23,42,0.78); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  .section h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .section .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .media-card { background: #0b1224; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .media-card img { width: 100%; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.08); }
+  .media-card .cap { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; }
+  .media-card .cap span { color: var(--muted); font-weight: 600; }
+  .ver-panel { display: none; }
+  .ver-panel.active { display: block; }
+  .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; align-items: center; background: rgba(6,78,59,0.28); border: 1px solid rgba(52,211,153,0.35); border-radius: 12px; padding: 18px 22px; }
+  .calc input[type=range] { width: 100%; accent-color: #fbbf24; margin-top: 6px; }
+  .calc select { background: #0b1224; color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-weight: 700; margin-top: 6px; width: 100%; }
+  .kpi-num { font-size: 24px; font-weight: 900; color: var(--emerald); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="pill">NUSAHR FREE &amp; PRO • MEDIA PROMO KIT</div>
+    <h1>Full Promo Media — <span>Odoo 18, 19 &amp; 20 CE</span></h1>
+    <p>Galeri aset pemasaran resmi NusaHR (40+ fitur HRIS &amp; Payroll Indonesia: PPh 21 TER PP 58/2023, BPJS 2026, Auto-Jurnal GL, e-Bupot Coretax XML, ZKTeco/ADMS, Mobile PWA Selfie+GPS, &amp; Kiosk Mode).</p>
+  </header>
+
+  <div class="section">
+    <h2>Kalkulator Penghematan vs SaaS HRIS Lokal (Per-Karyawan)</h2>
+    <p class="sub">Hitung estimasi penghematan tahunan perusahaan Anda menggunakan NusaHR PRO (Unlimited Karyawan) dibanding SaaS HRIS berbayar per kepala (asumsi rata-rata Rp 25.000/karyawan/bulan).</p>
+    <div class="calc">
+      <div>
+        <label style="font-weight:800;font-size:13.5px;">Jumlah Karyawan: <span id="empCount" style="color:#fbbf24;">50</span> Orang</label>
+        <input id="empSlider" type="range" min="10" max="500" step="5" value="50" oninput="updateCalc()">
+      </div>
+      <div>
+        <label style="font-weight:800;font-size:13.5px;">Pilih Versi Odoo CE</label>
+        <select id="odooVer" onchange="updateCalc()">
+          <option value="1600000|$100 USD|Rp 1,6 Jt/thn">Odoo 18.0 CE ($100 / Rp 1,6 Jt)</option>
+          <option value="1800000|$110 USD|Rp 1,8 Jt/thn">Odoo 19.0 CE ($110 / Rp 1,8 Jt)</option>
+          <option value="1950000|$115 USD|Rp 1,95 Jt/thn">Odoo 20.0 CE ($115 / Rp 1,95 Jt)</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#94a3b8;font-weight:700;">SaaS HRIS Lokal (Rp 25 rb/krywn/bln)</div>
+        <div id="saasCost" style="font-size:19px;font-weight:800;color:#fca5a5;">Rp 15.000.000 / tahun</div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#94a3b8;font-weight:700;">NusaHR PRO (Unlimited Karyawan)</div>
+        <div id="nusaCost" style="font-size:19px;font-weight:800;color:#fde68a;">Rp 1,6 Jt/thn ($100)</div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#94a3b8;font-weight:700;">Estimasi Hemat Tahunan</div>
+        <div id="saveCost" class="kpi-num">Rp 13.500.000 / thn</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showVer('banners', this)">Banner Versi 18 / 19 / 20</button>
+    <button class="tab-btn" onclick="showVer('features', this)">Infografis 40+ Fitur &amp; Biaya</button>
+    <button class="tab-btn" onclick="showVer('social', this)">Social Media &amp; Carousel</button>
+    <button class="tab-btn" onclick="showVer('live', this)">Live UI Screenshots</button>
+  </div>
+
+  <div id="panel-banners" class="ver-panel active">
+    <div class="section">
+      <h2>Hero Banners Spesifik Versi Odoo 18.0, 19.0 &amp; 20.0 CE</h2>
+      <p class="sub">Penyesuaian harga PRO per generasi Odoo: <b>$100 (Odoo 18)</b> &bull; <b>$110 (Odoo 19)</b> &bull; <b>$115 (Odoo 20)</b>.</p>
+      <div class="grid-3">
+        <div class="media-card"><img src="banner_18.png" alt="Banner Odoo 18"><div class="cap">Odoo 18.0 CE ($100 / Rp 1,6 Jt) <span>1280×640</span></div></div>
+        <div class="media-card"><img src="banner_19.png" alt="Banner Odoo 19"><div class="cap">Odoo 19.0 CE ($110 / Rp 1,8 Jt) <span>1280×640</span></div></div>
+        <div class="media-card"><img src="banner_20.png" alt="Banner Odoo 20"><div class="cap">Odoo 20.0 CE ($115 / Rp 1,95 Jt) <span>1280×640</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-features" class="ver-panel">
+    <div class="section">
+      <h2>6 Infografis Fitur Lengkap, Arsitektur &amp; Ekosistem Nusa Suite</h2>
+      <p class="sub">Menampilkan seluruh 40+ fitur NusaHR Free &amp; PRO serta sinergi Power Trio bersama NusaAccounting &amp; NusaBoard.</p>
+      <div class="grid-3">
+        <div class="media-card"><img src="promo_01_features_overview.png"><div class="cap">01. Peta Fitur Free vs PRO <span>1280×720</span></div></div>
+        <div class="media-card"><img src="promo_02_pph21_bpjs.png"><div class="cap">02. PPh 21 TER, BPJS 2026 &amp; Coretax <span>1280×720</span></div></div>
+        <div class="media-card"><img src="promo_03_hr_ops_loan_shift.png"><div class="cap">03. Lembur, THR, Pinjaman, Shift &amp; GL <span>1280×720</span></div></div>
+        <div class="media-card"><img src="promo_04_attendance_mobile_kiosk.png"><div class="cap">04. ZKTeco, Mobile PWA &amp; Kiosk <span>1280×720</span></div></div>
+        <div class="media-card"><img src="promo_05_multiversion_18_19_20.png"><div class="cap">05. Odoo 18 / 19 / 20 &amp; Harga <span>1280×720</span></div></div>
+        <div class="media-card"><img src="promo_06_ecosystem_nusasuite.png"><div class="cap">06. Power Trio Nusa Suite <span>1280×720</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-social" class="ver-panel">
+    <div class="section">
+      <h2>Social Media, LinkedIn &amp; Carousel Slides (18 / 19 / 20)</h2>
+      <p class="sub">Siap posting ke LinkedIn, Instagram Carousel, WhatsApp Broadcast, dan Presentasi Klien B2B.</p>
+      <div class="media-card" style="margin-bottom:18px;">
+        <img src="social_linkedin_18_19_20.png" alt="LinkedIn Launch Banner">
+        <div class="cap">social_linkedin_18_19_20.png — LinkedIn / X Launch Banner <span>1200×628</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="media-card"><img src="social_carousel_1_cover.png"><div class="cap">Slide 1: Cover Multi-Versi 18/19/20 <span>1080×1080</span></div></div>
+        <div class="media-card"><img src="social_carousel_2_payroll_tax.png"><div class="cap">Slide 2: PPh 21 TER, BPJS &amp; Coretax <span>1080×1080</span></div></div>
+        <div class="media-card"><img src="social_carousel_3_attendance_ops.png"><div class="cap">Slide 3: Operasional HR &amp; Absensi <span>1080×1080</span></div></div>
+        <div class="media-card"><img src="social_carousel_4_pricing_roi.png"><div class="cap">Slide 4: ROI &amp; Penyesuaian Biaya 18/19/20 <span>1080×1080</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-live" class="ver-panel">
+    <div class="section">
+      <h2>Tangkapan Layar Live UI NusaHR (Odoo CE)</h2>
+      <p class="sub">Sumber: <code>hr_payroll_indonesia/static/description/img/</code> (9 live screenshots).</p>
+      <div class="grid-3">
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/01_control_center.png"><div class="cap">01. NusaHR Control Center <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/02_payslip_ter.png"><div class="cap">02. Slip Gaji &amp; PPh 21 TER <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/03_payslip_accounting.png"><div class="cap">03. Auto-Jurnal GL Odoo Accounting <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/04_ebupot_coretax.png"><div class="cap">04. e-Bupot 21 Coretax XML <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/07_bpjs_rekap.png"><div class="cap">05. Rekap &amp; Submission BPJS <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/06_nusaboard_hr.png"><div class="cap">06. Tab NusaHR di NusaBoard <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/08_absensi_mobile.png"><div class="cap">07. Absensi Mobile PWA Geofence <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/09_kiosk_mode.png"><div class="cap">08. NusaHR Attendance Kiosk <span>Live UI</span></div></div>
+        <div class="media-card"><img src="../../hr_payroll_indonesia/static/description/img/05_panduan_nusahr.png"><div class="cap">09. Panduan In-App 14 Topik <span>Live UI</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>NusaHR Free &amp; PRO &bull; Author: Susilo Raden (susilojkt@gmail.com) &bull; Demo: https://demo.nusahr.id &bull; Odoo 18.0 / 19.0 / 20.0 CE</footer>
+</div>
+<script>
+function showVer(id, btn) {
+  document.querySelectorAll('.ver-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function updateCalc() {
+  const emp = parseInt(document.getElementById('empSlider').value, 10);
+  const parts = document.getElementById('odooVer').value.split('|');
+  const b2bAnnual = parseInt(parts[0], 10);
+  const usdLabel = parts[1];
+  const idrLabel = parts[2];
+  document.getElementById('empCount').textContent = emp;
+  const saas = emp * 25000 * 12;
+  const save = Math.max(0, saas - b2bAnnual);
+  const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+  document.getElementById('saasCost').textContent = fmt(saas) + ' / tahun';
+  document.getElementById('nusaCost').textContent = idrLabel + ' (' + usdLabel + ')';
+  document.getElementById('saveCost').textContent = fmt(save) + ' / thn';
+}
+updateCalc();
+</script>
+</body>
+</html>
