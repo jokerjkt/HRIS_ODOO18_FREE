@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'NusaHR Free — Indonesian HR & Payroll (PPh 21 & BPJS)',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Human Resources/Payroll',
     'summary': 'NusaHR Free Edition (Evaluasi 5 Hari): PPh 21 TER PP 58/2023, BPJS 2026, Slip Gaji, Auto-Jurnal GL Odoo Accounting, Dashboard Internal, Absensi Mobile & Kiosk',
     'description': """
@@ -46,12 +46,10 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
         'python': ['openpyxl', 'requests'],
     },
     'data': [
-        # Security (groups first, then ACLs)
+        # Security (groups first, then unified ir.access)
         'security/hr_role_security.xml',
         'security/hr_overtime_security.xml',
-        'security/ir.model.access.csv',
-        # Record Rules for data isolation
-        'security/hr_attendance_security.xml',
+        'security/ir.access.csv',
         # Data
         'data/hr_bpjs_rate_data.xml',
         'data/hr_leave_type_data.xml',
@@ -106,8 +104,6 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
         'views/hr_bpjs_submission_views.xml',
         # Menu (references all actions above)
         'views/menu_views.xml',
-        # Security (ACL for TransientModel — loaded after Python models)
-        'security/hr_payroll_security.xml',
         # PWA
         'views/pwa_views.xml',
     ],

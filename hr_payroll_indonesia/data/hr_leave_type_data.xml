@@ -9,66 +9,82 @@
              ================================================================ -->
 
         <!-- Cuti Tahunan — 12 hari kerja per tahun -->
-        <record id="holiday_status_annual" model="hr.leave.type">
+        <record id="holiday_status_annual" model="hr.work.entry.type">
             <field name="name">Cuti Tahunan</field>
-            <field name="requires_allocation">yes</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_TAHUNAN</field>
+            <field name="requires_allocation" eval="True"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">1</field>
         </record>
 
         <!-- Cuti Sakit -->
-        <record id="holiday_status_sick" model="hr.leave.type">
+        <record id="holiday_status_sick" model="hr.work.entry.type">
             <field name="name">Cuti Sakit</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_SAKIT</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">2</field>
         </record>
 
         <!-- Cuti Melahirkan — 3 bulan (90 hari) -->
-        <record id="holiday_status_maternity" model="hr.leave.type">
+        <record id="holiday_status_maternity" model="hr.work.entry.type">
             <field name="name">Cuti Melahirkan</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_LAHIR</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">4</field>
         </record>
 
         <!-- Cuti Haid — 2 hari pertama masa haid -->
-        <record id="holiday_status_menstrual" model="hr.leave.type">
+        <record id="holiday_status_menstrual" model="hr.work.entry.type">
             <field name="name">Cuti Haid</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_HAID</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">9</field>
         </record>
 
         <!-- Cuti Menikah — 3 hari kerja -->
-        <record id="holiday_status_marriage" model="hr.leave.type">
+        <record id="holiday_status_marriage" model="hr.work.entry.type">
             <field name="name">Cuti Menikah</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_NIKAH</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">6</field>
         </record>
 
         <!-- Cuti Anggota Keluarga Meninggal — 2 hari kerja -->
-        <record id="holiday_status_bereavement" model="hr.leave.type">
+        <record id="holiday_status_bereavement" model="hr.work.entry.type">
             <field name="name">Cuti Anggota Keluarga Meninggal</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_DUKA</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">5</field>
         </record>
 
         <!-- Cuti Ibadah (Haji/Umroh) -->
-        <record id="holiday_status_pilgrimage" model="hr.leave.type">
+        <record id="holiday_status_pilgrimage" model="hr.work.entry.type">
             <field name="name">Cuti Ibadah Haji/Umroh</field>
-            <field name="requires_allocation">yes</field>
-            <field name="time_type">leave</field>
+            <field name="code">IDN_CT_IBADAH</field>
+            <field name="requires_allocation" eval="True"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">1.0</field>
             <field name="color">7</field>
         </record>
 
         <!-- Cuti Tanpa Gaji (Unpaid Leave) -->
-        <record id="holiday_status_unpaid" model="hr.leave.type">
+        <record id="holiday_status_unpaid" model="hr.work.entry.type">
             <field name="name">Cuti Tanpa Gaji</field>
-            <field name="requires_allocation">no</field>
-            <field name="time_type">other</field>
+            <field name="code">IDN_CT_UNPAID</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="count_as">absence</field>
+            <field name="amount_rate">0.0</field>
             <field name="color">8</field>
         </record>
 

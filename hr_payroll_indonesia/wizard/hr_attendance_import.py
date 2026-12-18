@@ -134,7 +134,7 @@ class HrAttendanceImportWizard(models.TransientModel):
         if not self.file:
             raise ValidationError('Upload file absensi!')
 
-        file_content = base64.b64decode(self.file)
+        file_content = bytes(self.file)
         file_name = self.file_name or 'data.csv'
 
         connector = self.env['hr.attendance.connector.csv']

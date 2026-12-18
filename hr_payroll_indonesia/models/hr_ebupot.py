@@ -243,14 +243,14 @@ class HrEbupot(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': f'eBupot_{self.name}.xml',
             'type': 'binary',
-            'datas': base64.b64encode(self.xml_content.encode('utf-8')),
+            'raw': self.xml_content.encode('utf-8'),
             'res_model': 'hr.ebupot',
             'res_id': self.id,
         })
 
         return {
             'type': 'ir.actions.act_url',
-            'url': f'/web/content/{attachment.id}?download=true',
+            'url': f'/web/content/{attachment.id}?field=raw&download=true',
             'target': 'self',
         }
 
@@ -295,13 +295,13 @@ class HrEbupot(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': 'Template_eBupot_BPPU.xml',
             'type': 'binary',
-            'datas': base64.b64encode(template.encode('utf-8')),
+            'raw': template.encode('utf-8'),
             'res_model': 'hr.ebupot',
         })
 
         return {
             'type': 'ir.actions.act_url',
-            'url': f'/web/content/{attachment.id}?download=true',
+            'url': f'/web/content/{attachment.id}?field=raw&download=true',
             'target': 'self',
         }
 
@@ -341,12 +341,12 @@ class HrEbupot(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': f'eBupot_BPPU_Batch_{ebupots[0].year}_{fields.Date.today().strftime("%Y%m%d")}.xml',
             'type': 'binary',
-            'datas': base64.b64encode(xml_content.encode('utf-8')),
+            'raw': xml_content.encode('utf-8'),
             'res_model': 'hr.ebupot',
         })
 
         return {
             'type': 'ir.actions.act_url',
-            'url': f'/web/content/{attachment.id}?download=true',
+            'url': f'/web/content/{attachment.id}?field=raw&download=true',
             'target': 'self',
         }

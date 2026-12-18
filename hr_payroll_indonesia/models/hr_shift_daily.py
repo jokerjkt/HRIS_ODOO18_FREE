@@ -37,7 +37,7 @@ class HrShiftDaily(models.Model):
     is_rest = fields.Boolean(string='Hari Libur (Rotasi)', default=False)
     is_weekend = fields.Boolean(string='Akhir Pekan', compute='_compute_is_weekend', store=True)
     work_entry_id = fields.Many2one(
-        'hr.work.entry', string='Work Entry', readonly=True,
+        'hr.time.rule', string='Work Entry', readonly=True,
     )
     note = fields.Text(string='Catatan')
     day_of_week = fields.Char(

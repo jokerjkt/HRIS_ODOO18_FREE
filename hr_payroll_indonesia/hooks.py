@@ -20,17 +20,17 @@ def post_init_hook(env):
     today_str = date.today().isoformat()
     # Compute hash using the same logic as trial_mixin
     # Read secret from config parameter (single source of truth)
-    secret = env['ir.config_parameter'].get_param(
+    secret = env['ir.config_parameter'].get_str(
         'hr_payroll_indonesia.trial_secret', 'a]3$x7K!mP2vQ9wR!z#L'
     )
     raw = f"{today_str}:{secret}:{env.cr.dbname}"
     import hashlib
     hash_val = hashlib.sha256(raw.encode()).hexdigest()
 
-    env['ir.config_parameter'].set_param(
+    env['ir.config_parameter'].set_str(
         'hr_payroll_indonesia.trial_install_date', today_str
     )
-    env['ir.config_parameter'].set_param(
+    env['ir.config_parameter'].set_str(
         'hr_payroll_indonesia.trial_hash', hash_val
     )
     _logger.info('Trial install date set: %s (hash: %s...)', today_str, hash_val[:16])

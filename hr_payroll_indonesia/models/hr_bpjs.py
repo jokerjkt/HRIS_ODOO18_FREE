@@ -114,11 +114,11 @@ class HrBpjs(models.Model):
 
         params = self.env['ir.config_parameter'].sudo()
         try:
-            jp_max_wage = float(params.get_param('hr_payroll_indonesia.bpjs_jp_max_wage', JP_MAX_WAGE) or JP_MAX_WAGE)
+            jp_max_wage = float(params.get_str('hr_payroll_indonesia.bpjs_jp_max_wage', str(JP_MAX_WAGE)) or JP_MAX_WAGE)
         except (TypeError, ValueError):
             jp_max_wage = JP_MAX_WAGE
         try:
-            kes_max_wage = float(params.get_param('hr_payroll_indonesia.bpjs_kes_max_wage', BPJS_KES_MAX_WAGE) or BPJS_KES_MAX_WAGE)
+            kes_max_wage = float(params.get_str('hr_payroll_indonesia.bpjs_kes_max_wage', str(BPJS_KES_MAX_WAGE)) or BPJS_KES_MAX_WAGE)
         except (TypeError, ValueError):
             kes_max_wage = BPJS_KES_MAX_WAGE
 

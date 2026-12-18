@@ -11,7 +11,6 @@
             <field name="model">hr.payslip</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">hr_payroll_indonesia.report_bukti_potong</field>
-            <field name="report_file">hr_payroll_indonesia.report_bukti_potong</field>
         </record>
 
         <template id="report_bukti_potong">
@@ -36,7 +35,7 @@
                                     </t>
                                 </p>
                                 <p style="color: #666; margin: 0;">
-                                    Tahun Pajak: <strong><t t-esc="slip.date_from.year"/></strong>
+                                    Tahun Pajak: <strong><t t-out="slip.date_from.year"/></strong>
                                 </p>
                             </div>
 
@@ -48,17 +47,17 @@
                                 <table class="table table-sm table-borderless mt-1" style="margin-bottom: 0;">
                                     <tr>
                                         <td style="width: 40%; color: #666;">NPWP Perusahaan</td>
-                                        <td>: <t t-esc="slip.company_id.vat or '-'"/></td>
+                                        <td>: <t t-out="slip.company_id.vat or '-'"/></td>
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">Nama Perusahaan</td>
-                                        <td>: <t t-esc="slip.company_id.name"/></td>
+                                        <td>: <t t-out="slip.company_id.name"/></td>
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">Alamat</td>
                                         <td>:
-                                            <t t-esc="slip.company_id.street or ''"/>
-                                            <t t-if="slip.company_id.city">, <t t-esc="slip.company_id.city"/></t>
+                                            <t t-out="slip.company_id.street or ''"/>
+                                            <t t-if="slip.company_id.city">, <t t-out="slip.company_id.city"/></t>
                                         </td>
                                     </tr>
                                 </table>
@@ -70,7 +69,7 @@
                                 <table class="table table-sm table-borderless mt-1" style="margin-bottom: 0;">
                                     <tr>
                                         <td style="width: 40%; color: #666;">NPWP</td>
-                                        <td>: <t t-esc="slip.employee_id.npwp or slip.employee_id.nik or 'TIDAK MEMILIKI NPWP/NIK'"/>
+                                        <td>: <t t-out="slip.employee_id.npwp or slip.employee_id.nik or 'TIDAK MEMILIKI NPWP/NIK'"/>
                                             <t t-if="not slip.employee_id.npwp_has and not slip.employee_id.nik">
                                                 <span class="badge badge-danger ml-2">Tarif +20% (Pasal 17)</span>
                                             </t>
@@ -78,19 +77,19 @@
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">Nama</td>
-                                        <td>: <t t-esc="slip.employee_id.name"/></td>
+                                        <td>: <t t-out="slip.employee_id.name"/></td>
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">NIK</td>
-                                        <td>: <t t-esc="slip.employee_id.nik or '-'"/></td>
+                                        <td>: <t t-out="slip.employee_id.nik or '-'"/></td>
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">Status PTKP</td>
-                                        <td>: <t t-esc="slip.employee_id.ptkp_status"/></td>
+                                        <td>: <t t-out="slip.employee_id.ptkp_status"/></td>
                                     </tr>
                                     <tr>
                                         <td style="color: #666;">Jumlah Tanggungan</td>
-                                        <td>: <t t-esc="slip.employee_id.ptkp_status.split('/')[-1] if slip.employee_id.ptkp_status else '0'"/> orang</td>
+                                        <td>: <t t-out="slip.employee_id.ptkp_status.split('/')[-1] if slip.employee_id.ptkp_status else '0'"/> orang</td>
                                     </tr>
                                 </table>
                             </div>
@@ -104,61 +103,61 @@
                                         <tbody>
                                             <tr>
                                                 <td style="color: #666;">1. Gaji Pokok / Pensiun</td>
-                                                <td class="text-right">Rp <t t-esc="'{:,.0f}'.format(pph.gaji_pokok)"/></td>
+                                                <td class="text-right">Rp <t t-out="'{:,.0f}'.format(pph.gaji_pokok)"/></td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">2. Tunjangan Tetap</td>
-                                                <td class="text-right">Rp <t t-esc="'{:,.0f}'.format(pph.tunjangan_tetap)"/></td>
+                                                <td class="text-right">Rp <t t-out="'{:,.0f}'.format(pph.tunjangan_tetap)"/></td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">3. Tunjangan Tidak Tetap / Bonus / THR</td>
-                                                <td class="text-right">Rp <t t-esc="'{:,.0f}'.format(pph.tunjangan_lain + pph.bonus_thr)"/></td>
+                                                <td class="text-right">Rp <t t-out="'{:,.0f}'.format(pph.tunjangan_lain + pph.bonus_thr)"/></td>
                                             </tr>
                                             <tr style="background: #e8eaf6;">
                                                 <td><strong>4. Penghasilan Bruto Sebulan</strong></td>
-                                                <td class="text-right"><strong>Rp <t t-esc="'{:,.0f}'.format(pph.penghasilan_bruto)"/></strong></td>
+                                                <td class="text-right"><strong>Rp <t t-out="'{:,.0f}'.format(pph.penghasilan_bruto)"/></strong></td>
                                             </tr>
                                             <tr style="background: #e8eaf6;">
                                                 <td><strong>5. Penghasilan Bruto Setahun</strong></td>
-                                                <td class="text-right"><strong>Rp <t t-esc="'{:,.0f}'.format(pph.penghasilan_bruto_tahunan)"/></strong></td>
+                                                <td class="text-right"><strong>Rp <t t-out="'{:,.0f}'.format(pph.penghasilan_bruto_tahunan)"/></strong></td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">6. Biaya Jabatan (5%, maks Rp 6.000.000/tahun)</td>
-                                                <td class="text-right">(Rp <t t-esc="'{:,.0f}'.format(pph.biaya_jabatan * 12)"/>)</td>
+                                                <td class="text-right">(Rp <t t-out="'{:,.0f}'.format(pph.biaya_jabatan * 12)"/>)</td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">7. Iuran JHT Karyawan (2%)</td>
-                                                <td class="text-right">(Rp <t t-esc="'{:,.0f}'.format(pph.bpjs_tk_jht_emp * 12)"/>)</td>
+                                                <td class="text-right">(Rp <t t-out="'{:,.0f}'.format(pph.bpjs_tk_jht_emp * 12)"/>)</td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">8. Iuran JP Karyawan (1%)</td>
-                                                <td class="text-right">(Rp <t t-esc="'{:,.0f}'.format(pph.bpjs_tk_jp_emp * 12)"/>)</td>
+                                                <td class="text-right">(Rp <t t-out="'{:,.0f}'.format(pph.bpjs_tk_jp_emp * 12)"/>)</td>
                                             </tr>
                                             <tr style="background: #e3f2fd;">
                                                 <td><strong>9. Penghasilan Neto Setahun</strong></td>
-                                                <td class="text-right"><strong>Rp <t t-esc="'{:,.0f}'.format(pph.penghasilan_neto)"/></strong></td>
+                                                <td class="text-right"><strong>Rp <t t-out="'{:,.0f}'.format(pph.penghasilan_neto)"/></strong></td>
                                             </tr>
                                             <tr>
-                                                <td style="color: #666;">10. PTKP (<t t-esc="pph.ptkp_status"/>)</td>
-                                                <td class="text-right">(Rp <t t-esc="'{:,.0f}'.format(pph.ptkp_amount)"/>)</td>
+                                                <td style="color: #666;">10. PTKP (<t t-out="pph.ptkp_status"/>)</td>
+                                                <td class="text-right">(Rp <t t-out="'{:,.0f}'.format(pph.ptkp_amount)"/>)</td>
                                             </tr>
                                             <tr style="background: #fff3e0;">
                                                 <td><strong>11. Penghasilan Kena Pajak (PKP) Setahun</strong></td>
-                                                <td class="text-right"><strong>Rp <t t-esc="'{:,.0f}'.format(pph.pkp_tahunan)"/></strong></td>
+                                                <td class="text-right"><strong>Rp <t t-out="'{:,.0f}'.format(pph.pkp_tahunan)"/></strong></td>
                                             </tr>
                                             <tr>
                                                 <td style="color: #666;">12. PPh 21 Terutang Setahun (tarif progresif)</td>
-                                                <td class="text-right">Rp <t t-esc="'{:,.0f}'.format(pph.pph21_tahunan)"/></td>
+                                                <td class="text-right">Rp <t t-out="'{:,.0f}'.format(pph.pph21_tahunan)"/></td>
                                             </tr>
                                             <t t-if="not pph.npwp_has">
                                                 <tr style="background: #ffebee;">
                                                     <td style="color: #c62828;">13. Surcharge Tanpa NPWP (+20%)</td>
-                                                    <td class="text-right text-danger">Rp <t t-esc="'{:,.0f}'.format(pph.pph21_surcharge * 12)"/></td>
+                                                    <td class="text-right text-danger">Rp <t t-out="'{:,.0f}'.format(pph.pph21_surcharge * 12)"/></td>
                                                 </tr>
                                             </t>
                                             <tr style="background: #e8f5e9; font-size: 1.1em;">
                                                 <td><strong style="color: #2e7d32;">PPh 21 DIPOTONG BULAN INI</strong></td>
-                                                <td class="text-right"><strong style="color: #2e7d32;">Rp <t t-esc="'{:,.0f}'.format(pph.pph21_final)"/></strong></td>
+                                                <td class="text-right"><strong style="color: #2e7d32;">Rp <t t-out="'{:,.0f}'.format(pph.pph21_final)"/></strong></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -183,21 +182,21 @@
                                     <p style="color: #666;">Penerima Bukti Potong,</p>
                                     <br/><br/><br/>
                                     <p style="border-top: 1px solid #ccc; padding-top: 5px; display: inline-block; width: 200px;">
-                                        ( <t t-esc="slip.employee_id.name"/> )
+                                        ( <t t-out="slip.employee_id.name"/> )
                                     </p>
-                                    <p class="small" style="color: #666;">NPWP: <t t-esc="slip.employee_id.npwp or '-'"/></p>
+                                    <p class="small" style="color: #666;">NPWP: <t t-out="slip.employee_id.npwp or '-'"/></p>
                                 </div>
                                 <div class="col-6 text-center">
                                     <p style="color: #666;">
-                                        <t t-esc="slip.company_id.city or '________________'"/>,
-                                        <t t-esc="slip.date_to.strftime('%d %B %Y')"/>
+                                        <t t-out="slip.company_id.city or '________________'"/>,
+                                        <t t-out="slip.date_to.strftime('%d %B %Y')"/>
                                     </p>
                                     <p style="color: #666;">Pemotong Pajak,</p>
                                     <br/><br/><br/>
                                     <p style="border-top: 1px solid #ccc; padding-top: 5px; display: inline-block; width: 200px;">
                                         ( _________________________ )
                                     </p>
-                                    <p class="small" style="color: #666;"><t t-esc="slip.company_id.name"/></p>
+                                    <p class="small" style="color: #666;"><t t-out="slip.company_id.name"/></p>
                                 </div>
                             </div>
 

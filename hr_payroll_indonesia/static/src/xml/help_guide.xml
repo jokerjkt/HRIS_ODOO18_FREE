@@ -20,7 +20,7 @@
                                         t-att-class="{'active': state.activeSection === section.id}"
                                         t-on-click="() => this.selectSection(section.id)">
                                     <i t-attf-class="fa #{section.icon} me-2" style="width: 20px;"/>
-                                    <span t-esc="section.title"/>
+                                    <span t-out="section.title"/>
                                 </button>
                             </t>
                         </div>
@@ -32,25 +32,25 @@
                     <div class="card shadow-sm" style="border: 1px solid var(--ng-border-color, #e2e8f0); border-radius: 12px; background: var(--ng-surface-bg, #ffffff);">
                         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"
                              style="background: var(--ng-surface-subtle, #f1f5f9); border-bottom: 1px solid var(--ng-border-color, #e2e8f0); padding: 14px 18px;">
-                            <h4 class="mb-0" style="font-weight: 700; color: var(--ng-text-primary, #0f172a);" t-esc="currentGuide.title"/>
+                            <h4 class="mb-0" style="font-weight: 700; color: var(--ng-text-primary, #0f172a);" t-out="currentGuide.title"/>
                             <span t-if="currentGuide.regulasi"
                                   class="badge rounded-pill"
                                   style="background: rgba(37, 99, 235, 0.12); color: #1d4ed8; font-size: 11px; padding: 6px 12px;"
-                                  t-esc="currentGuide.regulasi"/>
+                                  t-out="currentGuide.regulasi"/>
                         </div>
                         <div class="card-body" style="padding: 20px;">
                             <div t-if="currentGuide.note"
                                  class="alert alert-light mb-3"
                                  style="background: var(--ng-surface-subtle, #f8fafc); border: 1px solid var(--ng-border-color, #e2e8f0); border-left: 4px solid var(--ng-accent, #2563eb); color: var(--ng-text-primary, #0f172a);">
                                 <i class="fa fa-lightbulb-o me-2" style="color: var(--ng-accent, #2563eb);"/>
-                                <span t-esc="currentGuide.note"/>
+                                <span t-out="currentGuide.note"/>
                             </div>
 
                             <!-- Operational steps -->
                             <t t-if="currentGuide.steps">
                                 <ol style="font-size: 14px; line-height: 1.9; padding-left: 20px; color: var(--ng-text-primary, #1e293b);">
                                     <t t-foreach="currentGuide.steps" t-as="step" t-key="step_index">
-                                        <li class="mb-1" t-esc="step"/>
+                                        <li class="mb-1" t-out="step"/>
                                     </t>
                                 </ol>
                             </t>
@@ -67,8 +67,8 @@
                                     <tbody>
                                         <t t-foreach="currentGuide.items" t-as="item" t-key="item.role">
                                             <tr>
-                                                <td><strong t-esc="item.role"/></td>
-                                                <td t-esc="item.akses"/>
+                                                <td><strong t-out="item.role"/></td>
+                                                <td t-out="item.akses"/>
                                             </tr>
                                         </t>
                                     </tbody>

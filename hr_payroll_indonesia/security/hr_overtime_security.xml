@@ -19,37 +19,5 @@
             <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
         </record>
 
-        <!-- ================================================================
-             Record Rules — Overtime
-             ================================================================ -->
-
-        <!-- Karyawan hanya bisa lihat lembur milik sendiri -->
-        <record id="rule_overtime_employee_own" model="ir.rule">
-            <field name="name">Lembur: Karyawan hanya lihat milik sendiri</field>
-            <field name="model_id" ref="model_hr_overtime"/>
-            <field name="groups" eval="[(4, ref('group_hr_overtime_user'))]"/>
-            <field name="domain_force">[
-                '|',
-                ('employee_id.user_id', '=', user.id),
-                ('manager_id.user_id', '=', user.id)
-            ]</field>
-            <field name="perm_read" eval="True"/>
-            <field name="perm_write" eval="True"/>
-            <field name="perm_create" eval="True"/>
-            <field name="perm_unlink" eval="False"/>
-        </record>
-
-        <!-- Manager bisa lihat semua lembur -->
-        <record id="rule_overtime_manager_all" model="ir.rule">
-            <field name="name">Lembur: Manager lihat semua</field>
-            <field name="model_id" ref="model_hr_overtime"/>
-            <field name="groups" eval="[(4, ref('group_hr_overtime_manager'))]"/>
-            <field name="domain_force">[(1, '=', 1)]</field>
-            <field name="perm_read" eval="True"/>
-            <field name="perm_write" eval="True"/>
-            <field name="perm_create" eval="True"/>
-            <field name="perm_unlink" eval="True"/>
-        </record>
-
     </data>
 </odoo>

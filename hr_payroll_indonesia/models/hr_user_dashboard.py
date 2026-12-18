@@ -126,13 +126,13 @@ class HrUserDashboard(models.TransientModel):
                 [('state', '=', 'confirm')]
             )
             month_start = today.replace(day=1)
-            sick_type = self.env['hr.leave.type'].search(
+            sick_type = self.env['hr.work.entry.type'].search(
                 [('name', 'ilike', 'Cuti Sakit')], limit=1
             )
             rec.cuti_sakit = self.env['hr.leave'].search_count([
                 ('request_date_from', '>=', month_start),
                 ('request_date_to', '<=', today),
-                ('holiday_status_id', '=', sick_type.id),
+                ('work_entry_type_id', '=', sick_type.id),
             ]) if sick_type else 0
 
             # Expense

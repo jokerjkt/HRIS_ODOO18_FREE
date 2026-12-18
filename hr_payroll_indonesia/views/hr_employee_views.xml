@@ -157,7 +157,7 @@
             <field name="model">hr.employee</field>
             <field name="inherit_id" ref="hr.view_employee_tree"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='job_id']" position="after">
+                <xpath expr="//field[@name='job_title']" position="after">
                     <field name="nik" optional="show"/>
                     <field name="ptkp_status" optional="show"/>
                 </xpath>

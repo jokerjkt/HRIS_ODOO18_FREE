@@ -11,7 +11,6 @@
             <field name="model">hr.payslip</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">hr_payroll_indonesia.report_bank_payment_list</field>
-            <field name="report_file">hr_payroll_indonesia.report_bank_payment_list</field>
             <field name="binding_model_id" ref="model_hr_payslip"/>
             <field name="binding_type">report</field>
         </record>
@@ -33,11 +32,11 @@
                                     DAFTAR PEMBAYARAN GAJI VIA BANK TRANSFER
                                 </h2>
                                 <h4 style="color: #555; font-weight: normal;">
-                                    Periode: <t t-esc="record.date_from"/>
-                                    s/d <t t-esc="record.date_to"/>
+                                    Periode: <t t-out="record.date_from"/>
+                                    s/d <t t-out="record.date_to"/>
                                 </h4>
                                 <p class="text-muted" style="font-size: 10px;">
-                                   Dicetak: <t t-esc="record.create_date" t-options="{'widget': 'date'}"/>
+                                   Dicetak: <t t-out="record.create_date" t-options="{'widget': 'date'}"/>
                                 </p>
                             </div>
 
@@ -47,7 +46,7 @@
                                     <div class="card border-primary">
                                         <div class="card-body text-center py-2">
                                             <small class="text-muted">TOTAL KARYAWAN</small>
-                                            <h4 class="mb-0 text-primary" t-esc="len(docs)"/>
+                                            <h4 class="mb-0 text-primary" t-out="len(docs)"/>
                                         </div>
                                     </div>
                                 </div>
@@ -56,7 +55,7 @@
                                         <div class="card-body text-center py-2">
                                             <small class="text-muted">TOTAL GAJI BERSIH</small>
                                             <h4 class="mb-0 text-success">
-                                                Rp <t t-esc="'{:,.0f}'.format(sum(docs.mapped('net_wage')))"/>
+                                                Rp <t t-out="'{:,.0f}'.format(sum(docs.mapped('net_wage')))"/>
                                             </h4>
                                         </div>
                                     </div>
@@ -66,9 +65,9 @@
                                         <div class="card-body text-center py-2">
                                             <small class="text-muted">PERIODE</small>
                                             <h4 class="mb-0 text-secondary" style="font-size: 14px;">
-                                                <t t-esc="record.date_from"/>
+                                                <t t-out="record.date_from"/>
                                                 s/d
-                                                <t t-esc="record.date_to"/>
+                                                <t t-out="record.date_to"/>
                                             </h4>
                                         </div>
                                     </div>
@@ -92,24 +91,24 @@
                                 <tbody>
                                     <t t-foreach="docs" t-as="slip">
                                         <tr>
-                                            <td class="text-center" t-esc="slip._origin.id"/>
+                                            <td class="text-center" t-out="slip._origin.id"/>
                                             <td>
-                                                <strong t-esc="slip.name"/>
+                                                <strong t-out="slip.name"/>
                                             </td>
                                             <td>
-                                                <strong t-esc="slip.employee_id.name"/>
+                                                <strong t-out="slip.employee_id.name"/>
                                             </td>
-                                            <td t-esc="slip.department_id.name or '-'"/>
-                                            <td t-esc="slip.bank_name or '-'"/>
+                                            <td t-out="slip.department_id.name or '-'"/>
+                                            <td t-out="slip.bank_name or '-'"/>
                                             <td>
                                                 <span t-if="slip.bank_account_number"
-                                                      t-esc="slip.bank_account_number"/>
+                                                      t-out="slip.bank_account_number"/>
                                                 <span t-else="" class="text-danger">BELUM DIISI</span>
                                             </td>
-                                            <td t-esc="slip.bank_account_name or '-'"/>
+                                            <td t-out="slip.bank_account_name or '-'"/>
                                             <td class="text-end">
                                                 <strong style="color: #2e7d32;">
-                                                    Rp <t t-esc="'{:,.0f}'.format(slip.net_wage)"/>
+                                                    Rp <t t-out="'{:,.0f}'.format(slip.net_wage)"/>
                                                 </strong>
                                             </td>
                                         </tr>
@@ -122,7 +121,7 @@
                                         </td>
                                         <td class="text-end" style="color: #1b5e20;">
                                             <strong>
-                                                Rp <t t-esc="'{:,.0f}'.format(sum(docs.mapped('net_wage')))"/>
+                                                Rp <t t-out="'{:,.0f}'.format(sum(docs.mapped('net_wage')))"/>
                                             </strong>
                                         </td>
                                     </tr>

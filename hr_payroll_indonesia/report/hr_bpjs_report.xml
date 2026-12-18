@@ -11,7 +11,6 @@
             <field name="model">hr.bpjs.submission</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">hr_payroll_indonesia.report_bpjs_rekap</field>
-            <field name="report_file">hr_payroll_indonesia.report_bpjs_rekap</field>
         </record>
 
         <template id="report_bpjs_rekap">
@@ -24,11 +23,11 @@
                             <div class="text-center mb-4">
                                 <h2 style="color: #1a237e; margin-bottom: 5px;">REKAP IURAN BPJS</h2>
                                 <h4 style="color: #666; margin-bottom: 5px;">
-                                    <t t-esc="batch.name"/>
+                                    <t t-out="batch.name"/>
                                 </h4>
                                 <p style="color: #666; margin: 0;">
-                                    Periode: <strong><t t-esc="str(batch.period_month).zfill(2)"/>/<t t-esc="batch.period_year"/></strong>
-                                    | Jenis: <strong><t t-esc="dict(batch._fields['service_type']._description_selection(batch.env)).get(batch.service_type, batch.service_type)"/></strong>
+                                    Periode: <strong><t t-out="str(batch.period_month).zfill(2)"/>/<t t-out="batch.period_year"/></strong>
+                                    | Jenis: <strong><t t-out="dict(batch._fields['service_type']._description_selection(batch.env)).get(batch.service_type, batch.service_type)"/></strong>
                                 </p>
                             </div>
 
@@ -44,8 +43,8 @@
                                         <strong>"Generate Data Iuran"</strong> pada form submission ini.
                                     </p>
                                     <div class="mt-4" style="color: #ddd; font-size: 12px;">
-                                        Periode: <t t-esc="str(batch.period_month).zfill(2)"/>/<t t-esc="batch.period_year"/>
-                                        | <t t-esc="dict(batch._fields['service_type']._description_selection(batch.env)).get(batch.service_type, batch.service_type)"/>
+                                        Periode: <t t-out="str(batch.period_month).zfill(2)"/>/<t t-out="batch.period_year"/>
+                                        | <t t-out="dict(batch._fields['service_type']._description_selection(batch.env)).get(batch.service_type, batch.service_type)"/>
                                     </div>
                                 </div>
                             </t>
@@ -86,26 +85,26 @@
                                         <t t-set="grand_total" t-value="0"/>
                                         <t t-foreach="batch.line_ids" t-as="line">
                                             <tr t-att-style="'background: #f5f5f5;' if line_index % 2 == 0 else ''">
-                                                <td class="text-center" style="border-color: #e0e0e0;"><t t-esc="line_index + 1"/></td>
-                                                <td style="border-color: #e0e0e0;"><t t-esc="line.employee_id.name"/></td>
-                                                <td style="border-color: #e0e0e0;"><t t-esc="line.bpjs_no or '-'"/></td>
-                                                <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.wage_base)"/></td>
+                                                <td class="text-center" style="border-color: #e0e0e0;"><t t-out="line_index + 1"/></td>
+                                                <td style="border-color: #e0e0e0;"><t t-out="line.employee_id.name"/></td>
+                                                <td style="border-color: #e0e0e0;"><t t-out="line.bpjs_no or '-'"/></td>
+                                                <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.wage_base)"/></td>
                                                 <t t-if="batch.service_type == 'tk'">
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jkk)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jkm)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jht_comp)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jp_comp)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(0)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jht_emp)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.jp_emp)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(0)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jkk)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jkm)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jht_comp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jp_comp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(0)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jht_emp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.jp_emp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(0)"/></td>
                                                 </t>
                                                 <t t-else="">
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.bpjs_kes_emp)"/></td>
-                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-esc="'{:,.0f}'.format(line.bpjs_kes_comp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.bpjs_kes_emp)"/></td>
+                                                    <td class="text-right" style="border-color: #e0e0e0;"><t t-out="'{:,.0f}'.format(line.bpjs_kes_comp)"/></td>
                                                 </t>
                                                 <td class="text-right font-weight-bold" style="border-color: #e0e0e0; color: #1a237e;">
-                                                    <t t-esc="'{:,.0f}'.format(line.total_iuran)"/>
+                                                    <t t-out="'{:,.0f}'.format(line.total_iuran)"/>
                                                 </td>
                                                 <t t-set="grand_total" t-value="grand_total + line.total_iuran"/>
                                             </tr>
@@ -115,7 +114,7 @@
                                         <tr>
                                             <td colspan="4" style="border-color: #1a237e;">TOTAL</td>
                                             <td class="text-right font-weight-bold" style="border-color: #1a237e;">
-                                                Rp <t t-esc="'{:,.0f}'.format(grand_total)"/>
+                                                Rp <t t-out="'{:,.0f}'.format(grand_total)"/>
                                             </td>
                                         </tr>
                                     </tfoot>
@@ -127,12 +126,12 @@
                                     <table class="table table-bordered mt-2" style="max-width: 500px;">
                                         <tr>
                                             <td style="color: #666;"><strong>Jumlah Karyawan</strong></td>
-                                            <td class="text-right"><t t-esc="batch.total_employee"/></td>
+                                            <td class="text-right"><t t-out="batch.total_employee"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>Total Iuran</strong></td>
                                             <td class="text-right font-weight-bold" style="color: #1a237e;">
-                                                Rp <t t-esc="'{:,.0f}'.format(batch.total_amount)"/>
+                                                Rp <t t-out="'{:,.0f}'.format(batch.total_amount)"/>
                                             </td>
                                         </tr>
                                     </table>
@@ -140,7 +139,7 @@
                             </t>
 
                             <div class="text-muted small mt-4">
-                                <em>Dicetak: <t t-esc="context_today().strftime('%d %B %Y')"/></em>
+                                <em>Dicetak: <t t-out="context_today().strftime('%d %B %Y')"/></em>
                             </div>
 
                         </div>

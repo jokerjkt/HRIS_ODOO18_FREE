@@ -211,14 +211,14 @@ class HrSptTahunan(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': f'SPT_Masa_{self.name}.xml',
             'type': 'binary',
-            'datas': base64.b64encode(self.xml_content.encode('utf-8')),
+            'raw': self.xml_content.encode('utf-8'),
             'res_model': 'hr.spt.tahunan',
             'res_id': self.id,
         })
 
         return {
             'type': 'ir.actions.act_url',
-            'url': f'/web/content/{attachment.id}?download=true',
+            'url': f'/web/content/{attachment.id}?field=raw&download=true',
             'target': 'self',
         }
 

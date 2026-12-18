@@ -49,7 +49,7 @@ class TrialMixin(models.AbstractModel):
     def _compute_trial_hash(self, date_str):
         """Generate tamper-proof SHA-256 hash."""
         # Read secret from config parameter (single source of truth)
-        secret = self.env['ir.config_parameter'].get_param(
+        secret = self.env['ir.config_parameter'].get_str(
             'hr_payroll_indonesia.trial_secret', _DEFAULT_SECRET
         )
         raw = f"{date_str}:{secret}:{self.env.cr.dbname}"
@@ -58,7 +58,7 @@ class TrialMixin(models.AbstractModel):
     @api.model
     def _get_trial_install_date(self):
         """Get install date from ir.config_parameter."""
-        return self.env['ir.config_parameter'].get_param(
+        return self.env['ir.config_parameter'].get_str(
             'hr_payroll_indonesia.trial_install_date'
         )
 
@@ -70,7 +70,7 @@ class TrialMixin(models.AbstractModel):
         if not install_date_str:
             return True  # Not installed yet
 
-        stored_hash = self.env['ir.config_parameter'].get_param(
+        stored_hash = self.env['ir.config_parameter'].get_str(
             'hr_payroll_indonesia.trial_hash'
         )
         expected_hash = self._compute_trial_hash(install_date_str)

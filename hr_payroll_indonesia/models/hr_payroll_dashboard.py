@@ -188,17 +188,17 @@ class HrPayrollDashboard(models.TransientModel):
             rec.cuti_pending = self.env['hr.leave'].search_count(
                 [('state', '=', 'confirm')]
             )
-            sick_type = self.env['hr.leave.type'].search(
+            sick_type = self.env['hr.work.entry.type'].search(
                 [('name', 'ilike', 'Cuti Sakit')], limit=1
             )
             rec.cuti_sakit = self.env['hr.leave'].search_count(
-                domain_month + [('holiday_status_id', '=', sick_type.id)]
+                domain_month + [('work_entry_type_id', '=', sick_type.id)]
             ) if sick_type else 0
-            unpaid_type = self.env['hr.leave.type'].search(
+            unpaid_type = self.env['hr.work.entry.type'].search(
                 [('name', 'ilike', 'Cuti Tanpa Gaji')], limit=1
             )
             rec.cuti_tanpa_gaji = self.env['hr.leave'].search_count(
-                domain_month + [('holiday_status_id', '=', unpaid_type.id)]
+                domain_month + [('work_entry_type_id', '=', unpaid_type.id)]
             ) if unpaid_type else 0
 
     @api.depends()

@@ -123,7 +123,7 @@ class HrBpjsSubmission(models.Model):
                 filename = f'BPJS_KES_{rec.period_year:04d}_{rec.period_month:02d}.csv'
 
             import base64
-            rec.csv_file = base64.b64encode(csv_content.encode('utf-8'))
+            rec.csv_file = base64.b64encode(csv_content.encode('utf-8')).decode('ascii')
             rec.csv_filename = filename
 
     def _generate_csv_tk(self, rec):

@@ -11,7 +11,6 @@
             <field name="model">hr.payslip</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">hr_payroll_indonesia.report_payslip_indonesia</field>
-            <field name="report_file">hr_payroll_indonesia.report_payslip_indonesia</field>
         </record>
 
         <template id="report_payslip_indonesia">
@@ -25,15 +24,15 @@
                                 <div class="col-6">
                                     <h2 style="color: #1a237e; margin-bottom: 5px;">SLIP GAJI</h2>
                                     <p style="color: #666; margin: 0;">
-                                        Periode: <strong><t t-esc="slip.date_from.strftime('%B %Y')"/></strong>
+                                        Periode: <strong><t t-out="slip.date_from.strftime('%B %Y')"/></strong>
                                     </p>
                                 </div>
                                 <div class="col-6 text-right">
-                                    <h4 style="color: #1a237e;"><t t-esc="slip.company_id.name"/></h4>
+                                    <h4 style="color: #1a237e;"><t t-out="slip.company_id.name"/></h4>
                                     <p class="small" style="color: #666; margin: 0;">
-                                        <t t-esc="slip.company_id.street or ''"/><br/>
-                                        <t t-esc="slip.company_id.city or ''"/>
-                                        <t t-if="slip.company_id.country_id">, <t t-esc="slip.company_id.country_id.name"/></t>
+                                        <t t-out="slip.company_id.street or ''"/><br/>
+                                        <t t-out="slip.company_id.city or ''"/>
+                                        <t t-if="slip.company_id.country_id">, <t t-out="slip.company_id.country_id.name"/></t>
                                     </p>
                                 </div>
                             </div>
@@ -46,23 +45,23 @@
                                     <table class="table table-sm table-borderless" style="margin-bottom: 0;">
                                         <tr>
                                             <td style="width: 40%; color: #666;"><strong>Nama</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.name"/></td>
+                                            <td>: <t t-out="slip.employee_id.name"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>NIK</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.nik or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.nik or '-'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>NPWP</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.npwp or slip.employee_id.nik or 'Tidak Ada'"/></td>
+                                            <td>: <t t-out="slip.employee_id.npwp or slip.employee_id.nik or 'Tidak Ada'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>Jabatan</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.job_id.name or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.job_id.name or '-'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>Departemen</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.department_id.name or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.department_id.name or '-'"/></td>
                                         </tr>
                                     </table>
                                 </div>
@@ -70,22 +69,22 @@
                                     <table class="table table-sm table-borderless" style="margin-bottom: 0;">
                                         <tr>
                                             <td style="width: 40%; color: #666;"><strong>Status PTKP</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.ptkp_status or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.ptkp_status or '-'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>No BPJS TK</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.bpjs_tk_no or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.bpjs_tk_no or '-'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>No BPJS Kes</strong></td>
-                                            <td>: <t t-esc="slip.employee_id.bpjs_kes_no or '-'"/></td>
+                                            <td>: <t t-out="slip.employee_id.bpjs_kes_no or '-'"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;"><strong>Periode</strong></td>
                                             <td>:
-                                                <t t-esc="slip.date_from.strftime('%d/%m/%Y')"/>
+                                                <t t-out="slip.date_from.strftime('%d/%m/%Y')"/>
                                                 s/d
-                                                <t t-esc="slip.date_to.strftime('%d/%m/%Y')"/>
+                                                <t t-out="slip.date_to.strftime('%d/%m/%Y')"/>
                                             </td>
                                         </tr>
                                     </table>
@@ -110,17 +109,17 @@
                                     <t t-foreach="slip.line_ids.filtered(lambda l: l.category_id.code == 'BRUTO' and l.total != 0)" t-as="line">
                                         <tr>
                                             <td style="padding-left: 20px; border-color: #e0e0e0;">
-                                                <t t-esc="line.name"/>
+                                                <t t-out="line.name"/>
                                             </td>
                                             <td class="text-right" style="border-color: #e0e0e0;">
-                                                <t t-esc="'{:,.0f}'.format(line.total)"/>
+                                                <t t-out="'{:,.0f}'.format(line.total)"/>
                                             </td>
                                         </tr>
                                     </t>
                                     <tr style="background: #e3f2fd; font-weight: bold;">
                                         <td style="border-color: #bbdefb;">Total Penghasilan Bruto</td>
                                         <td class="text-right" style="border-color: #bbdefb;">
-                                            <t t-esc="'{:,.0f}'.format(sum(slip.line_ids.filtered(lambda l: l.category_id.code == 'BRUTO').mapped('total')))"/>
+                                            <t t-out="'{:,.0f}'.format(sum(slip.line_ids.filtered(lambda l: l.category_id.code == 'BRUTO').mapped('total')))"/>
                                         </td>
                                     </tr>
 
@@ -133,17 +132,17 @@
                                     <t t-foreach="slip.line_ids.filtered(lambda l: l.category_id.code == 'POTONG' and l.total != 0)" t-as="line">
                                         <tr>
                                             <td style="padding-left: 20px; border-color: #e0e0e0;">
-                                                <t t-esc="line.name"/>
+                                                <t t-out="line.name"/>
                                             </td>
                                             <td class="text-right text-danger" style="border-color: #e0e0e0;">
-                                                (<t t-esc="'{:,.0f}'.format(abs(line.total))"/>)
+                                                (<t t-out="'{:,.0f}'.format(abs(line.total))"/>)
                                             </td>
                                         </tr>
                                     </t>
                                     <tr style="background: #fbe9e7; font-weight: bold;">
                                         <td style="border-color: #ffccbc;">Total Potongan</td>
                                         <td class="text-right text-danger" style="border-color: #ffccbc;">
-                                            (<t t-esc="'{:,.0f}'.format(abs(sum(slip.line_ids.filtered(lambda l: l.category_id.code == 'POTONG').mapped('total'))))"/>)
+                                            (<t t-out="'{:,.0f}'.format(abs(sum(slip.line_ids.filtered(lambda l: l.category_id.code == 'POTONG').mapped('total'))))"/>)
                                         </td>
                                     </tr>
                                 </tbody>
@@ -153,7 +152,7 @@
                                             GAJI BERSIH DITERIMA
                                         </th>
                                         <th class="text-right" style="border-color: #c8e6c9; color: #2e7d32;">
-                                            Rp <t t-esc="'{:,.0f}'.format(slip.net_wage)"/>
+                                            Rp <t t-out="'{:,.0f}'.format(slip.net_wage)"/>
                                         </th>
                                     </tr>
                                 </tfoot>
@@ -167,8 +166,8 @@
                                 <table class="table table-sm" style="font-size: 0.85em;">
                                     <t t-foreach="slip.line_ids.filtered(lambda l: l.category_id.code == 'COMP' and l.total != 0)" t-as="line">
                                         <tr>
-                                            <td><t t-esc="line.name"/></td>
-                                            <td class="text-right">Rp <t t-esc="'{:,.0f}'.format(line.total)"/></td>
+                                            <td><t t-out="line.name"/></td>
+                                            <td class="text-right">Rp <t t-out="'{:,.0f}'.format(line.total)"/></td>
                                         </tr>
                                     </t>
                                 </table>
@@ -181,15 +180,15 @@
                                     <table class="table table-sm table-borderless" style="font-size: 0.85em; margin-bottom: 0;">
                                         <tr>
                                             <td style="color: #666;">PKP Tahunan</td>
-                                            <td>: Rp <t t-esc="'{:,.0f}'.format(slip.pph21_pkp)"/></td>
+                                            <td>: Rp <t t-out="'{:,.0f}'.format(slip.pph21_pkp)"/></td>
                                             <td style="color: #666;">Status PTKP</td>
-                                            <td>: <t t-esc="slip.employee_id.ptkp_status"/></td>
+                                            <td>: <t t-out="slip.employee_id.ptkp_status"/></td>
                                         </tr>
                                         <tr>
                                             <td style="color: #666;">PPh 21 Setahun</td>
-                                            <td>: Rp <t t-esc="'{:,.0f}'.format(slip.pph21_tahunan)"/></td>
+                                            <td>: Rp <t t-out="'{:,.0f}'.format(slip.pph21_tahunan)"/></td>
                                             <td style="color: #666;">PPh 21 Bulan Ini</td>
-                                            <td>: Rp <t t-esc="'{:,.0f}'.format(slip.pph21_amount)"/></td>
+                                            <td>: Rp <t t-out="'{:,.0f}'.format(slip.pph21_amount)"/></td>
                                         </tr>
                                     </table>
                                 </div>
@@ -201,7 +200,7 @@
                                     <p style="color: #666;">Karyawan,</p>
                                     <br/><br/><br/>
                                     <p style="border-top: 1px solid #ccc; padding-top: 5px; display: inline-block; width: 200px;">
-                                        ( <t t-esc="slip.employee_id.name"/> )
+                                        ( <t t-out="slip.employee_id.name"/> )
                                     </p>
                                 </div>
                                 <div class="col-6 text-center">
