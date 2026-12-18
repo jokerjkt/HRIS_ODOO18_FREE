@@ -108,51 +108,36 @@
             <field name="bank_account_name">Rizki Ramadan</field>
         </record>
 
-        <!-- ── Demo Contracts ─────────────────────────────────────────────── -->
+        <!-- ── Demo Compensation on Employees (hr.version delegation) ───────── -->
 
-        <record id="demo_contract_1" model="hr.contract">
-            <field name="name">Kontrak Budi Santoso</field>
-            <field name="employee_id" ref="demo_employee_1"/>
+        <record id="demo_employee_1" model="hr.employee">
             <field name="wage">8000000</field>
             <field name="x_tunjangan_tetap">2000000</field>
             <field name="x_tunjangan_tidak_tetap">500000</field>
-            <field name="state">open</field>
         </record>
 
-        <record id="demo_contract_2" model="hr.contract">
-            <field name="name">Kontrak Siti Rahayu</field>
-            <field name="employee_id" ref="demo_employee_2"/>
+        <record id="demo_employee_2" model="hr.employee">
             <field name="wage">12000000</field>
             <field name="x_tunjangan_tetap">3000000</field>
             <field name="x_tunjangan_tidak_tetap">1000000</field>
-            <field name="state">open</field>
         </record>
 
-        <record id="demo_contract_3" model="hr.contract">
-            <field name="name">Kontrak Andi Prasetyo</field>
-            <field name="employee_id" ref="demo_employee_3"/>
+        <record id="demo_employee_3" model="hr.employee">
             <field name="wage">6000000</field>
             <field name="x_tunjangan_tetap">1500000</field>
             <field name="x_tunjangan_tidak_tetap">0</field>
-            <field name="state">open</field>
         </record>
 
-        <record id="demo_contract_4" model="hr.contract">
-            <field name="name">Kontrak Dewi Lestari</field>
-            <field name="employee_id" ref="demo_employee_4"/>
+        <record id="demo_employee_4" model="hr.employee">
             <field name="wage">5000000</field>
             <field name="x_tunjangan_tetap">1000000</field>
             <field name="x_tunjangan_tidak_tetap">0</field>
-            <field name="state">open</field>
         </record>
 
-        <record id="demo_contract_5" model="hr.contract">
-            <field name="name">Kontrak Rizki Ramadan</field>
-            <field name="employee_id" ref="demo_employee_5"/>
+        <record id="demo_employee_5" model="hr.employee">
             <field name="wage">7000000</field>
             <field name="x_tunjangan_tetap">1800000</field>
             <field name="x_tunjangan_tidak_tetap">200000</field>
-            <field name="state">open</field>
         </record>
 
         <!-- ── Set PIN for attendance matching ────────────────────────────── -->

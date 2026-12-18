@@ -208,7 +208,7 @@
                     <filter string="Disetujui" name="approved" domain="[('state','=','approved')]"/>
                     <filter string="Berjalan" name="running" domain="[('state','=','running')]"/>
                     <filter string="Selesai" name="done" domain="[('state','=','done')]"/>
-                    <group expand="0" string="Group By">
+                    <group>
                         <filter string="Karyawan" name="group_employee" context="{'group_by':'employee_id'}"/>
                         <filter string="Departemen" name="group_department" context="{'group_by':'department_id'}"/>
                         <filter string="Status" name="group_state" context="{'group_by':'state'}"/>

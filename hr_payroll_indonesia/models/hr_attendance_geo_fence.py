@@ -57,10 +57,10 @@ class HrAttendanceGeoFence(models.Model):
         string='Mesin Terkait',
     )
 
-    _sql_constraints = [
-        ('code_uniq', 'unique(code, company_id)',
-         'Kode zona harus unik per perusahaan!'),
-    ]
+    _code_uniq = models.Constraint(
+        'unique(code, company_id)',
+        'Kode zona harus unik per perusahaan!',
+    )
 
     @api.constrains('latitude')
     def _check_latitude(self):

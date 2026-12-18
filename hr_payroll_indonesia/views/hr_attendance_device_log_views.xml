@@ -19,7 +19,7 @@
                 <filter name="filter_today" string="Hari Ini"
                         domain="[('timestamp', '>=', context_today().strftime('%Y-%m-%d'))]"/>
                 <separator/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Mesin" name="group_device" context="{'group_by': 'device_id'}"/>
                     <filter string="Karyawan" name="group_employee" context="{'group_by': 'employee_id'}"/>
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
@@ -55,6 +55,7 @@
     <record id="action_import_all_pending_logs" model="ir.actions.server">
         <field name="name">Import Semua Pending</field>
         <field name="model_id" ref="model_hr_attendance_device_log"/>
+        <field name="state">code</field>
         <field name="code">
             if records:
                 records.action_import_all_pending()

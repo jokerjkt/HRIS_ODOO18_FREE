@@ -32,7 +32,7 @@ class SelfieCheckInController(http.Controller):
                 return {}
         return {}
 
-    @http.route('/hr_payroll_indonesia/selfie_checkin_status', type='json',
+    @http.route('/hr_payroll_indonesia/selfie_checkin_status', type='jsonrpc',
                 auth='user', methods=['POST'])
     def selfie_checkin_status(self, **kwargs):
         """Return employee profile, today's attendance state, and optional geofence match."""
@@ -104,7 +104,7 @@ class SelfieCheckInController(http.Controller):
             'inside_fence': inside_fence,
         }
 
-    @http.route('/hr_payroll_indonesia/selfie_checkin', type='json',
+    @http.route('/hr_payroll_indonesia/selfie_checkin', type='jsonrpc',
                 auth='user', methods=['POST'])
     def selfie_checkin(self, **kwargs):
         """

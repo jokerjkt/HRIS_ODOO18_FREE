@@ -137,9 +137,9 @@ class HrThr(models.Model):
             )
             rec.tenure_months = max(months, 0)
 
-            # Gaji dari kontrak aktif
-            contract = rec.employee_id.contract_id
-            wage = contract.wage if contract else 0.0
+            # Gaji dari versi/kontrak aktif
+            version = rec.employee_id.version_id
+            wage = version.wage if version else (rec.employee_id.wage or 0.0)
             rec.monthly_wage = wage
 
             # Proporsi THR

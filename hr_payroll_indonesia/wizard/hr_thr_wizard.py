@@ -73,7 +73,7 @@ class HrThrWizard(models.TransientModel):
                     + (wizard.thr_date.month - join.month)
                 )
                 proportion = min(months / 12.0, 1.0) if months >= 1 else 0.0
-                wage = emp.contract_id.wage if emp.contract_id else 0.0
+                wage = emp.version_id.wage if emp.version_id else (emp.wage or 0.0)
                 total += wage * proportion
             wizard.preview_total = total
 

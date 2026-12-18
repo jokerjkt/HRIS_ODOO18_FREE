@@ -90,9 +90,7 @@ class HrAttendanceDevice(models.Model):
     )
     log_count = fields.Integer(compute='_compute_log_count', string='Jumlah Log')
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'Nama mesin harus unik!'),
-    ]
+    _name_uniq = models.Constraint('unique(name)', 'Nama mesin harus unik!')
 
     def _compute_log_count(self):
         for rec in self:

@@ -3,30 +3,26 @@
     <data>
 
         <!-- ================================================================
-             Contract Form — Tab Tunjangan Indonesia
+             Employee Payroll Tab — Komponen Tunjangan Indonesia (hr.version)
              ================================================================ -->
 
         <record id="view_hr_contract_form_indonesia" model="ir.ui.view">
-            <field name="name">hr.contract.form.indonesia</field>
-            <field name="model">hr.contract</field>
-            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="name">hr.employee.form.indonesia.compensation</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//page[@name='other']" position="after">
-                    <page name="indonesia_compensation" string="Komponen Gaji Indonesia">
-                        <group>
-                            <group string="Tunjangan">
-                                <field name="x_tunjangan_tetap" widget="monetary"
-                                       placeholder="Tunjangan tetap bulanan"/>
-                                <field name="x_tunjangan_tidak_tetap" widget="monetary"
-                                       placeholder="Tunjangan tidak tetap"/>
-                            </group>
-                        </group>
-                        <p class="text-muted small mt-2">
+                <xpath expr="//page[@name='payroll_information']//group[@name='payroll_group']" position="inside">
+                    <group string="Komponen Gaji Indonesia" name="indonesia_compensation" groups="hr.group_hr_manager">
+                        <field name="x_tunjangan_tetap" widget="monetary"
+                               placeholder="Tunjangan tetap bulanan"/>
+                        <field name="x_tunjangan_tidak_tetap" widget="monetary"
+                               placeholder="Tunjangan tidak tetap"/>
+                        <p class="text-muted small mt-2" colspan="2">
                             <i class="fa fa-info-circle"/>
                             Tunjangan tetap menjadi komponen upah dasar untuk perhitungan BPJS Ketenagakerjaan (JHT, JP).
                             Tunjangan tidak tetap merupakan komponen penghasilan lain yang mempengaruhi perhitungan PPh 21.
                         </p>
-                    </page>
+                    </group>
                 </xpath>
             </field>
         </record>

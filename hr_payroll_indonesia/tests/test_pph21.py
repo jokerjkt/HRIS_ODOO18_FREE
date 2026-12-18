@@ -80,10 +80,6 @@ class TestPPh21Model(TransactionCase):
         self.employee = self.env['hr.employee'].create({
             'name': 'Test Karyawan PPh21',
             'ptkp_status': 'TK/0',
-        })
-        self.contract = self.env['hr.contract'].create({
-            'name': 'Kontrak Test',
-            'employee_id': self.employee.id,
             'wage': 10_000_000,
         })
 
@@ -91,7 +87,6 @@ class TestPPh21Model(TransactionCase):
         """PPh 21 bisa dihitung untuk payslip sederhana"""
         payslip = self.env['hr.payslip'].create({
             'employee_id': self.employee.id,
-            'contract_id': self.contract.id,
             'date_from': '2025-01-01',
             'date_to': '2025-01-31',
         })
@@ -136,7 +131,6 @@ class TestPPh21Model(TransactionCase):
         """Premi JKK, JKM, dan BPJS Kes perusahaan masuk bruto PPh 21 (PMK 168/2023)"""
         payslip = self.env['hr.payslip'].create({
             'employee_id': self.employee.id,
-            'contract_id': self.contract.id,
             'date_from': '2026-01-01',
             'date_to': '2026-01-31',
         })

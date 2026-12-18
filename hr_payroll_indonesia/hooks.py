@@ -67,5 +67,5 @@ def post_init_hook(env):
             if grp:
                 group_ids.append(grp.id)
         if group_ids:
-            admin.write({'groups_id': [(4, gid) for gid in group_ids]})
+            admin.write({'group_ids': [(4, gid) for gid in group_ids]})
             _logger.info('Assigned all custom HR groups to admin user')

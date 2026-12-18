@@ -51,7 +51,7 @@
                     <filter string="Perlu Dibayar" name="computed"
                             domain="[('state', '=', 'computed')]"/>
                     <separator/>
-                    <group expand="0" string="Group By">
+                    <group>
                         <filter string="Departemen" name="group_department"
                                 context="{'group_by': 'department_id'}"/>
                         <filter string="Nama Bank" name="group_bank"

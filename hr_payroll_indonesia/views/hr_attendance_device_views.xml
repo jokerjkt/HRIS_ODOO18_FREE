@@ -20,7 +20,7 @@
                 <filter name="filter_solution" string="Solution" domain="[('brand', '=', 'solution')]"/>
                 <filter name="filter_csv_only" string="File Import Only" domain="[('connection_type', '=', 'csv_import')]"/>
                 <separator/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Merek" name="group_brand" context="{'group_by': 'brand'}"/>
                     <filter string="Tipe Koneksi" name="group_conn" context="{'group_by': 'connection_type'}"/>
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>

@@ -38,9 +38,7 @@ class HrDjpApiConfig(models.Model):
         ('production', 'Produksi'),
     ], string='Environment', default='sandbox')
 
-    _sql_constraints = [
-        ('npwp_uniq', 'unique(npwp)', 'NPWP sudah terdaftar!'),
-    ]
+    _npwp_uniq = models.Constraint('unique(npwp)', 'NPWP sudah terdaftar!')
 
     def action_test_connection(self):
         """Test koneksi ke DJP API."""

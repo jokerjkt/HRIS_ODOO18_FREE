@@ -362,7 +362,7 @@
                     <filter string="Bulan Ini" name="filter_this_month"
                             domain="[('overtime_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
 
-                    <group expand="0" string="Kelompokkan Berdasarkan">
+                    <group>
                         <filter string="Karyawan" name="group_employee"
                                 context="{'group_by': 'employee_id'}"/>
                         <filter string="Departemen" name="group_department"

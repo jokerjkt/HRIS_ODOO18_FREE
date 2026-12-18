@@ -108,7 +108,7 @@
                     <filter string="Akhir Pekan" name="filter_weekend"
                             domain="[('is_weekend', '=', True)]"/>
                     <separator/>
-                    <group expand="0" string="Kelompokkan Berdasarkan">
+                    <group>
                         <filter string="Karyawan" name="group_employee"
                                 context="{'group_by': 'employee_id'}"/>
                         <filter string="Departemen" name="group_department"

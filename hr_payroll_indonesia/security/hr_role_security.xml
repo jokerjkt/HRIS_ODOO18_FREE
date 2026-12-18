@@ -7,31 +7,37 @@
              Hierarchy: User → Admin → Supervisor → Full Administrator
              ================================================================ -->
 
+        <record id="module_category_nusahr" model="res.groups.privilege">
+            <field name="name">NusaHR Payroll</field>
+            <field name="description">Hak akses modul NusaHR — HR &amp; Payroll Indonesia.</field>
+            <field name="sequence">20</field>
+        </record>
+
         <!-- Level 1: Pegawai/User -->
         <record id="group_hr_user" model="res.groups">
             <field name="name">Pegawai / User</field>
-            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="privilege_id" ref="module_category_nusahr"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         </record>
 
         <!-- Level 2: Admin HR -->
         <record id="group_hr_admin" model="res.groups">
             <field name="name">Admin HR</field>
-            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="privilege_id" ref="module_category_nusahr"/>
             <field name="implied_ids" eval="[(4, ref('group_hr_user'))]"/>
         </record>
 
         <!-- Level 3: Supervisor -->
         <record id="group_hr_supervisor" model="res.groups">
             <field name="name">Supervisor</field>
-            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="privilege_id" ref="module_category_nusahr"/>
             <field name="implied_ids" eval="[(4, ref('group_hr_admin'))]"/>
         </record>
 
         <!-- Level 4: Full Administrator -->
         <record id="group_hr_full_admin" model="res.groups">
             <field name="name">Full Administrator</field>
-            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="privilege_id" ref="module_category_nusahr"/>
             <field name="implied_ids" eval="[(4, ref('group_hr_supervisor'))]"/>
         </record>
 

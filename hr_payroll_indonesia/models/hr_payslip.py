@@ -27,10 +27,10 @@ class HrPayslip(models.Model):
         required=True,
         tracking=True,
     )
-    contract_id = fields.Many2one(
-        'hr.contract',
-        string='Kontrak Aktif',
-        related='employee_id.contract_id',
+    version_id = fields.Many2one(
+        'hr.version',
+        string='Kontrak / Versi Aktif',
+        related='employee_id.version_id',
         store=True,
         readonly=True,
     )
@@ -42,13 +42,13 @@ class HrPayslip(models.Model):
     company_id = fields.Many2one(
         'res.company',
         string='Perusahaan',
-        related='contract_id.company_id',
+        related='version_id.company_id',
         store=True,
     )
     currency_id = fields.Many2one(
         'res.currency',
         string='Mata Uang',
-        related='contract_id.currency_id',
+        related='version_id.currency_id',
         store=True,
     )
     date_from = fields.Date(
@@ -212,15 +212,15 @@ class HrPayslip(models.Model):
     # Compute Methods
     # ────────────────────────────────────────────────────────────────────────
 
-    @api.depends('contract_id.wage', 'contract_id.x_tunjangan_tetap',
-                 'contract_id.x_tunjangan_tidak_tetap')
+    @api.depends('version_id.wage', 'version_id.x_tunjangan_tetap',
+                 'version_id.x_tunjangan_tidak_tetap')
     def _compute_components(self):
         for slip in self:
-            contract = slip.contract_id
-            if contract:
-                slip.gaji_pokok = contract.wage or 0.0
-                slip.tunjangan_tetap = contract.x_tunjangan_tetap or 0.0
-                slip.tunjangan_tidak_tetap = contract.x_tunjangan_tidak_tetap or 0.0
+            version = slip.version_id
+            if version:
+                slip.gaji_pokok = version.wage or 0.0
+                slip.tunjangan_tetap = version.x_tunjangan_tetap or 0.0
+                slip.tunjangan_tidak_tetap = version.x_tunjangan_tidak_tetap or 0.0
                 slip.total_penghasilan = (
                     slip.gaji_pokok + slip.tunjangan_tetap + slip.tunjangan_tidak_tetap
                 )
@@ -288,22 +288,22 @@ class HrPayslip(models.Model):
         """
         self._enforce_trial()
         for slip in self:
-            if not slip.contract_id:
+            version = slip.version_id or slip.employee_id.version_id
+            if not version:
                 raise UserError(
-                    f'Karyawan {slip.employee_id.name} tidak memiliki kontrak aktif. '
-                    'Silakan buat kontrak terlebih dahulu.'
+                    f'Karyawan {slip.employee_id.name} tidak memiliki versi/kontrak aktif. '
+                    'Silakan lengkapi data gaji karyawan terlebih dahulu.'
                 )
             if not slip.date_from or not slip.date_to:
                 raise UserError('Tanggal mulai dan tanggal selesai harus diisi.')
 
-            contract = slip.contract_id
             emp = slip.employee_id
 
-            # 1. Build lines_dict from contract
+            # 1. Build lines_dict from active version
             lines_dict = {
-                'IDN_BASIC': contract.wage or 0.0,
-                'IDN_TUNJ_TETAP': contract.x_tunjangan_tetap or 0.0,
-                'IDN_TUNJ_TIDAK_TETAP': contract.x_tunjangan_tidak_tetap or 0.0,
+                'IDN_BASIC': version.wage or 0.0,
+                'IDN_TUNJ_TETAP': version.x_tunjangan_tetap or 0.0,
+                'IDN_TUNJ_TIDAK_TETAP': version.x_tunjangan_tidak_tetap or 0.0,
                 'IDN_BONUS': 0.0,
                 'IDN_THR': slip.thr_amount if slip.include_thr else 0.0,
                 'IDN_OVERTIME': 0.0,

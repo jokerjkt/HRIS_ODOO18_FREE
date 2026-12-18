@@ -187,7 +187,7 @@
                     <filter string="Selesai" name="filter_done"
                             domain="[('state', '=', 'done')]"/>
                     <separator/>
-                    <group expand="0" string="Kelompokkan Berdasarkan">
+                    <group>
                         <filter string="Karyawan" name="group_employee"
                                 context="{'group_by': 'employee_id'}"/>
                         <filter string="Departemen" name="group_department"

@@ -20,9 +20,7 @@ class HrShiftType(models.Model):
     is_rest = fields.Boolean(string='Hari Libur', default=False)
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('code_uniq', 'unique(code)', 'Kode shift harus unik!'),
-    ]
+    _code_uniq = models.Constraint('unique(code)', 'Kode shift harus unik!')
 
     @api.depends('hour_from', 'hour_to')
     def _compute_duration(self):

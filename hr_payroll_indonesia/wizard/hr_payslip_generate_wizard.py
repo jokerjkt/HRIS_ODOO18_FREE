@@ -78,15 +78,15 @@ class HrPayslipGenerateWizard(models.TransientModel):
             # Estimasi gaji bersih
             total = 0.0
             for emp in employees:
-                if emp.contract_id:
-                    total += emp.contract_id.wage or 0.0
+                if emp.version_id:
+                    total += emp.version_id.wage or 0.0
             wizard.preview_total = total
 
     def _get_eligible_employees(self):
         """Ambil karyawan yang eligible untuk slip gaji."""
         domain = [
             ('active', '=', True),
-            ('contract_id', '!=', False),
+            ('version_id', '!=', False),
         ]
         if self.department_ids:
             domain.append(

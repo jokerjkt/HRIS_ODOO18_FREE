@@ -220,8 +220,8 @@ class HrOvertime(models.Model):
                 rec.overtime_pay = 0.0
                 continue
             # Upah sejam = gaji sebulan / 173
-            contract = rec.employee_id.contract_id
-            monthly_wage = contract.wage if contract else 0.0
+            version = rec.employee_id.version_id
+            monthly_wage = version.wage if version else (rec.employee_id.wage or 0.0)
             hourly_rate = monthly_wage / 173.0
 
             if rec.duration <= 1:

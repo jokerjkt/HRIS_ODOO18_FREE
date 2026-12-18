@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'NusaHR Free — Indonesian HR & Payroll (PPh 21 & BPJS)',
-    'version': '18.0.7.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Human Resources/Payroll',
     'summary': 'NusaHR Free Edition (Evaluasi 5 Hari): PPh 21 TER PP 58/2023, BPJS 2026, Slip Gaji, Auto-Jurnal GL Odoo Accounting, Dashboard Internal, Absensi Mobile & Kiosk',
     'description': """
@@ -35,7 +35,6 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
     'depends': [
         'account',
         'hr',
-        'hr_contract',
         'hr_work_entry',
         'hr_attendance',
         'hr_holidays',

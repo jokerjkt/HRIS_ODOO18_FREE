@@ -41,17 +41,12 @@ class TestBpjsComputation(TransactionCase):
             'name': 'Test BPJS',
             'ptkp_status': 'TK/0',
             'bpjs_tk_jkk_class': 'I',
-        })
-        self.contract = self.env['hr.contract'].create({
-            'name': 'Kontrak BPJS',
-            'employee_id': self.employee.id,
             'wage': 10_000_000,
         })
 
     def test_compute_basic(self):
         payslip = self.env['hr.payslip'].create({
             'employee_id': self.employee.id,
-            'contract_id': self.contract.id,
             'date_from': '2025-01-01',
             'date_to': '2025-01-31',
         })
@@ -68,7 +63,6 @@ class TestBpjsComputation(TransactionCase):
     def test_jp_cap(self):
         payslip = self.env['hr.payslip'].create({
             'employee_id': self.employee.id,
-            'contract_id': self.contract.id,
             'date_from': '2025-01-01',
             'date_to': '2025-01-31',
         })
@@ -88,7 +82,6 @@ class TestBpjsComputation(TransactionCase):
     def test_kes_cap(self):
         payslip = self.env['hr.payslip'].create({
             'employee_id': self.employee.id,
-            'contract_id': self.contract.id,
             'date_from': '2025-01-01',
             'date_to': '2025-01-31',
         })

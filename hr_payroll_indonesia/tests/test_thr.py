@@ -11,12 +11,7 @@ class TestThr(TransactionCase):
         self.employee = self.env['hr.employee'].create({
             'name': 'Test THR',
             'join_date': date.today() - timedelta(days=400),
-        })
-        self.contract = self.env['hr.contract'].create({
-            'name': 'Kontrak THR',
-            'employee_id': self.employee.id,
             'wage': 8_000_000,
-            'state': 'open',
         })
 
     def test_thr_full_year(self):
@@ -36,12 +31,7 @@ class TestThr(TransactionCase):
         employee = self.env['hr.employee'].create({
             'name': 'Test THR Partial',
             'join_date': date.today() - timedelta(days=180),
-        })
-        self.env['hr.contract'].create({
-            'name': 'Kontrak Partial',
-            'employee_id': employee.id,
             'wage': 6_000_000,
-            'state': 'open',
         })
         thr = self.env['hr.thr'].create({
             'employee_id': employee.id,
@@ -59,12 +49,7 @@ class TestThr(TransactionCase):
         employee = self.env['hr.employee'].create({
             'name': 'Test THR New',
             'join_date': date.today() - timedelta(days=5),
-        })
-        self.env['hr.contract'].create({
-            'name': 'Kontrak New',
-            'employee_id': employee.id,
             'wage': 5_000_000,
-            'state': 'open',
         })
         thr = self.env['hr.thr'].create({
             'employee_id': employee.id,
@@ -105,12 +90,7 @@ class TestThr(TransactionCase):
         employee = self.env['hr.employee'].create({
             'name': 'Test THR Zero',
             'join_date': date.today() - timedelta(days=5),
-        })
-        self.env['hr.contract'].create({
-            'name': 'Kontrak Zero',
-            'employee_id': employee.id,
             'wage': 5_000_000,
-            'state': 'open',
         })
         thr = self.env['hr.thr'].create({
             'employee_id': employee.id,

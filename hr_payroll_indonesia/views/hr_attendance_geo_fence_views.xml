@@ -12,7 +12,7 @@
                 <field name="code"/>
                 <filter name="filter_active" string="Aktif" domain="[('active', '=', True)]"/>
                 <separator/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Perusahaan" name="group_company"
                             context="{'group_by': 'company_id'}"/>
                     <filter string="Aktif" name="group_active"
