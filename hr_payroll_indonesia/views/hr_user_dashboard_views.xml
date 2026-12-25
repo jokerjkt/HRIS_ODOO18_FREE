@@ -146,6 +146,16 @@
                                     <div class="sapQuickAction__desc">Kelola tunjangan hari raya</div>
                                 </a>
 
+                                <!-- PHK, Pensiun & PKWT -->
+                                <a class="sapQuickAction"
+                                   name="action_open_termination" type="object">
+                                    <div class="sapQuickAction__icon">
+                                        <i class="fa fa-balance-scale"/>
+                                    </div>
+                                    <div class="sapQuickAction__label">PHK, Pensiun &amp; PKWT</div>
+                                    <div class="sapQuickAction__desc">Pesangon PP 35/2021 &amp; PPh 21 Final</div>
+                                </a>
+
                                 <!-- Expense Pending -->
                                 <a class="sapQuickAction"
                                    name="action_open_expense_pending" type="object">
