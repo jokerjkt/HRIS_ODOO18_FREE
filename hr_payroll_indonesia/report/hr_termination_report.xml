@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ================================================================
+             Rincian Perhitungan PHK, Pensiun & Kompensasi PKWT (PDF)
+             ================================================================ -->
+
+        <record id="action_report_hr_termination" model="ir.actions.report">
+            <field name="name">Rincian PHK, Pensiun &amp; Kompensasi PKWT</field>
+            <field name="model">hr.termination</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_payroll_indonesia.report_hr_termination</field>
+        </record>
+
+        <template id="report_hr_termination">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px;">
+
+                            <div class="row mb-3">
+                                <div class="col-7">
+                                    <h3 style="color: #0f766e; margin-bottom: 4px;">
+                                        RINCIAN PENYELESAIAN HUBUNGAN KERJA
+                                    </h3>
+                                    <p style="margin: 0; color: #555;">
+                                        Nomor: <strong><t t-out="doc.name"/></strong> |
+                                        Dasar Hukum: <strong><t t-out="doc.legal_basis_label"/></strong>
+                                    </p>
+                                </div>
+                                <div class="col-5 text-right">
+                                    <h4 style="color: #0f766e; margin-bottom: 2px;"><t t-out="doc.company_id.name"/></h4>
+                                    <p style="margin: 0; color: #666;">
+                                        <t t-out="doc.company_id.street or ''"/><br/>
+                                        NPWP: <t t-out="doc.company_id.vat or '-'"/>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <hr style="border-top: 2px solid #0f766e;"/>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr><td style="width:42%; color:#666;">Nama Karyawan</td><td>: <strong><t t-out="doc.employee_id.name"/></strong></td></tr>
+                                        <tr><td style="color:#666;">NIK / NPWP</td><td>: <t t-out="doc.employee_id.nik or '-'"/> / <t t-out="doc.employee_id.npwp or '-'"/></td></tr>
+                                        <tr><td style="color:#666;">Departemen / Jabatan</td><td>: <t t-out="doc.department_id.name or '-'"/> / <t t-out="doc.employee_id.job_id.name or '-'"/></td></tr>
+                                        <tr><td style="color:#666;">Status PTKP</td><td>: <t t-out="doc.employee_id.ptkp_status or '-'"/></td></tr>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr><td style="width:45%; color:#666;">Tanggal Masuk Kerja</td><td>: <t t-out="doc.join_date.strftime('%d/%m/%Y') if doc.join_date else '-'"/></td></tr>
+                                        <tr><td style="color:#666;">Tanggal Efektif Berakhir</td><td>: <t t-out="doc.termination_date.strftime('%d/%m/%Y') if doc.termination_date else '-'"/></td></tr>
+                                        <tr><td style="color:#666;">Masa Kerja</td><td>: <strong><t t-out="doc.tenure_display"/></strong></td></tr>
+                                        <tr><td style="color:#666;">Upah Acuan (Pasal 157)</td><td>: Rp <t t-out="'{:,.0f}'.format(doc.wage_basis)"/></td></tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <table class="table table-bordered table-sm">
+                                <thead style="background: #0f766e; color: white;">
+                                    <tr>
+                                        <th>Uraian Komponen Hak &amp; Potongan</th>
+                                        <th class="text-right">Jumlah (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #f0fdfa;">
+                                        <td colspan="2"><strong>A. HAK PENYELESAIAN KERJA</strong></td>
+                                    </tr>
+                                    <t t-if="doc.settlement_type != 'pkwt'">
+                                        <tr>
+                                            <td style="padding-left: 16px;">
+                                                Uang Pesangon (UP) — <t t-out="doc.up_base_months"/> bln × <t t-out="doc.up_multiplier"/>×
+                                            </td>
+                                            <td class="text-right"><t t-out="'{:,.0f}'.format(doc.up_used)"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-left: 16px;">
+                                                Uang Penghargaan Masa Kerja (UPMK) — <t t-out="doc.upmk_base_months"/> bln × <t t-out="doc.upmk_multiplier"/>×
+                                            </td>
+                                            <td class="text-right"><t t-out="'{:,.0f}'.format(doc.upmk_used)"/></td>
+                                        </tr>
+                                        <tr t-if="doc.uang_pisah_amount &gt; 0">
+                                            <td style="padding-left: 16px;">Uang Pisah (PK / PP / PKB)</td>
+                                            <td class="text-right"><t t-out="'{:,.0f}'.format(doc.uang_pisah_amount)"/></td>
+                                        </tr>
+                                        <tr t-if="doc.dplk_offset_amount &gt; 0">
+                                            <td style="padding-left: 16px;">Dikurangi Offset Program Pensiun / DPLK Pemberi Kerja (Pasal 58 PP 35/2021)</td>
+                                            <td class="text-right text-danger">(<t t-out="'{:,.0f}'.format(doc.dplk_offset_amount)"/>)</td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td style="padding-left: 16px;">
+                                                Uang Kompensasi PKWT (<t t-out="doc.tenure_total_months"/>/12 × Upah Acuan — Pasal 15-16 PP 35/2021)
+                                            </td>
+                                            <td class="text-right"><t t-out="'{:,.0f}'.format(doc.pkwt_used)"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td style="padding-left: 16px;">Uang Penggantian Hak / UPH (Sisa Cuti &amp; Biaya Pulang — Pasal 40 ayat 4)</td>
+                                        <td class="text-right"><t t-out="'{:,.0f}'.format(doc.uph_used)"/></td>
+                                    </tr>
+                                    <tr style="background: #ccfbf1; font-weight: bold;">
+                                        <td>TOTAL HAK BRUTO</td>
+                                        <td class="text-right">Rp <t t-out="'{:,.0f}'.format(doc.gross_amount)"/></td>
+                                    </tr>
+
+                                    <tr style="background: #fff7ed;">
+                                        <td colspan="2"><strong>B. POTONGAN PAJAK &amp; KEWAJIBAN</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding-left: 16px;">
+                                            <t t-out="doc.pph21_detail or 'PPh 21 Final'"/>
+                                        </td>
+                                        <td class="text-right text-danger">(<t t-out="'{:,.0f}'.format(doc.pph21_amount)"/>)</td>
+                                    </tr>
+                                    <tr t-if="doc.loan_deduction &gt; 0">
+                                        <td style="padding-left: 16px;">Pelunasan Sisa Pinjaman Karyawan</td>
+                                        <td class="text-right text-danger">(<t t-out="'{:,.0f}'.format(doc.loan_deduction)"/>)</td>
+                                    </tr>
+                                    <tr style="background: #0f766e; color: white; font-weight: bold; font-size: 12px;">
+                                        <td>TOTAL DITERIMA BERSIH (TAKE-HOME PAY)</td>
+                                        <td class="text-right">Rp <t t-out="'{:,.0f}'.format(doc.net_amount)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="mt-3 p-2" style="border: 1px solid #cbd5e1; background: #f8fafc;">
+                                <strong>Checklist Hak BPJS Pasca-Berakhir:</strong>
+                                <p style="white-space: pre-line; margin: 4px 0 0 0; font-size: 10px;">
+                                    <t t-out="doc.bpjs_offboarding_note"/>
+                                </p>
+                            </div>
+
+                            <div class="row mt-4" style="font-size: 10px;">
+                                <div class="col-6 text-center">
+                                    <p class="mb-5">Pihak Perusahaan,</p>
+                                    <p>____________________________<br/>HR / Pimpinan Perusahaan</p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p class="mb-5">Pekerja / Ahli Waris,</p>
+                                    <p>____________________________<br/><t t-out="doc.employee_id.name"/></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

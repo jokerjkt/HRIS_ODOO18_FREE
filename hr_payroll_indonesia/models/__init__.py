@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from . import (
     trial_mixin,
+    res_company,
     hr_department,
     hr_employee,
     hr_pph21,
@@ -15,6 +16,7 @@ from . import (
     hr_overtime,
     hr_payslip,
     hr_thr,
+    hr_termination,
     hr_payroll_dashboard,
     hr_user_dashboard,
     hr_my_dashboard,

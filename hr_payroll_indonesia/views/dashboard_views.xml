@@ -296,6 +296,17 @@
                                     <div class="sapQuickAction__label">Rekap BPJS</div>
                                     <div class="sapQuickAction__desc">Submission &amp; cetak rekap</div>
                                 </a>
+
+                                <!-- PHK, Pensiun & PKWT -->
+                                <a class="sapQuickAction"
+                                   name="%(hr_payroll_indonesia.action_hr_termination)d"
+                                   type="action">
+                                    <div class="sapQuickAction__icon">
+                                        <i class="fa fa-balance-scale"/>
+                                    </div>
+                                    <div class="sapQuickAction__label">PHK, Pensiun &amp; PKWT</div>
+                                    <div class="sapQuickAction__desc">Pesangon PP 35/2021 &amp; PPh 21 Final</div>
+                                </a>
                             </div>
 
                             <!-- ════════════════════════════════════════════════════════ -->
@@ -313,6 +324,7 @@
                                         <li>BPJS Kesehatan — 1% karyawan, 4% perusahaan</li>
                                         <li>Manajemen Lembur — workflow submit → approve → payslip</li>
                                         <li>THR otomatis — proporsional masa kerja (PP 36/2021)</li>
+                                        <li>PHK, Pensiun &amp; PKWT — PP 35/2021, MK 168/2023, PPh 21 Final PP 68/2009 &amp; BPJS JKP/JP</li>
                                         <li>Bukti Potong 1721-A1 / A2</li>
                                         <li>Expense management untuk uang makan &amp; reimburse</li>
                                     </ul>

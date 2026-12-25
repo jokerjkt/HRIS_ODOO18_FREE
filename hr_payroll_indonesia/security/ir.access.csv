@@ -52,3 +52,5 @@ access_hr_loan_line_manager,hr.loan.line Manager,hr.loan.line,hr_payroll_indones
 access_hr_payroll_dashboard_mgr,hr.payroll.dashboard.mgr,hr.payroll.dashboard,hr.group_hr_manager,cr,
 access_hr_shift_bulk_assign_mgr,hr.shift.bulk.assign.mgr,hr.shift.bulk.assign,hr.group_hr_manager,crud,
 access_hr_attendance_import_wizard_line_mgr,hr.attendance.import.wizard.line.mgr,hr.attendance.import.wizard.line,hr.group_hr_manager,crud,
+access_hr_termination_user,hr.termination User,hr.termination,hr_payroll_indonesia.group_hr_user,r,
+access_hr_termination_manager,hr.termination Manager,hr.termination,hr_payroll_indonesia.group_hr_admin,crud,

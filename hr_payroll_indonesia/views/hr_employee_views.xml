@@ -97,7 +97,7 @@
                         <!-- ═══ Section: Masa Kerja & THR ═══ -->
                         <div class="sapFormSection">
                             <div class="sapFormSection__title">
-                                <i class="fa fa-calendar"/> Masa Kerja &amp; THR
+                                <i class="fa fa-calendar"/> Masa Kerja, THR, Pensiun &amp; BPJS JKP
                             </div>
                             <div class="row">
                                 <div class="col-lg-6 col-md-6">
@@ -106,8 +106,34 @@
                                         <field name="join_date"/>
                                     </div>
                                     <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Tanggal Berakhir / PHK</div>
+                                        <field name="termination_date"/>
+                                    </div>
+                                    <div class="sapFormGroup">
                                         <div class="sapFormGroup__label">Masa Kerja (Bulan)</div>
                                         <field name="tenure_months" readonly="1"/>
+                                    </div>
+                                    <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Warga Negara Indonesia (WNI)</div>
+                                        <field name="is_wni"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Masa Iur BPJS TK (24 Bln Terakhir)</div>
+                                        <field name="bpjs_tk_months_24m"/>
+                                    </div>
+                                    <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Saldo Pensiun / DPLK Pemberi Kerja</div>
+                                        <field name="dplk_employer_balance" widget="monetary"/>
+                                    </div>
+                                    <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Usia Pensiun BPJS JP (PP 45/2015)</div>
+                                        <field name="jp_pension_age" readonly="1"/>
+                                    </div>
+                                    <div class="sapFormGroup">
+                                        <div class="sapFormGroup__label">Estimasi Tgl Pensiun Perusahaan</div>
+                                        <field name="company_retirement_date" readonly="1"/>
                                     </div>
                                 </div>
                             </div>

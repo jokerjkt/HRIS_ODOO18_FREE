@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ================================================================
+             PHK, Pensiun & Kompensasi PKWT — Form View
+             ================================================================ -->
+
+        <record id="view_hr_termination_form" model="ir.ui.view">
+            <field name="name">hr.termination.form</field>
+            <field name="model">hr.termination</field>
+            <field name="arch" type="xml">
+                <form string="PHK, Pensiun &amp; Kompensasi PKWT">
+                    <header>
+                        <button name="action_confirm" string="Konfirmasi &amp; Posting GL"
+                                type="object" class="btn-primary"
+                                invisible="state != 'draft' or trial_expired"/>
+                        <button name="action_mark_paid" string="Tandai Dibayar &amp; Tutup Kontrak"
+                                type="object" class="btn-success"
+                                invisible="state != 'confirmed'"/>
+                        <button name="action_print_settlement" string="Cetak Rincian PDF"
+                                type="object" class="btn-secondary"
+                                invisible="state == 'cancelled'"/>
+                        <button name="action_reset_draft" string="Reset ke Draft"
+                                type="object"
+                                invisible="state not in ('confirmed', 'cancelled')"/>
+                        <button name="action_cancel" string="Batalkan"
+                                type="object"
+                                invisible="state in ('paid', 'cancelled')"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,confirmed,paid"/>
+                        <div class="sapTrialBanner sapTrialBanner--danger"
+                             invisible="not trial_expired">
+                            <i class="fa fa-warning"/> Masa uji coba 5 hari sudah berakhir. Upgrade ke NusaHR PRO untuk posting unlimited.
+                        </div>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_journal" type="object"
+                                    class="oe_stat_button" icon="fa-book"
+                                    invisible="not move_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Jurnal GL</span>
+                                    <span class="o_stat_value"><field name="move_state"/></span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="sapFormHeader">
+                            <div class="sapFormHeader__left">
+                                <div class="sapFormHeader__avatar">
+                                    <i class="fa fa-balance-scale fa-2x"/>
+                                </div>
+                                <div>
+                                    <div class="sapFormHeader__title">
+                                        <field name="name" readonly="1"/>
+                                    </div>
+                                    <div class="sapFormHeader__subtitle">
+                                        <field name="legal_basis_label" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapFormHeader__actions">
+                                <field name="state" widget="badge"
+                                       class="sapFormStatus sapFormStatus--draft"
+                                       invisible="state != 'draft'"/>
+                                <field name="state" widget="badge"
+                                       class="sapFormStatus sapFormStatus--confirmed"
+                                       invisible="state != 'confirmed'"/>
+                                <field name="state" widget="badge"
+                                       class="sapFormStatus sapFormStatus--paid"
+                                       invisible="state != 'paid'"/>
+                            </div>
+                        </div>
+
+                        <div class="sapFormSummary">
+                            <div class="sapFormSummary__item">
+                                <div class="sapFormSummary__icon sapFormSummary__icon--brand">
+                                    <i class="fa fa-user"/>
+                                </div>
+                                <div>
+                                    <div class="sapFormSummary__label">Karyawan</div>
+                                    <div class="sapFormSummary__value">
+                                        <field name="employee_id" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapFormSummary__item">
+                                <div class="sapFormSummary__icon sapFormSummary__icon--positive">
+                                    <i class="fa fa-clock-o"/>
+                                </div>
+                                <div>
+                                    <div class="sapFormSummary__label">Masa Kerja</div>
+                                    <div class="sapFormSummary__value">
+                                        <field name="tenure_display" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapFormSummary__item">
+                                <div class="sapFormSummary__icon sapFormSummary__icon--critical">
+                                    <i class="fa fa-building"/>
+                                </div>
+                                <div>
+                                    <div class="sapFormSummary__label">Skala Usaha</div>
+                                    <div class="sapFormSummary__value">
+                                        <field name="company_scale" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapFormSummary__item">
+                                <div class="sapFormSummary__icon sapFormSummary__icon--neutral">
+                                    <i class="fa fa-money"/>
+                                </div>
+                                <div>
+                                    <div class="sapFormSummary__label">Upah Acuan</div>
+                                    <div class="sapFormSummary__value">
+                                        <field name="wage_basis" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sapStatButtons">
+                            <div class="sapStatButton">
+                                <div class="sapStatButton__icon"><i class="fa fa-calculator"/></div>
+                                <div class="sapStatButton__text">
+                                    <div class="sapStatButton__title">Total Hak Bruto</div>
+                                    <div class="sapStatButton__value">
+                                        <field name="gross_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapStatButton">
+                                <div class="sapStatButton__icon"><i class="fa fa-percent"/></div>
+                                <div class="sapStatButton__text">
+                                    <div class="sapStatButton__title">PPh 21 Final / TER</div>
+                                    <div class="sapStatButton__value">
+                                        <field name="pph21_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapStatButton">
+                                <div class="sapStatButton__icon"><i class="fa fa-credit-card"/></div>
+                                <div class="sapStatButton__text">
+                                    <div class="sapStatButton__title">Pelunasan Pinjaman</div>
+                                    <div class="sapStatButton__value">
+                                        <field name="loan_deduction" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sapStatButton">
+                                <div class="sapStatButton__icon"><i class="fa fa-check-circle"/></div>
+                                <div class="sapStatButton__text">
+                                    <div class="sapStatButton__title">Diterima Bersih</div>
+                                    <div class="sapStatButton__value">
+                                        <field name="net_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <group>
+                            <group string="Data Karyawan &amp; Dasar PHK/Pensiun">
+                                <field name="employee_id" readonly="state != 'draft'"/>
+                                <field name="department_id" readonly="1"/>
+                                <field name="company_id" readonly="state != 'draft'"/>
+                                <field name="version_id" readonly="state != 'draft'"/>
+                                <field name="settlement_type" readonly="state != 'draft'"/>
+                                <field name="termination_reason" readonly="state != 'draft'"/>
+                                <field name="calculation_mode" readonly="state != 'draft'"/>
+                                <field name="allow_below_minimum_settlement"
+                                       readonly="state != 'draft'"
+                                       invisible="company_scale in ('micro', 'small') or settlement_type == 'pkwt'"/>
+                            </group>
+                            <group string="Periode Kerja &amp; Upah Dasar (Pasal 157 UU Cipta Kerja)">
+                                <field name="join_date" readonly="state != 'draft'"/>
+                                <field name="termination_date" readonly="state != 'draft'"/>
+                                <field name="tenure_years" readonly="1"/>
+                                <field name="tenure_total_months" readonly="1"/>
+                                <field name="wage_basic" widget="monetary" readonly="state != 'draft'"/>
+                                <field name="wage_fixed_allowance" widget="monetary" readonly="state != 'draft'"/>
+                                <field name="wage_manual_override" widget="monetary" readonly="state != 'draft'"/>
+                                <field name="umk_floor_applied" readonly="1"/>
+                                <field name="wage_basis" widget="monetary" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="pesangon_calc" string="Rincian Pesangon / Pensiun / PKWT">
+                                <div class="alert alert-warning mb-2"
+                                     invisible="company_scale not in ('micro', 'small')">
+                                    <strong>Mode Usaha Mikro/Kecil (Pasal 59 &amp; 16 ayat 6 PP 35/2021):</strong>
+                                    Perusahaan dapat menggunakan nilai kesepakatan manual di kolom Override Manual di bawah tanpa terikat batas minimum tabel nasional.
+                                </div>
+                                <group>
+                                    <group string="Perhitungan Baku PP 35/2021" invisible="settlement_type == 'pkwt'">
+                                        <field name="up_base_months" readonly="1"/>
+                                        <field name="up_multiplier" readonly="1"/>
+                                        <field name="up_auto" widget="monetary" readonly="1"/>
+                                        <field name="upmk_base_months" readonly="1"/>
+                                        <field name="upmk_multiplier" readonly="1"/>
+                                        <field name="upmk_auto" widget="monetary" readonly="1"/>
+                                        <field name="statutory_minimum_core" widget="monetary" readonly="1"/>
+                                    </group>
+                                    <group string="Kompensasi PKWT (Pasal 15-16 PP 35/2021)" invisible="settlement_type != 'pkwt'">
+                                        <field name="pkwt_auto" widget="monetary" readonly="1"/>
+                                        <field name="pkwt_manual" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="pkwt_used" widget="monetary" readonly="1"/>
+                                    </group>
+                                    <group string="Input Manual / Kesepakatan &amp; Uang Pisah">
+                                        <field name="up_manual" widget="monetary" readonly="state != 'draft'"
+                                               invisible="settlement_type == 'pkwt'"/>
+                                        <field name="upmk_manual" widget="monetary" readonly="state != 'draft'"
+                                               invisible="settlement_type == 'pkwt'"/>
+                                        <field name="uph_manual" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="uang_pisah_amount" widget="monetary" readonly="state != 'draft'"
+                                               invisible="settlement_type == 'pkwt'"/>
+                                        <field name="up_used" widget="monetary" readonly="1"
+                                               invisible="settlement_type == 'pkwt'"/>
+                                        <field name="upmk_used" widget="monetary" readonly="1"
+                                               invisible="settlement_type == 'pkwt'"/>
+                                        <field name="uph_used" widget="monetary" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group string="Rincian Uang Penggantian Hak / UPH (Pasal 40 ayat 4)">
+                                        <field name="unused_leave_days" readonly="state != 'draft'"/>
+                                        <field name="uph_leave_divisor" readonly="state != 'draft'"/>
+                                        <field name="uph_leave_amount" widget="monetary" readonly="1"/>
+                                        <field name="uph_return_cost" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="uph_other" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="uph_auto" widget="monetary" readonly="1"/>
+                                    </group>
+                                    <group string="Offset Dana Pensiun / DPLK (Pasal 58 PP 35/2021)"
+                                           invisible="settlement_type == 'pkwt'">
+                                        <field name="dplk_offset_amount" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="employer_benefit_after_dplk" widget="monetary" readonly="1"/>
+                                        <field name="gross_amount" widget="monetary" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="tax_and_loan" string="Pajak PPh 21 Final &amp; Pinjaman">
+                                <group>
+                                    <group string="PPh 21 (PP 68/2009 Final &amp; PMK 168/2023)">
+                                        <field name="tax_scheme" readonly="state != 'draft'"/>
+                                        <field name="prev_severance_2yr" widget="monetary" readonly="state != 'draft'"
+                                               invisible="tax_scheme not in ('final_pesangon', 'final_pensiun_tht')"/>
+                                        <field name="pph21_auto" widget="monetary" readonly="1"/>
+                                        <field name="pph21_manual" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="pph21_amount" widget="monetary" readonly="1"/>
+                                        <field name="pph21_effective_rate" readonly="1"/>
+                                        <field name="pph21_detail" readonly="1"/>
+                                    </group>
+                                    <group string="Pelunasan Pinjaman &amp; Total Bersih">
+                                        <field name="deduct_active_loan" readonly="state != 'draft'"/>
+                                        <field name="loan_remaining_auto" widget="monetary" readonly="1"/>
+                                        <field name="loan_deduction" widget="monetary" readonly="1"/>
+                                        <field name="net_amount" widget="monetary" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="bpjs_sync" string="Sinkronisasi BPJS (JP, JHT, JKP, JKN)">
+                                <group>
+                                    <group string="Status Usia &amp; Manfaat BPJS">
+                                        <field name="employee_age_years" readonly="1"/>
+                                        <field name="jp_pension_age" readonly="1"/>
+                                        <field name="bpjs_jp_claim_ready" readonly="1"/>
+                                        <field name="jkp_eligible" readonly="1"/>
+                                        <field name="jkp_monthly_benefit" widget="monetary" readonly="1"/>
+                                        <field name="jkn_6m_eligible" readonly="1"/>
+                                    </group>
+                                    <group string="Checklist Administrasi Offboarding BPJS">
+                                        <field name="bpjs_offboarding_note" nolabel="1" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="accounting_offboarding" string="Akuntansi GL &amp; Offboarding">
+                                <group>
+                                    <group string="Integrasi GL Odoo Accounting / NusaAccounting">
+                                        <field name="auto_post_journal" readonly="state != 'draft'"/>
+                                        <field name="journal_id" readonly="state != 'draft'"/>
+                                        <field name="move_id" readonly="1"/>
+                                    </group>
+                                    <group string="Offboarding Kontrak &amp; Catatan">
+                                        <field name="close_contract_on_paid" readonly="state != 'draft'"/>
+                                        <field name="note" readonly="state == 'paid'" placeholder="Nomor SK PHK/Pensiun, Perjanjian Bersama (PB), atau catatan lain"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- ================================================================
+             PHK, Pensiun & Kompensasi PKWT — List View
+             ================================================================ -->
+
+        <record id="view_hr_termination_list" model="ir.ui.view">
+            <field name="name">hr.termination.list</field>
+            <field name="model">hr.termination</field>
+            <field name="arch" type="xml">
+                <list string="PHK, Pensiun &amp; Kompensasi PKWT"
+                      decoration-info="state == 'draft'"
+                      decoration-warning="state == 'confirmed'"
+                      decoration-success="state == 'paid'"
+                      decoration-muted="state == 'cancelled'">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="settlement_type"/>
+                    <field name="termination_reason"/>
+                    <field name="termination_date"/>
+                    <field name="tenure_display"/>
+                    <field name="gross_amount" sum="Total Bruto"/>
+                    <field name="pph21_amount" sum="Total PPh 21"/>
+                    <field name="net_amount" sum="Total Bersih"/>
+                    <field name="state" widget="badge"
+                           decoration-info="state == 'draft'"
+                           decoration-warning="state == 'confirmed'"
+                           decoration-success="state == 'paid'"
+                           decoration-danger="state == 'cancelled'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================================================================
+             PHK, Pensiun & Kompensasi PKWT — Search & Actions
+             ================================================================ -->
+
+        <record id="view_hr_termination_search" model="ir.ui.view">
+            <field name="name">hr.termination.search</field>
+            <field name="model">hr.termination</field>
+            <field name="arch" type="xml">
+                <search string="Cari PHK / Pensiun / PKWT">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <filter name="filter_phk" string="PHK (PKWTT)" domain="[('settlement_type', '=', 'phk')]"/>
+                    <filter name="filter_pensiun" string="Pensiun" domain="[('settlement_type', '=', 'pensiun')]"/>
+                    <filter name="filter_pkwt" string="Kompensasi PKWT" domain="[('settlement_type', '=', 'pkwt')]"/>
+                    <separator/>
+                    <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="filter_confirmed" string="Dikonfirmasi" domain="[('state', '=', 'confirmed')]"/>
+                    <filter name="filter_paid" string="Sudah Dibayar" domain="[('state', '=', 'paid')]"/>
+                    <group>
+                        <filter name="group_type" string="Kategori" context="{'group_by': 'settlement_type'}"/>
+                        <filter name="group_dept" string="Departemen" context="{'group_by': 'department_id'}"/>
+                        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_termination" model="ir.actions.act_window">
+            <field name="name">PHK, Pensiun &amp; Kompensasi PKWT</field>
+            <field name="res_model">hr.termination</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_hr_termination_search"/>
+        </record>
+
+        <record id="action_hr_termination_pensiun" model="ir.actions.act_window">
+            <field name="name">Penyelesaian Pensiun (Pasal 56)</field>
+            <field name="res_model">hr.termination</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('settlement_type', '=', 'pensiun')]</field>
+            <field name="context">{'default_settlement_type': 'pensiun', 'default_termination_reason': 'pensiun'}</field>
+        </record>
+
+        <record id="action_hr_termination_pkwt" model="ir.actions.act_window">
+            <field name="name">Kompensasi Berakhirnya PKWT (Pasal 15-16)</field>
+            <field name="res_model">hr.termination</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('settlement_type', '=', 'pkwt')]</field>
+            <field name="context">{'default_settlement_type': 'pkwt', 'default_termination_reason': 'pkwt_selesai', 'default_tax_scheme': 'non_final_ter'}</field>
+        </record>
+
+    </data>
+</odoo>
