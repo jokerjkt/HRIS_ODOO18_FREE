@@ -21,6 +21,20 @@
                   sequence="10"
                   groups="hr_payroll_indonesia.group_hr_full_admin"/>
 
+        <menuitem id="menu_nusahr_app_termination"
+                  name="PHK, Pensiun &amp; PKWT"
+                  parent="menu_dashboard_admin_root"
+                  action="action_hr_termination"
+                  sequence="20"
+                  groups="hr_payroll_indonesia.group_hr_admin"/>
+
+        <menuitem id="menu_nusahr_app_help"
+                  name="Panduan NusaHR"
+                  parent="menu_dashboard_admin_root"
+                  action="action_hr_help"
+                  sequence="99"
+                  groups="hr_payroll_indonesia.group_hr_admin"/>
+
         <!-- ── NusaHR Dashboard — Under Odoo Dashboards ────────────────── -->
 
         <menuitem id="menu_hr_user_dashboard"

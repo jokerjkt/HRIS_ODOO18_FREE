@@ -50,6 +50,7 @@ Complete HR payroll system built as a standalone module for Odoo 18 Community (n
 | 34 | **Pinjaman Karyawan** | Employee loans with auto-installment deduction (`hr.loan`) |
 | 35 | **Auto-Jurnal GL** | Auto-posting `account.move` ke Jurnal Umum Odoo Accounting |
 | 36 | **NusaBoard Sync (Opsional)** | Tab `NusaHR & Payroll` saat add-on berbayar NusaBoard terpasang |
+| 37 | **PHK, Pensiun & PKWT** | PP 35/2021 (Pasal 15-16, 40-59), Putusan MK 168/2023, Offset DPLK Ps. 58, Skala Usaha PP 7/2021, BPJS JP 59/JKP 60%/JKN 6 bln, & PPh 21 Final PP 68/2009 |
 
 ---
 

@@ -126,13 +126,13 @@ class HrUserDashboard(models.TransientModel):
                 [('state', '=', 'confirm')]
             )
             month_start = today.replace(day=1)
-            sick_type = self.env['hr.work.entry.type'].search(
+            sick_type = self.env['hr.leave.type'].search(
                 [('name', 'ilike', 'Cuti Sakit')], limit=1
             )
             rec.cuti_sakit = self.env['hr.leave'].search_count([
                 ('request_date_from', '>=', month_start),
                 ('request_date_to', '<=', today),
-                ('work_entry_type_id', '=', sick_type.id),
+                ('holiday_status_id', '=', sick_type.id),
             ]) if sick_type else 0
 
             # Expense
@@ -178,6 +178,14 @@ class HrUserDashboard(models.TransientModel):
             'type': 'ir.actions.act_window',
             'name': 'THR',
             'res_model': 'hr.thr',
+            'view_mode': 'list,form',
+        }
+
+    def action_open_termination(self):
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'PHK, Pensiun & Kompensasi PKWT',
+            'res_model': 'hr.termination',
             'view_mode': 'list,form',
         }
 

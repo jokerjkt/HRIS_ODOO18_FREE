@@ -169,6 +169,20 @@
                                     </div>
                                 </div>
 
+                                <!-- PHK, Pensiun & PKWT -->
+                                <div class="sapKpiTile sapKpiTile--neutral">
+                                    <div class="sapKpiTile__title">PHK &amp; Pensiun</div>
+                                    <div class="sapKpiTile__value">
+                                        <field name="termination_count" readonly="1" nolabel="1"/>
+                                    </div>
+                                    <div class="sapKpiTile__subtitle">
+                                        <field name="termination_draft_count" readonly="1" nolabel="1"/> Draft
+                                    </div>
+                                    <div class="sapKpiTile__detail">
+                                        <a name="action_open_termination" type="object">Daftar PHK &amp; Pensiun</a>
+                                    </div>
+                                </div>
+
                                 <!-- Total Penghasilan -->
                                 <div class="sapKpiTile sapKpiTile--info">
                                     <div class="sapKpiTile__title">Total Penghasilan</div>

@@ -1,7 +1,7 @@
 # HELP — NusaHR (Odoo 18 Indonesian HR & Payroll)
 
 **Panduan Operasional Lengkap, Kepatuhan PPh 21 TER (`PP 58/2023`), BPJS 2026, e-Bupot Coretax, & Integrasi Nusa Suite**  
-**Modul:** `hr_payroll_indonesia` (Free/Trial) & `hr_payroll_indonesia_pro` (Full) | **Versi:** `18.0.7.0.0` | **Diperbarui:** 17 Desember 2026
+**Modul:** `hr_payroll_indonesia` (Free/Trial) & `hr_payroll_indonesia_pro` (Full) | **Versi:** `18.0.7.1.0` | **Diperbarui:** 25 Desember 2026
 
 ---
 
@@ -64,8 +64,9 @@ Setelah login ke Odoo 18:
 2. **THR (jika ada):** `Employees → THR → Generate THR Massal` → Konfirmasi → centang `Termasuk THR` pada slip gaji.
 3. **Pinjaman Karyawan (jika ada):** `Employees → Pinjaman → Daftar Pinjaman` → Approve → Mulai Cicilan (`Running`); cicilan otomatis memotong `Gaji Bersih` pada slip gaji.
 4. **Slip Gaji:** `Employees → Payroll → Daftar Slip Gaji` (atau `Buat Slip Gaji Massal`) → klik **Hitung Gaji** → tinjau tab *Penghasilan, PPh 21, BPJS, Lembur, THR, Akuntansi & Jurnal GL* → klik **Konfirmasi**.
-5. **BPJS Submission:** `Employees → Reporting → Rekap Iuran BPJS` → pilih TK/Kesehatan, Bulan, Tahun → **Generate Data Iuran** → **Generate CSV** untuk upload ke portal SIPP/Edabu.
-6. **e-Bupot 21 & SPT Tahunan Coretax:** `Employees → Reporting → e-Bupot` / `SPT Tahunan` → **Ambil Data PPh 21 / Hitung SPT** → **Generate XML** (`KAP 411121-100`) → **Download XML** untuk upload ke Coretax DJP.
+5. **PHK, Pensiun & Kompensasi PKWT:** `Settings → Companies` (tab *NusaHR Skala & BPJS*) untuk atur Skala Usaha (`Mikro/Kecil` mode kesepakatan Pasal 59 vs `Menengah/Besar` wajib PP 35/2021 + MK 168/2023) & lantai UMK → buka `Employees → PHK & Pensiun` → pilih kategori & alasan → cek offset DPLK (`Pasal 58`), PPh 21 Final (`PP 68/2009`), checklist BPJS (`JP 59 th`, `JKP 60%`, `JKN 6 bln`), lalu **Konfirmasi & Posting GL** → **Tandai Dibayar & Tutup Kontrak**.
+6. **BPJS Submission:** `Employees → Reporting → Rekap Iuran BPJS` → pilih TK/Kesehatan, Bulan, Tahun → **Generate Data Iuran** → **Generate CSV** untuk upload ke portal SIPP/Edabu.
+7. **e-Bupot 21 & SPT Tahunan Coretax:** `Employees → Reporting → e-Bupot` / `SPT Tahunan` → **Ambil Data PPh 21 / Hitung SPT** → **Generate XML** (`KAP 411121-100`) → **Download XML** untuk upload ke Coretax DJP.
 
 ---
 
