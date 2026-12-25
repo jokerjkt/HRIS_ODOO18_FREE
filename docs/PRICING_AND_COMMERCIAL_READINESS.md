@@ -6,7 +6,7 @@ Dokumen ini berisi **benchmark harga pasar HRD/HRIS Indonesia & Odoo Apps Store*
 
 ## 1. Benchmark Pasar HRD/HRIS Indonesia & Odoo Apps Store (2025–2026)
 
-Perbandingan apple-to-apple terhadap produk HRD/HRIS yang memiliki kemampuan setara dengan **NusaHR PRO** (*PPh 21 TER PP 58/2023 + Rekonsiliasi Des, BPJS 2026, e-Bupot Coretax XML, Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, Mesin ZKTeco/ADMS, Mobile Selfie + GPS Geofence, & Kiosk*):
+Perbandingan apple-to-apple terhadap produk HRD/HRIS yang memiliki kemampuan setara dengan **NusaHR PRO** (*PPh 21 TER PP 58/2023 + Rekonsiliasi Des, BPJS 2026 + JKP/JP/JKN, PHK/Pensiun/PKWT PP 35/2021 & MK 168/2023, PPh 21 Final PP 68/2009, e-Bupot Coretax XML, Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, Mesin ZKTeco/ADMS, Mobile Selfie + GPS Geofence, & Kiosk*):
 
 | Produk / Kategori | Model & Tarif Pasar | Kemampuan & Perbandingan dengan NusaHR (Odoo 18/19/20 CE) |
 |---|---|---|
@@ -17,7 +17,7 @@ Perbandingan apple-to-apple terhadap produk HRD/HRIS yang memiliki kemampuan set
 | **Nusawork** *(Paket Advanced)* | **Rp 8.000 – Rp 15.000 / karyawan / bln** *(tagihan tahunan, belum PPN)* | Sudah mendukung PPh 21 TER, BPJS, & absensi face/GPS, tetapi **tidak memiliki Auto-Jurnal GL native Odoo** maupun e-Bupot Coretax XML di dalam ERP. |
 | **Odoo Enterprise Resmi** *(Paket Custom + Light User)* | **Full User:** **Rp 203.000 – Rp 255.000** / user / bln<br>**Light User (Employees Managed):** **±Rp 45.000 – Rp 55.000** / krywn / bln<br>+ Jasa implementasi lokal **Rp 15 jt – Rp 50 jt+** | Paket standar Odoo Enterprise **belum memiliki** PPh 21 TER PP 58/2023, BPJS 2026, e-Bupot Coretax XML, maupun integrasi ZKTeco/ADMS tanpa modul lokal tambahan. |
 | **Add-on Payroll Indonesia di Odoo Apps Store** *(Pihak Ketiga)* | Sekali beli mulai **$149+ USD** (~Rp 2,38 jt+ per versi) | Umumnya fokus payroll/PPh 21 dasar; jarang menyatukan Pinjaman + Shift 4-pola + ZKTeco/ADMS + Mobile PWA Selfie Geofence + Kiosk + e-Bupot XML. |
-| **NusaHR Free (`hr_payroll_indonesia`)** | Freemium (`LGPL-3`) — **$0 USD** *(Trial 5 Hari)* | PPh 21 TER `PP 58/2023` + Rekonsiliasi Des Ps. 17, BPJS 2026, Slip Gaji + Auto-Jurnal GL, 3 Dashboard, Mobile PWA & Kiosk untuk evaluasi cepat. |
+| **NusaHR Free (`hr_payroll_indonesia`)** | Freemium (`LGPL-3`) — **$0 USD** *(Trial 5 Hari)* | PPh 21 TER `PP 58/2023` + Rekonsiliasi Des Ps. 17, BPJS 2026, PHK/Pensiun/PKWT (+ Input Manual), Slip Gaji + Auto-Jurnal GL, 3 Dashboard, Mobile PWA & Kiosk untuk evaluasi cepat. |
 | **NusaHR PRO (`hr_payroll_indonesia_pro`)** | **$100** (v18) / **$110** (v19) / **$115 USD** (v20) sekali beli Apps Store; atau Direct B2B **Rp 1,6–1,95 jt/thn** | **Unlimited Karyawan & Unlimited Users** di Odoo CE dengan 40+ fitur HRIS, Payroll, Pajak Coretax, Absensi Omnichannel, & Auto-Jurnal GL native. |
 
 ---
@@ -28,9 +28,9 @@ Perbandingan apple-to-apple terhadap produk HRD/HRIS yang memiliki kemampuan set
 
 | Versi Odoo | Status Rilis & Arsitektur | Harga NusaHR Free | Harga NusaHR PRO | Alasan Penyesuaian Biaya |
 |---|---|---|---|---|
-| **Odoo 18.0 CE** | `18.0.7.0.0` (Free) / `18.0.1.0.0` (PRO) — *Flagship Production* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$100 USD** (~Rp 1,60 jt) | Masih **33% lebih hemat** dibanding add-on HR lokal pihak ketiga ($149+) dengan fitur 2× lebih lengkap. |
-| **Odoo 19.0 CE** | `19.0.1.0.0` — *Modernized ORM (`hr.version`, `res.groups.privilege`, `models.Constraint`, `jsonrpc`)* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$110 USD** *(+$10 USD / ~Rp 1,76 jt)* | Mencakup refactoring besar dari `hr.contract` ke `hr.version` + delegasi field di `hr.employee` & struktur grup privilege Odoo 19. |
-| **Odoo 20.0 CE** | `20.0.1.0.0` — *Next-Gen (`ir.access.csv`, `hr.work.entry.type`, `hr.time.rule`, `t-out`, `get_str/set_str`)* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$115 USD** *(+$15 USD / ~Rp 1,84 jt)* | Mencakup migrasi mendalam ke security terpadu `ir.access.csv`, struktur work entry/time rule cuti Indonesia, QWeb `t-out`, & dukungan umur versi terpanjang. |
+| **Odoo 18.0 CE** | `18.0.7.1.0` (Free) / `18.0.1.1.0` (PRO) — *Flagship Production* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$100 USD** (~Rp 1,60 jt) | Masih **33% lebih hemat** dibanding add-on HR lokal pihak ketiga ($149+) dengan fitur 2× lebih lengkap (kini termasuk PHK, Pensiun & Kompensasi PKWT). |
+| **Odoo 19.0 CE** | `19.0.2.0.0` (Free) / `19.0.1.1.0` (PRO) — *Modernized ORM (`hr.version`, `res.groups.privilege`, `models.Constraint`, `jsonrpc`)* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$110 USD** *(+$10 USD / ~Rp 1,76 jt)* | Mencakup refactoring besar dari `hr.contract` ke `hr.version` + delegasi field di `hr.employee`, PHK/Pensiun/PKWT & grup privilege Odoo 19. |
+| **Odoo 20.0 CE** | `20.0.2.0.0` (Free) / `20.0.1.1.0` (PRO) — *Next-Gen (`ir.access.csv`, `hr.work.entry.type`, `hr.time.rule`, `t-out`, `get_str/set_str`)* | **$0 USD** (`LGPL-3`, Trial 5 Hari) | **$115 USD** *(+$15 USD / ~Rp 1,84 jt)* | Mencakup migrasi mendalam ke security terpadu `ir.access.csv`, struktur work entry/time rule, PHK/Pensiun/PKWT, QWeb `t-out`, & dukungan umur versi terpanjang. |
 
 ---
 
@@ -85,7 +85,7 @@ Harga sudah termasuk server VPS terisolasi, SSL, backup harian otomatis, mainten
 | # | Item Kesiapan | Status | Tindakan Lanjutan |
 |---|---|---|---|
 | 1 | **Pemisahan Free (`LGPL-3`) vs PRO (`hr_payroll_indonesia_pro`)** | ✅ Siap | `hr_payroll_indonesia` memiliki `TrialMixin` 5 hari 3-layer bypass-proof; `hr_payroll_indonesia_pro` menonaktifkan batas trial secara permanen. |
-| 2 | **Kesiapan Multi-Versi Odoo 18, 19, & 20 CE** | ✅ Siap | Branch terpisah untuk `18.0`, `19.0`, dan `20.0` dengan **48 Automated Unit Tests** (`test_pph21`, `test_bpjs`, `test_payslip`, `test_thr`, `test_attendance`, `test_csv_parser`, `test_employee`). |
+| 2 | **Kesiapan Multi-Versi Odoo 18, 19, & 20 CE** | ✅ Siap | Branch terpisah untuk `18.0`, `19.0`, dan `20.0` dengan **56 Automated Unit Tests (76 sub-tests)** (`test_pph21`, `test_bpjs`, `test_payslip`, `test_thr`, `test_termination`, `test_attendance`, `test_csv_parser`, `test_employee`). |
 | 3 | **Sinkronisasi Harga Odoo 18 ($100), 19 ($110) & 20 ($115) di Manifest PRO** | ✅ Selesai | `hr_payroll_indonesia_pro/__manifest__.py` dan `static/description/index.html` di ketiga versi sudah diperbarui ke `100.0`, `110.0`, dan `115.0` USD. |
 | 4 | **Keamanan Secret & Repo Komersial** | ⚠️ Wajib Cek | Pastikan repo `hr_payroll_indonesia_pro` (`HRIS_ODOO18`) berstatus **Private** di GitHub dan gunakan secret produksi unik untuk `hr_payroll_indonesia.trial_secret` pada deployment SaaS. |
 | 5 | **Materi Penjualan & Bukti Uji** | ✅ Siap | Gunakan [NUSAHR_PROMO_BROCHURE_18_19_20.pdf](NUSAHR_PROMO_BROCHURE_18_19_20.pdf), [PROMO_MEDIA_KIT.md](PROMO_MEDIA_KIT.md), [promo_showcase.html](promo/promo_showcase.html), dan `hr_payroll_indonesia/docs/UAT_PROOF_NUSAHR.pdf`. |

@@ -40,10 +40,18 @@ Panduan resmi aset visual, inventaris fitur lengkap (Free & PRO), penyesuaian bi
 
 ### E. Dashboard, Keamanan, & Ekosistem Nusa Suite
 25. **3 Dashboard Terintegrasi** — *NusaHR Control Center* (Admin), *Dashboard HR User*, dan *NusaHR Saya* (Employee Self-Service).
-26. **Panduan Interaktif 14 Topik (`help_guide.js`)** — Dokumentasi SOP operasional langsung di dalam menu Odoo.
+26. **Panduan Interaktif 15 Topik (`help_guide.js`)** — Dokumentasi SOP operasional langsung di dalam menu Odoo (termasuk PHK, Pensiun & PKWT).
 27. **4-Level Security Role & Data Isolation** — Pegawai/User → Admin HR → Supervisor → Full Administrator + Record Rules isolasi data pribadi.
-28. **Edisi Free (Trial 5 Hari 3-Layer) vs PRO (Unlimited)** — `TrialMixin` bypass-proof di edisi Free; install `hr_payroll_indonesia_pro` langsung membuka seluruh fitur tanpa batas waktu.
+28. **Edisi Free (Trial 5 Hari 3-Layer + Override Manual) vs PRO (Unlimited)** — `TrialMixin` bypass-proof di edisi Free; install `hr_payroll_indonesia_pro` langsung membuka seluruh fitur tanpa batas waktu.
 29. **Sinergi Ekosistem Nusa Suite** — Siap sinkronisasi opsional ke **NusaBoard Executive Dashboard** (tab *NusaHR & Payroll*) & **NusaAccounting Complete Suite** + selaras tema **NusaGlass**.
+
+### F. PHK, Pensiun & Kompensasi PKWT (Swasta Kecil, Menengah & Besar)
+30. **PHK PKWTT & Pensiun (`PP 35/2021` & `Putusan MK 168/2023`)** — Tabel UP (`Pasal 40 ayat 2`), UPMK (`Pasal 40 ayat 3`), UPH sisa cuti & ongkos pulang (`Pasal 40 ayat 4`), matriks alasan **Pasal 41–57** (termasuk **Pensiun Pasal 56 = `1,75×` UP + `1×` UPMK + UPH**, meninggal dunia `2×` UP, sakit berkepanjangan `2×` UP, efisiensi, pailit, *resign* + uang pisah).
+31. **Pengaturan Skala Usaha (`PP 7/2021`, `Perpres 109/2013`, & `Pasal 59`)** — Usaha Mikro & Kecil mendukung mode kesepakatan manual & BPJS JP opsional; Usaha Menengah & Besar menegakkan formula minimum (`Putusan MK 168/2023` "paling sedikit") + kewajiban 5 program BPJS + lantai UMP/UMK (`Pasal 157 UU Cipta Kerja`).
+32. **Offset Program Pensiun / DPLK (`Pasal 58 PP 35/2021`)** — Otomatis memperhitungkan saldo DPLK porsi pemberi kerja untuk mengurangi UP + UPMK + Uang Pisah dan menghitung selisih kurang bayar.
+33. **Kompensasi Berakhirnya PKWT (`Pasal 15–16 PP 35/2021`)** — Proporsional `masa kerja (bulan) / 12 × upah acuan` (`>= 1 bulan`), otomatis mengecualikan TKA (`is_wni = False`), & memakai pajak tidak final `TER PMK 168/2023`.
+34. **PPh 21 Final Sekaligus (`PP 68/2009` jo. `PMK 168/2023`)** — Lapisan final Pesangon (`0% / 5% / 15% / 25%`) & Pensiun/THT (`0% / 5%`) dengan akumulasi 2 tahun kalender, pelunasan otomatis sisa pinjaman (`hr.loan`), Auto-Jurnal GL (`account.move`), cetak PDF Rincian, dan penutupan kontrak/`hr.version` otomatis.
+35. **Checklist Offboarding BPJS Lengkap** — Cek otomatis usia pensiun BPJS JP **59 tahun** (2025–2027, `PP 45/2015`), kelayakan **JKP 60% × cap Rp 5 jt maks 6 bln (`PP 6/2025`)**, pencairan JHT 1 bulan (`PP 60/2015`), & jaminan BPJS Kesehatan **6 bulan bebas iuran (`Perpres 59/2024`)**.
 
 ---
 
@@ -82,9 +90,9 @@ Panduan resmi aset visual, inventaris fitur lengkap (Free & PRO), penyesuaian bi
 > ✅ **PPh 21 TER (`PP 58/2023` & `PMK 168/2023`)** — Kategori A/B/C Jan–Nov + Rekonsiliasi Pasal 17 Desember + inklusi premi BPJS perusahaan.
 > ✅ **BPJS 2026 Ready** — JP Cap Rp 11.086.300 & Kes Cap Rp 12.000.000 + ekspor CSV Portal SIPP/Edabu.
 > ✅ **Auto-Jurnal GL Odoo Accounting** — Slip gaji terkonfirmasi langsung mem-posting `account.move` + tersambung dinamis ke **NusaAccounting** & **NusaBoard**.
-> ✅ **Operasional HR Lengkap** — Lembur Permenaker 5/2023, THR Massal PP 36/2021, Pinjaman Karyawan cicilan potong gaji, Shift Rotasi 3/4 pola, serta **e-Bupot Coretax XML & SPT Tahunan XML**.
+> ✅ **Operasional HR & Offboarding Lengkap** — Lembur Permenaker 5/2023, THR Massal PP 36/2021, **PHK, Pensiun & Kompensasi PKWT (`PP 35/2021`, `MK 168/2023`, `PP 68/2009`, BPJS JP 59 th / JKP 60% / JKN 6 bln)**, Pinjaman Karyawan cicilan potong gaji, Shift Rotasi 3/4 pola, serta **e-Bupot Coretax XML & SPT Tahunan XML**.
 > ✅ **Absensi Omnichannel** — ZKTeco TCP/UDP & Flask ADMS Push, Import CSV/Excel multi-brand, Mobile PWA Selfie + GPS Geofence, hingga **NusaHR Attendance Kiosk**.
-> ✅ **Multi-Versi Modern** — Odoo 18 (`hr.contract`), Odoo 19 (`hr.version` & `res.groups.privilege`), hingga Odoo 20 (`ir.access.csv`, `hr.work.entry.type`, & `t-out`) dengan **48 Automated Unit Tests PASS**.
+> ✅ **Multi-Versi Modern** — Odoo 18 (`hr.contract`), Odoo 19 (`hr.version` & `res.groups.privilege`), hingga Odoo 20 (`ir.access.csv`, `hr.work.entry.type`, & `t-out`) dengan **56 Automated Unit Tests (76 sub-tests) PASS**.
 >
 > 💡 Mulai dari **NusaHR Free ($0 / Uji Coba 5 Hari)** atau upgrade ke **NusaHR PRO Unlimited**: **$100 (Odoo 18)** | **$110 (Odoo 19)** | **$115 (Odoo 20)** — atau paket Direct B2B Indonesia mulai **Rp 1,6 jt/tahun (Unlimited Karyawan)**!
 >
@@ -101,13 +109,27 @@ Panduan resmi aset visual, inventaris fitur lengkap (Free & PRO), penyesuaian bi
   - **NusaHR Free (`hr_payroll_indonesia`):** `$0 USD` (`LGPL-3`, 5-day full evaluation trial)
   - **NusaHR PRO (`hr_payroll_indonesia_pro`):** `$100 USD` (Odoo 18.0) | `$110 USD` (Odoo 19.0) | `$115 USD` (Odoo 20.0) — **Unlimited Employees & Unlimited Users**
 - **Version Architecture Highlights:**
-  - **Odoo 18.0 (`18.0.7.0.0` / `18.0.1.0.0`):** Flagship production release with UAT proof & Odoo Apps Store ecosystem integration.
-  - **Odoo 19.0 (`19.0.1.0.0`):** Ported cleanly to `hr.version`, `res.groups.privilege`, `models.Constraint`, and `jsonrpc`.
-  - **Odoo 20.0 (`20.0.1.0.0`):** Built for next-gen Odoo 20 using unified `ir.access.csv`, `hr.work.entry.type`, `hr.time.rule`, `get_str/set_str`, and QWeb `t-out`.
+  - **Odoo 18.0 (`18.0.7.1.0` / `18.0.1.1.0`):** Flagship production release with PHK/Pensiun/PKWT, UAT proof & Odoo Apps Store ecosystem integration.
+  - **Odoo 19.0 (`19.0.2.0.0` / `19.0.1.1.0`):** Ported cleanly to `hr.version`, `res.groups.privilege`, `models.Constraint`, and `jsonrpc`.
+  - **Odoo 20.0 (`20.0.2.0.0` / `20.0.1.1.0`):** Built for next-gen Odoo 20 using unified `ir.access.csv`, `hr.work.entry.type`, `hr.time.rule`, `get_str/set_str`, and QWeb `t-out`.
 
 ---
 
-### C. WhatsApp / Direct B2B Outreach Template
+### C. Template Balasan Komentar LinkedIn (Masukan Fitur PHK & Pensiun)
+
+> Terima kasih banyak atas masukannya! 🙌 Sangat relevan sekali dengan kebutuhan HR & Finance di Indonesia.
+>
+> Fitur **PHK, Pensiun & Kompensasi PKWT** kini sudah resmi hadir di **NusaHR (`v18.0.7.1.0`, `v19.0.2.0.0`, & `v20.0.2.0.0`)** dengan mengacu langsung pada regulasi terbaru:
+> 1. **PP No. 35 Tahun 2021 & UU No. 6/2023 (Cipta Kerja):** Tabel UP (`Pasal 40 ayat 2`), UPMK (`Pasal 40 ayat 3`), UPH sisa cuti & ongkos pulang (`Pasal 40 ayat 4`), matriks alasan **Pasal 41–57** (termasuk **Pensiun Pasal 56 = `1,75×` UP + `1×` UPMK + UPH**), kompensasi berakhirnya **PKWT (`Pasal 15–16`)**, serta offset iuran DPLK/program pensiun pemberi kerja (`Pasal 58`).
+> 2. **Putusan MK No. 168/PUU-XXI/2023 & Skala Usaha `PP 7/2021`:** Menegakkan rumus sebagai batas **"paling sedikit"** untuk Usaha Menengah/Besar, sekaligus mendukung mode **kesepakatan / input manual (`Pasal 59` & `16 ayat 6`)** bagi Usaha Mikro & Kecil.
+> 3. **Sinkronisasi BPJS Lintas Skala (`Perpres 109/2013`):** Toggle opsional `JP` bagi Usaha Kecil, cek otomatis usia pensiun **BPJS JP 59 tahun (`PP 45/2015`)**, kalkulasi **JKP 60% (`PP 6/2025`)**, pencairan JHT 1 bln (`PP 60/2015`), dan hak **BPJS Kesehatan 6 bulan tanpa iuran (`Perpres 59/2024`)**.
+> 4. **PPh 21 Final (`PP 68/2009` jo. `PMK 168/2023`), Pinjaman & Auto-Jurnal GL:** Lapisan final Pesangon (`0%/5%/15%/25%`) & Pensiun/THT (`0%/5%`) + akumulasi 2 tahun kalender, TER tidak final untuk PKWT, pelunasan otomatis sisa pinjaman karyawan, penutupan kontrak/`hr.version`, cetak rincian PDF, & auto-jurnal `account.move`.
+>
+> Silakan dicoba gratis di **NusaHR Free** (tersedia mode evaluasi & input manual) atau live demo di **https://demo.nusahr.id**! 🚀
+
+---
+
+### D. WhatsApp / Direct B2B Outreach Template
 
 > Halo Bapak/Ibu [Nama],
 >
@@ -129,7 +151,7 @@ Panduan resmi aset visual, inventaris fitur lengkap (Free & PRO), penyesuaian bi
 
 ---
 
-### D. Storyboard Video Promo 60 Detik (Reels / YouTube Shorts / LinkedIn)
+### E. Storyboard Video Promo 60 Detik (Reels / YouTube Shorts / LinkedIn)
 
 | Detik | Visual di Layar | Narasi / Voiceover |
 |---|---|---|

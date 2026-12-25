@@ -21,8 +21,8 @@ VERSIONS = {
     "18": {
         "root": ROOT_18,
         "ver_label": "18.0",
-        "free_ver": "18.0.7.0.0",
-        "pro_ver": "18.0.1.0.0",
+        "free_ver": "18.0.7.1.0",
+        "pro_ver": "18.0.1.1.0",
         "pro_price": "$100 USD",
         "b2b_annual": "Rp 1,6 Jt/thn",
         "b2b_perp": "Rp 3,5 Jt",
@@ -34,14 +34,14 @@ VERSIONS = {
             "Basis <code>hr.contract</code> &amp; <code>ir.model.access.csv</code> standar Odoo 18",
             "4-Level Role Security (<code>res.groups</code> + Record Rules isolasi data)",
             "Bukti uji UAT lengkap (<code>UAT_PROOF_NUSAHR.pdf</code>)",
-            "48/48 Automated Unit Tests PASS • Community &amp; Enterprise",
+            "56/56 Automated Unit Tests (76 sub-cases) PASS • Community &amp; Enterprise",
         ],
     },
     "19": {
         "root": ROOT_19 if ROOT_19.exists() else ROOT_18,
         "ver_label": "19.0",
-        "free_ver": "19.0.1.0.0",
-        "pro_ver": "19.0.1.0.0",
+        "free_ver": "19.0.2.0.0",
+        "pro_ver": "19.0.1.1.0",
         "pro_price": "$110 USD",
         "b2b_annual": "Rp 1,8 Jt/thn",
         "b2b_perp": "Rp 3,9 Jt",
@@ -53,14 +53,14 @@ VERSIONS = {
             "Migrasi penuh ke <code>hr.version</code> &amp; delegasi field di <code>hr.employee</code>",
             "Security modern <code>res.groups.privilege</code> &amp; <code>group_ids</code>",
             "ORM <code>models.Constraint</code>, view <code>list</code>, &amp; controller <code>jsonrpc</code>",
-            "48/48 Automated Unit Tests PASS • 0 DeprecationWarning",
+            "56/56 Automated Unit Tests (76 sub-cases) PASS • 0 DeprecationWarning",
         ],
     },
     "20": {
         "root": ROOT_20 if ROOT_20.exists() else ROOT_18,
         "ver_label": "20.0",
-        "free_ver": "20.0.1.0.0",
-        "pro_ver": "20.0.1.0.0",
+        "free_ver": "20.0.2.0.0",
+        "pro_ver": "20.0.1.1.0",
         "pro_price": "$115 USD",
         "b2b_annual": "Rp 1,95 Jt/thn",
         "b2b_perp": "Rp 4,5 Jt",
@@ -72,7 +72,7 @@ VERSIONS = {
             "Keamanan terpadu <code>ir.access.csv</code> (ACL + record rules modern)",
             "Cuti Indonesia berbasis <code>hr.work.entry.type</code> &amp; <code>hr.time.rule</code>",
             "Parameter API <code>get_str/set_str</code> &amp; laporan QWeb <code>t-out=</code>",
-            "48/48 Automated Unit Tests PASS • Siap Masa Pakai Panjang",
+            "56/56 Automated Unit Tests (76 sub-cases) PASS • Siap Masa Pakai Panjang",
         ],
     },
 }
@@ -191,7 +191,7 @@ h1 {{ font-size:42px; line-height:1.06; font-weight:900; letter-spacing:-0.8px; 
     <div class="bottom-bar">
       <span class="free-tag">Free: $0 (5 Hari)</span>
       <span class="price-tag">PRO: {cfg['pro_price']} / {cfg['b2b_annual']}</span>
-      <span>48/48 Tests PASS</span>
+      <span>56/56 Tests PASS</span>
       <span>•</span>
       <span>Susilo R</span>
     </div>
@@ -217,14 +217,14 @@ h1 {{ font-size:42px; line-height:1.06; font-weight:900; letter-spacing:-0.8px; 
 def build_promo_01_overview() -> str:
     cards = [
         ("PPh 21 TER & Pasal 17", "TER A/B/C PP 58/2023 Jan–Nov, Rekonsiliasi Des UU HPP (5%–35%), 12 PTKP, inklusi JKK/JKM/Kes.", "FREE + PRO"),
-        ("BPJS TK & Kes 2026", "JKK (I–V), JKM 0.3%, JHT 2%+3.7%, JP Cap Rp 11.086.300, Kes 1%+4% Cap Rp 12 Jt, & CSV Portal.", "FREE + CSV PRO"),
+        ("BPJS 2026, Skala & JKP/JP/JKN", "JKK/JKM/JHT/JP Cap Rp 11,08 Jt, Kes Rp 12 Jt, Skala Usaha PP 7/2021, JP 59 th, JKP 60% PP 6/2025 & JKN 6 bln.", "FREE + CSV PRO"),
         ("Slip Gaji & Auto-Jurnal GL", "Nomor GJ.MM.YYYY/DDD/NNN, batch wizard, transfer bank PDF, & auto-posting account.move.", "FREE + PRO"),
-        ("Lembur & THR Massal", "Lembur Permenaker 5/2023 (approval berjenjang) & THR PP 36/2021 proporsional massal.", "PRO UNLOCK"),
-        ("Pinjaman & Shift Scheduling", "Pinjaman cicilan potong gaji otomatis (hr.loan) + Shift 3/4-pola rotasi Gantt/Calendar.", "PRO UNLOCK"),
+        ("Lembur, THR & PHK/Pensiun/PKWT", "Lembur Permenaker 5/2023, THR PP 36/2021, PHK/Pensiun/PKWT PP 35/2021 + MK 168/2023 & PPh 21 Final.", "PRO + TRIAL"),
+        ("Pinjaman & Shift Scheduling", "Pinjaman cicilan potong gaji & lunas via PHK (hr.loan) + Shift 3/4-pola rotasi Gantt/Calendar.", "PRO UNLOCK"),
         ("e-Bupot Coretax & SPT XML", "Formulir 1721-A1/A2 PDF & XML Coretax DJP, NITKU, SPT Tahunan XML, & Wizard e-Filing.", "PRO UNLOCK"),
         ("ZKTeco, ADMS Push & CSV", "PyZK TCP/UDP langsung, Flask ADMS Cloud Push (port 8068), import CSV Solution/Fingerspot.", "PRO UNLOCK"),
         ("Mobile PWA, Geofence & Kiosk", "Absensi selfie + koordinat GPS real-time, validasi radius Geofence, & NusaHR Attendance Kiosk.", "TRIAL / PRO"),
-        ("Dashboard, Role & Panduan", "3 Dashboard (Control Center, HR, Personal), 4-Level Security Role, & Panduan Interaktif 14 Topik.", "FREE + PRO"),
+        ("Dashboard, Role & Panduan", "3 Dashboard (Control Center, HR, Personal), 4-Level Security Role, & Panduan Interaktif 15 Topik.", "FREE + PRO"),
     ]
     cards_html = ""
     for title, desc, tag in cards:
@@ -336,11 +336,11 @@ def build_promo_03_hr_ops(imgs: dict) -> str:
 <div class="wrap">
   <div class="left">
     <span class="pill" style="background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.45);color:#fde68a;">OPERASIONAL HR END-TO-END (PRO)</span>
-    <h2 class="h2"><span>Lembur, THR, Pinjaman</span>, Shift &amp; Akuntansi GL</h2>
-    <p class="lead">Semua tunjangan, lembur, cicilan kasbon/pinjaman, dan iuran BPJS terhubung otomatis ke slip gaji dan pembukuan perusahaan.</p>
+    <h2 class="h2"><span>Lembur, THR, PHK</span>, Pinjaman &amp; Akuntansi GL</h2>
+    <p class="lead">Semua tunjangan, lembur, pesangon/pensiun, cicilan pinjaman, dan iuran BPJS terhubung otomatis ke slip gaji dan GL perusahaan.</p>
     <div class="card">
-      <h4>1. Lembur Workflow (Permenaker 5/2023) &amp; THR Massal</h4>
-      <p>Pengajuan lembur karyawan dengan approval atasan &amp; pengali otomatis (hari kerja/libur). Generate THR PP 36/2021 proporsional masa kerja untuk seluruh karyawan.</p>
+      <h4>1. Lembur, THR &amp; PHK / Pensiun / PKWT (PP 35/2021)</h4>
+      <p>Approval lembur Permenaker 5/2023, THR PP 36/2021 massal, serta kalkulasi PHK/Pensiun/PKWT (PP 35/2021, MK 168/2023, Offset DPLK Ps. 58 &amp; PPh 21 Final PP 68/2009).</p>
     </div>
     <div class="card" style="border-left-color:#38bdf8;">
       <h4 style="color:#93c5fd;">2. Pinjaman Karyawan (hr.loan) &amp; Potong Gaji</h4>
@@ -388,8 +388,8 @@ def build_promo_04_attendance(imgs: dict) -> str:
       <p>Check-in/out langsung dari browser HP dengan verifikasi kamera selfie, timestamp, koordinat GPS real-time, &amp; pembatasan zona radius Geofence.</p>
     </div>
     <div class="card" style="border-left-color:#fbbf24;">
-      <h4 style="color:#fde68a;">3. NusaHR Attendance Kiosk &amp; Panduan 14 Topik</h4>
-      <p>Mode Kiosk modern (Badge/Barcode, PIN, Manual) + Panduan In-App 14 Topik &amp; 3 Dashboard terpisah (Control Center, HR, Personal).</p>
+      <h4 style="color:#fde68a;">3. NusaHR Attendance Kiosk &amp; Panduan 15 Topik</h4>
+      <p>Mode Kiosk modern (Badge/Barcode, PIN, Manual) + Panduan In-App 15 Topik (termasuk PHK/Pensiun) &amp; 3 Dashboard terpisah (Control Center, HR, Personal).</p>
     </div>
   </div>
   <div class="right">
@@ -521,7 +521,7 @@ p {{ font-size:13.5px;line-height:1.48;color:#cbd5e1;margin-bottom:14px; }}
     <div class="bullets">
       <div><span>✓</span> PPh 21 TER PP 58/2023 + Rekonsiliasi Des + e-Bupot Coretax XML</div>
       <div><span>✓</span> BPJS 2026 (JP Cap 11,08 Jt &amp; Kes 12 Jt) + CSV Portal SIPP/Edabu</div>
-      <div><span>✓</span> Lembur, THR Massal, Pinjaman Cicilan, Shift 4-Pola &amp; Auto-Jurnal GL</div>
+      <div><span>✓</span> Lembur, THR Massal, PHK/Pensiun/PKWT (PP 35/2021), Pinjaman &amp; GL</div>
       <div><span>✓</span> ZKTeco/ADMS Push, Mobile PWA Selfie + GPS Geofence, &amp; Kiosk Mode</div>
     </div>
     <div class="cta">Free 5-Day Trial ($0) &amp; PRO Unlimited &rarr; susilojkt@gmail.com</div>
@@ -554,7 +554,7 @@ h1 span {{ color:#34d399; }}
   <div class="top">
     <span class="pill" style="background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.5);color:#a7f3d0;font-size:13px;"><span class="flag-id"></span> ODOO 18 • 19 • 20 COMMUNITY EDITION</span>
     <h1>HRIS &amp; Payroll Indonesia<br><span>Unlimited Karyawan</span> di Odoo CE</h1>
-    <p class="sub">40+ Fitur Lengkap: PPh 21 TER PP 58/2023, BPJS 2026, Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, e-Bupot Coretax, &amp; Absensi Selfie/ZKTeco.</p>
+    <p class="sub">45+ Fitur Lengkap: PPh 21 TER, BPJS 2026, PHK/Pensiun/PKWT (PP 35/2021 &amp; MK 168/2023), Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, e-Bupot Coretax, &amp; Selfie/ZKTeco.</p>
     <div class="chips">
       <div class="chip" style="color:#6ee7b7;">Odoo 18 ($100)</div>
       <div class="chip" style="color:#bae6fd;">Odoo 19 ($110)</div>
@@ -615,16 +615,16 @@ h2 span {{ color:#38bdf8; }}
 <div class="wrap">
   <div>
     <span class="pill" style="background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-size:13px;">SLIDE 3/4 • OPERASIONAL HR &amp; ABSENSI</span>
-    <h2><span>Lembur, THR, Pinjaman</span>, Shift &amp; Absensi</h2>
+    <h2><span>Lembur, THR, PHK/Pensiun</span>, Shift &amp; Absensi</h2>
     <div class="grid">
-      <div class="card"><h4>Lembur &amp; THR Massal</h4><p>Approval lembur Permenaker 5/2023 + hitung THR PP 36/2021 proporsional massal.</p></div>
+      <div class="card"><h4>Lembur, THR &amp; PHK/Pensiun</h4><p>Lembur Permenaker 5/2023, THR PP 36/2021, serta PHK/Pensiun/PKWT PP 35/2021 &amp; PPh 21 Final.</p></div>
       <div class="card"><h4>Pinjaman &amp; Shift 4-Pola</h4><p>Pinjaman cicilan potong gaji otomatis + jadwal shift Gantt/Calendar &amp; bulk assign.</p></div>
       <div class="card"><h4>ZKTeco TCP &amp; ADMS Push</h4><p>Tarik log langsung PyZK, Flask ADMS Cloud Push, &amp; import CSV Solution/Fingerspot.</p></div>
       <div class="card"><h4>Mobile PWA &amp; Kiosk Mode</h4><p>Absensi Selfie + GPS Geofence multi-lokasi &amp; tampilan modern NusaHR Kiosk.</p></div>
     </div>
   </div>
   <div class="mac-win"><div class="mac-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mac-title">NusaHR Attendance Kiosk Mode</span></div><img src="{imgs['kiosk']}"></div>
-  <div class="foot"><span>48/48 Unit Tests PASS di Odoo 18, 19 &amp; 20</span><span style="color:#38bdf8;">Panduan 14 Topik In-App</span></div>
+  <div class="foot"><span>56/56 Unit Tests PASS di Odoo 18, 19 &amp; 20</span><span style="color:#38bdf8;">Panduan 15 Topik In-App</span></div>
 </div></div></body></html>"""
 
 

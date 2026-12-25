@@ -176,10 +176,10 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
       <div class="cover-left">
         <span class="pill" style="background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.45);color:#a7f3d0;">HRIS &amp; PAYROLL INDONESIA ALL-IN-ONE</span>
         <h1>Payroll &amp; HRIS <span class="emerald">Unlimited Karyawan</span></h1>
-        <p>Solusi HRIS &amp; Penggajian Indonesia terlengkap untuk Odoo 18, 19, dan 20 Community Edition: PPh 21 TER PP 58/2023, BPJS 2026, Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, e-Bupot Coretax XML, ZKTeco/ADMS &amp; Mobile Selfie GPS.</p>
+        <p>Solusi HRIS &amp; Penggajian Indonesia terlengkap untuk Odoo 18, 19, dan 20 Community Edition: PPh 21 TER PP 58/2023, BPJS 2026, PHK/Pensiun/PKWT (PP 35/2021, MK 168/2023 &amp; PP 68/2009), Auto-Jurnal GL, Lembur, THR, Pinjaman, Shift, e-Bupot Coretax XML, ZKTeco/ADMS &amp; Mobile Selfie GPS.</p>
         <div class="cover-stats">
-          <div class="cstat"><b class="emerald">40+ Fitur</b><span>Free ($0 / 5 Hari) &amp; PRO Unlimited</span></div>
-          <div class="cstat"><b>48/48 PASS</b><span>Unit Tests di Odoo 18, 19 &amp; 20 CE</span></div>
+          <div class="cstat"><b class="emerald">45+ Fitur</b><span>Free ($0 / 5 Hari) &amp; PRO Unlimited</span></div>
+          <div class="cstat"><b>56/56 PASS</b><span>Unit Tests (76 sub-cases) Odoo 18, 19 &amp; 20</span></div>
           <div class="cstat"><b class="blue">$100 / $110 / $115</b><span>Sekali Beli Apps Store per Versi</span></div>
           <div class="cstat"><b>Hemat 80–90%</b><span>vs SaaS HRIS Per Karyawan/Bulan</span></div>
         </div>
@@ -213,7 +213,7 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
   <div class="wrap">
     <div>
       <span class="pill" style="background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.45);color:#a7f3d0;margin-bottom:8px;">TAMPILAN ANTARMUKA LIVE ODOO CE</span>
-      <h2 style="font-size:30px;font-weight:900;">Control Center, Slip Gaji <span class="emerald">PPh 21 TER</span> &amp; Panduan 14 Topik</h2>
+      <h2 style="font-size:30px;font-weight:900;">Control Center, Slip Gaji <span class="emerald">PPh 21 TER</span> &amp; Panduan 15 Topik</h2>
       <p style="font-size:13.5px;color:#cbd5e1;margin-top:4px;">3 Dashboard terpisah (Control Center Admin, HR User, Personal), slip gaji nomor <code>GJ.MM.YYYY/DDD/NNN</code>, dan dokumentasi interaktif langsung di dalam Odoo.</p>
     </div>
     <div class="tri-grid">
@@ -228,9 +228,9 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
         <p>Rincian transparan per tab: Penghasilan, PPh 21 (TER A/B/C &amp; Rekonsiliasi Des), BPJS 2026, Lembur, THR, &amp; Akuntansi (NusaAccounting).</p>
       </div>
       <div class="tri-card" style="border-top:4px solid #fbbf24;">
-        <h3><span>3. Panduan 14 Topik</span><span style="font-size:11px;background:rgba(245,158,11,0.2);color:#fde68a;padding:3px 9px;border-radius:99px;">In-App SOP</span></h3>
+        <h3><span>3. Panduan 15 Topik</span><span style="font-size:11px;background:rgba(245,158,11,0.2);color:#fde68a;padding:3px 9px;border-radius:99px;">In-App SOP</span></h3>
         <div class="mac-win"><div class="mac-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mac-title">Panduan Interaktif NusaHR</span></div><img src="{imgs['guide']}"></div>
-        <p>14 panduan langkah demi langkah mulai Setup Awal, Kontrak, PPh 21 TER, Lembur, THR, Pinjaman, Shift, ZKTeco, PWA, hingga e-Bupot Coretax.</p>
+        <p>15 panduan langkah demi langkah mulai Setup Awal, Kontrak, PPh 21 TER, Lembur, THR, PHK/Pensiun/PKWT, Pinjaman, Shift, ZKTeco, PWA, hingga e-Bupot Coretax.</p>
       </div>
     </div>
   </div>
@@ -248,7 +248,7 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
 <section class="slide">
   <div class="grid-bg"></div>
   <div class="full-img-wrap"><img class="full-img" src="{imgs['promo03']}" alt="Operasional HR PRO"></div>
-  <div class="slide-foot"><span>NusaHR PRO &bull; Lembur Permenaker 5/2023, THR Massal, Pinjaman Potong Gaji, Shift &amp; Auto-Jurnal GL</span><span class="page-num">05 / 11</span></div>
+  <div class="slide-foot"><span>NusaHR PRO &bull; Lembur, THR Massal, PHK/Pensiun/PKWT PP 35/2021, Pinjaman Potong Gaji, Shift &amp; Auto-Jurnal GL</span><span class="page-num">05 / 11</span></div>
 </section>
 
 <!-- PAGE 6: ABSENSI ZKTECO, ADMS, MOBILE PWA & KIOSK -->
@@ -287,7 +287,7 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
         <tr><th>Versi / Paket</th><th style="color:#6ee7b7;">Odoo Apps Store (Sekali Beli)</th><th>Direct B2B Annual (Unlimited)</th><th>Direct B2B Perpetual (On-Prem)</th><th>Keterangan Teknis &amp; Nilai Tambah</th></tr>
       </thead>
       <tbody>
-        <tr><td><b>NusaHR Free (Semua Versi)</b></td><td class="emerald"><b>$0 USD</b> (LGPL-3)</td><td class="emerald"><b>Rp 0</b> (Trial 5 Hari)</td><td>—</td><td>Evaluasi 3-layer PPh 21 TER, BPJS 2026, GL, &amp; PWA</td></tr>
+        <tr><td><b>NusaHR Free (Semua Versi)</b></td><td class="emerald"><b>$0 USD</b> (LGPL-3)</td><td class="emerald"><b>Rp 0</b> (Trial 5 Hari)</td><td>—</td><td>Evaluasi 3-layer PPh 21 TER, BPJS 2026, PHK/Pensiun (+ Manual), GL &amp; PWA</td></tr>
         <tr><td><b>Odoo 18.0 CE PRO</b></td><td style="color:#6ee7b7;"><b>$100 USD</b> (~Rp 1,60 jt)</td><td><b>Rp 1.600.000 / thn</b></td><td><b>Rp 3.500.000</b></td><td>Flagship release, <code>hr.contract</code>, UAT Proven</td></tr>
         <tr><td><b>Odoo 19.0 CE PRO</b></td><td style="color:#93c5fd;"><b>$110 USD</b> (~Rp 1,76 jt)</td><td><b>Rp 1.800.000 / thn</b></td><td><b>Rp 3.900.000</b></td><td>Porting <code>hr.version</code>, <code>res.groups.privilege</code>, <code>Constraint</code></td></tr>
         <tr><td><b>Odoo 20.0 CE PRO</b></td><td style="color:#fde68a;"><b>$115 USD</b> (~Rp 1,84 jt)</td><td><b>Rp 1.950.000 / thn</b></td><td><b>Rp 4.500.000</b></td><td><code>ir.access.csv</code>, <code>hr.work.entry.type</code>, <code>t-out</code>, <code>get_str</code></td></tr>
@@ -465,7 +465,7 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
     <div class="cta-panel">
       <div>
         <h3 style="font-size:23px;font-weight:900;">Jadwalkan Live Demo atau Konsultasi Odoo 18 / 19 / 20</h3>
-        <p style="font-size:13.5px;color:#a7f3d0;margin-top:4px;font-weight:600;">Author &amp; Maintainer: <b>Susilo Raden</b> &bull; Tersedia PDF Bukti Uji UAT (<code>UAT_PROOF_NUSAHR.pdf</code>) &amp; Panduan 14 Topik</p>
+        <p style="font-size:13.5px;color:#a7f3d0;margin-top:4px;font-weight:600;">Author &amp; Maintainer: <b>Susilo Raden</b> &bull; Tersedia PDF Bukti Uji UAT (<code>UAT_PROOF_NUSAHR.pdf</code>) &amp; Panduan 15 Topik</p>
       </div>
       <div class="cta-links">
         <a class="btn-gold" href="mailto:susilojkt@gmail.com">susilojkt@gmail.com</a>
