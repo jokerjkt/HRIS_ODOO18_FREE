@@ -93,6 +93,14 @@ class HrPayrollDashboard(models.TransientModel):
         string='THR Draft',
         compute='_compute_summary',
     )
+    termination_count = fields.Integer(
+        string='Total PHK & Pensiun',
+        compute='_compute_summary',
+    )
+    termination_draft_count = fields.Integer(
+        string='PHK & Pensiun Draft',
+        compute='_compute_summary',
+    )
     employee_count = fields.Integer(
         string='Karyawan Aktif',
         compute='_compute_summary',
@@ -248,6 +256,10 @@ class HrPayrollDashboard(models.TransientModel):
             rec.thr_count = thr_model.search_count([])
             rec.thr_pending_count = thr_model.search_count([('state', '=', 'draft')])
 
+            term_model = self.env['hr.termination']
+            rec.termination_count = term_model.search_count([])
+            rec.termination_draft_count = term_model.search_count([('state', '=', 'draft')])
+
             rec.bpjs_rate_count = self.env['hr.bpjs.rate'].search_count([])
 
             today = fields.Date.today()
@@ -320,6 +332,14 @@ class HrPayrollDashboard(models.TransientModel):
             'res_model': 'hr.thr',
             'view_mode': 'list,form',
             'domain': [('state', '=', 'draft')],
+        }
+
+    def action_open_termination(self):
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'PHK, Pensiun & Kompensasi PKWT',
+            'res_model': 'hr.termination',
+            'view_mode': 'list,form',
         }
 
     def action_open_bpjs_settings(self):

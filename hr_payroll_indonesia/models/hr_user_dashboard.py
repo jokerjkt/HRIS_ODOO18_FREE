@@ -181,6 +181,14 @@ class HrUserDashboard(models.TransientModel):
             'view_mode': 'list,form',
         }
 
+    def action_open_termination(self):
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'PHK, Pensiun & Kompensasi PKWT',
+            'res_model': 'hr.termination',
+            'view_mode': 'list,form',
+        }
+
     def action_open_leave_pending(self):
         return {
             'type': 'ir.actions.act_window',
