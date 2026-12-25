@@ -22,5 +22,13 @@
             <field name="number_increment">1</field>
         </record>
 
+        <record id="seq_hr_termination" model="ir.sequence">
+            <field name="name">Nomor PHK, Pensiun &amp; PKWT</field>
+            <field name="code">hr.termination</field>
+            <field name="prefix">PHK/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+        </record>
+
     </data>
 </odoo>

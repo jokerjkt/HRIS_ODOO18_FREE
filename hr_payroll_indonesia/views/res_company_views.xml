@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ================================================================
+             Company Form — Skala Usaha & Kebijakan BPJS / Pensiun (NusaHR)
+             ================================================================ -->
+
+        <record id="view_company_form_nusahr" model="ir.ui.view">
+            <field name="name">res.company.form.nusahr</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page name="nusahr_settings" string="NusaHR (Skala &amp; BPJS)">
+                        <group>
+                            <group string="Klasifikasi Usaha &amp; Upah Minimum">
+                                <field name="nusahr_company_scale"/>
+                                <field name="nusahr_umk_minimum" widget="monetary"/>
+                                <field name="nusahr_retirement_age"/>
+                            </group>
+                            <group string="Program BPJS Ketenagakerjaan (Perpres 109/2013 &amp; PP 6/2025)">
+                                <field name="nusahr_bpjs_jht_active"
+                                       readonly="nusahr_company_scale in ('small', 'medium', 'large')"/>
+                                <field name="nusahr_bpjs_jp_active"
+                                       readonly="nusahr_company_scale in ('medium', 'large')"/>
+                                <field name="nusahr_bpjs_jkp_active"/>
+                            </group>
+                        </group>
+                        <div class="alert alert-info mb-0" role="status">
+                            <strong>Ringkasan Kepatuhan Skala Usaha:</strong>
+                            <ul class="mb-0 mt-1">
+                                <li><strong>Usaha Mikro &amp; Kecil (PP 7/2021):</strong> PHK &amp; Kompensasi PKWT mengikuti <em>kesepakatan</em> (Pasal 59 &amp; Pasal 16 ayat 6 PP 35/2021); program JP bersifat opsional/sukarela (Perpres 109/2013).</li>
+                                <li><strong>Usaha Menengah &amp; Besar:</strong> Wajib mengikuti rumus minimum PP 35/2021 jo. Putusan MK 168/2023 serta wajib 5 program BPJS (JKN, JKK, JKM, JHT, JP).</li>
+                                <li><strong>BPJS JP (PP 45/2015):</strong> Usia pensiun klaim JP adalah <strong>59 tahun</strong> (periode 2025–2027), terpisah dari usia pensiun PK/PP/PKB perusahaan (Pasal 56 PP 35/2021).</li>
+                                <li><strong>JKP (PP 6/2025):</strong> Iuran 0,36% (rekomposisi JKK 0,14% + Pemerintah 0,22%) tanpa tambahan potongan gaji karyawan.</li>
+                            </ul>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

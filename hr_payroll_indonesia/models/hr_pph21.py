@@ -213,17 +213,68 @@ def hitung_pph21_ter(monthly_gross, ptkp_status='TK/0'):
     return round(monthly_gross * rate), category, rate
 
 
-def hitung_pph21_progresif(pkp_tahunan):
-    """Hitung PPh 21 tahunan menggunakan tarif progresif berlapis Pasal 17."""
+TARIF_PPH21_FINAL_PESANGON = [
+    (50_000_000,   0.00),
+    (100_000_000,  0.05),
+    (500_000_000,  0.15),
+    (float('inf'), 0.25),
+]
+
+TARIF_PPH21_FINAL_PENSIUN_SEKALIGUS = [
+    (50_000_000,   0.00),
+    (float('inf'), 0.05),
+]
+
+
+def _compute_progressive_brackets(amount, brackets):
+    """Hitung pajak progresif berlapis pada daftar (batas_atas, tarif)."""
+    if amount <= 0:
+        return 0.0
     pph = 0.0
     batas_bawah = 0.0
-    for batas_atas, tarif in TARIF_PPH21:
-        if pkp_tahunan <= batas_bawah:
+    for batas_atas, tarif in brackets:
+        if amount <= batas_bawah:
             break
-        lapisan = min(pkp_tahunan, batas_atas) - batas_bawah
+        lapisan = min(amount, batas_atas) - batas_bawah
         pph += lapisan * tarif
         batas_bawah = batas_atas
     return pph
+
+
+def hitung_pph21_progresif(pkp_tahunan):
+    """Hitung PPh 21 tahunan menggunakan tarif progresif berlapis Pasal 17."""
+    return _compute_progressive_brackets(pkp_tahunan, TARIF_PPH21)
+
+
+def hitung_pph21_final_sekaligus(gross_amount, scheme='pesangon', prev_gross_2yr=0.0):
+    """Hitung PPh 21 Final Sekaligus sesuai PP No. 68 Tahun 2009 jo. PMK 168/2023.
+
+    Mendukung akumulasi pembayaran bertahap dalam rentang 2 tahun kalender
+    (pajak kumulatif dikurangi pajak atas porsi yang sudah dibayar sebelumnya).
+    :param gross_amount: bruto pembayaran saat ini (Rp)
+    :param scheme: 'pesangon' (0/5/15/25%) atau 'pensiun_tht' (0/5%)
+    :param prev_gross_2yr: bruto pembayaran pesangon/pensiun sebelumnya dlm 2 th kalender
+    :return: tuple (tax_amount, effective_rate_pct, detail_str)
+    """
+    if not gross_amount or gross_amount <= 0:
+        return 0.0, 0.0, 'Bruto Rp 0 -> PPh 21 Final Rp 0'
+    brackets = (
+        TARIF_PPH21_FINAL_PENSIUN_SEKALIGUS
+        if scheme == 'pensiun_tht'
+        else TARIF_PPH21_FINAL_PESANGON
+    )
+    prev_val = max(prev_gross_2yr or 0.0, 0.0)
+    tax_cum = _compute_progressive_brackets(prev_val + gross_amount, brackets)
+    tax_prev = _compute_progressive_brackets(prev_val, brackets)
+    tax_now = round(max(tax_cum - tax_prev, 0.0))
+    eff_pct = round((tax_now / gross_amount) * 100.0, 2) if gross_amount > 0 else 0.0
+    label = 'Manfaat Pensiun/THT (PP 68/2009)' if scheme == 'pensiun_tht' else 'Uang Pesangon (PP 68/2009)'
+    detail = (
+        f'{label} | Bruto: Rp {gross_amount:,.0f} '
+        f'(Akumulasi 2th sebelumnya: Rp {prev_val:,.0f}) -> '
+        f'PPh 21 Final: Rp {tax_now:,.0f} ({eff_pct:.2f}%)'
+    )
+    return tax_now, eff_pct, detail
 
 
 class HrPph21(models.Model):

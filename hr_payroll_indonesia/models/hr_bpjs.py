@@ -6,10 +6,11 @@ Menghitung iuran BPJS Ketenagakerjaan dan BPJS Kesehatan.
 
 Referensi:
 - PP No. 44 Tahun 2015 (JKK, JKM)
-- PP No. 46 Tahun 2015 (JHT)
-- PP No. 45 Tahun 2015 (JP)
-- Perpres No. 75 Tahun 2019 (BPJS Kesehatan)
-- PerBPJS No. 6 Tahun 2023 (update rate BPJS Kesehatan)
+- PP No. 46 Tahun 2015 jo. PP No. 60 Tahun 2015 (JHT)
+- PP No. 45 Tahun 2015 (JP & Usia Pensiun bertahap: 59 th pada 2025-2027)
+- PP No. 37 Tahun 2021 jo. PP No. 6 Tahun 2025 (JKP 0,36% & manfaat 60% upah)
+- Perpres No. 109 Tahun 2013 (Kewajiban JHT/JP per skala usaha)
+- Perpres No. 75 Tahun 2019 jo. Perpres No. 59 Tahun 2024 (BPJS Kesehatan)
 """
 from odoo import models, fields, api
 
@@ -23,10 +24,48 @@ BPJS_TK_RATES = {
 # Batas upah JP efektif Maret 2026 (diupdate tiap tahun oleh pemerintah; bisa dioverride via ir.config_parameter)
 JP_MAX_WAGE = 11_086_300   # Rp 11.086.300/bulan (SE BPJS TK 2026)
 
+# ── Jaminan Kehilangan Pekerjaan (JKP — PP 37/2021 jo. PP 6/2025) ───────────
+BPJS_JKP_RATE = 0.0036            # 0.36% (0.14% rekomposisi JKK + 0.22% Pemerintah Pusat)
+BPJS_JKP_BENEFIT_RATE = 0.60      # 60% upah flat (PP 6/2025)
+BPJS_JKP_MAX_WAGE = 5_000_000     # Batas atas upah JKP Rp 5.000.000/bulan
+BPJS_JKP_MAX_MONTHS = 6           # Maksimal 6 bulan manfaat tunai
+BPJS_JKP_MIN_CONTRIB_MONTHS = 12  # Min 12 bulan iur dalam 24 bulan terakhir
+BPJS_JKP_MAX_ENTRY_AGE = 54       # Usia belum 54 tahun saat mendaftar pertama
+BPJS_JKN_PHK_MONTHS = 6           # Jaminan BPJS Kesehatan 6 bln pasca-PHK tanpa iuran
+
 # ── Rate BPJS Kesehatan ──────────────────────────────────────────────────────
 BPJS_KES_EMPLOYEE_RATE = 0.01   # 1% ditanggung karyawan
 BPJS_KES_EMPLOYER_RATE = 0.04   # 4% ditanggung perusahaan
 BPJS_KES_MAX_WAGE      = 12_000_000  # Rp 12.000.000/bulan
+
+
+def get_bpjs_jp_pension_age(ref_date=None):
+    """Usia pensiun BPJS JP sesuai PP 45/2015 (+1 th tiap 3 th, maks 65).
+    2015-2018: 56 | 2019-2021: 57 | 2022-2024: 58 | 2025-2027: 59 | 2028-2030: 60.
+    """
+    ref_date = ref_date or fields.Date.today()
+    step = max((ref_date.year - 2016) // 3, 0)
+    return min(56 + step, 65)
+
+
+def compute_jkp_estimate(upah_dasar, contrib_months_24m=0, is_wni=True,
+                         age_years=30, jkp_active=True, reason_eligible=True):
+    """Hitung kelayakan & estimasi manfaat JKP sesuai PP No. 6 Tahun 2025."""
+    eligible = (
+        bool(jkp_active)
+        and bool(reason_eligible)
+        and bool(is_wni)
+        and (age_years < BPJS_JKP_MAX_ENTRY_AGE)
+        and (contrib_months_24m >= BPJS_JKP_MIN_CONTRIB_MONTHS)
+    )
+    wage_cap = min(max(upah_dasar or 0.0, 0.0), BPJS_JKP_MAX_WAGE)
+    monthly = round(wage_cap * BPJS_JKP_BENEFIT_RATE) if eligible else 0.0
+    return {
+        'eligible': eligible,
+        'monthly_benefit': monthly,
+        'max_months': BPJS_JKP_MAX_MONTHS if eligible else 0,
+        'total_max_benefit': monthly * BPJS_JKP_MAX_MONTHS,
+    }
 
 
 def _normalize_bpjs_rate(val, fallback):
@@ -122,14 +161,17 @@ class HrBpjs(models.Model):
         except (TypeError, ValueError):
             kes_max_wage = BPJS_KES_MAX_WAGE
 
-        # JHT
-        jht_emp  = upah_dasar * jht_emp_rate
-        jht_comp = upah_dasar * jht_comp_rate
+        company = payslip.company_id or emp.company_id or self.env.company
+        bpjs_flags = company._get_effective_bpjs_flags() if hasattr(company, '_get_effective_bpjs_flags') else {'jht': True, 'jp': True}
 
-        # JP — upah dibatasi jp_max_wage
-        upah_jp = min(upah_dasar, jp_max_wage)
-        jp_emp   = upah_jp * jp_emp_rate
-        jp_comp  = upah_jp * jp_comp_rate
+        # JHT (wajib untuk Kecil/Menengah/Besar; opsional untuk Mikro)
+        jht_emp  = upah_dasar * jht_emp_rate if bpjs_flags['jht'] else 0.0
+        jht_comp = upah_dasar * jht_comp_rate if bpjs_flags['jht'] else 0.0
+
+        # JP — upah dibatasi jp_max_wage (wajib Menengah/Besar; opsional Mikro/Kecil)
+        upah_jp = min(upah_dasar, jp_max_wage) if bpjs_flags['jp'] else 0.0
+        jp_emp   = upah_jp * jp_emp_rate if bpjs_flags['jp'] else 0.0
+        jp_comp  = upah_jp * jp_comp_rate if bpjs_flags['jp'] else 0.0
 
         # JKK — rate sesuai kelompok risiko karyawan
         jkk_comp = upah_dasar * jkk_rate

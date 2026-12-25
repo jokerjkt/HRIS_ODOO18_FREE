@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
+from datetime import date
+from dateutil.relativedelta import relativedelta
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
+from .hr_bpjs import get_bpjs_jp_pension_age
 
 
 PTKP_VALUES = {
@@ -105,15 +108,47 @@ class HrEmployee(models.Model):
         default='1',
     )
 
-    # ── Tanggal Bergabung (untuk THR) ────────────────────────────────────────
+    # ── Tanggal Bergabung (untuk THR & Masa Kerja) ───────────────────────────
     join_date = fields.Date(
         string='Tanggal Bergabung',
-        help='Digunakan untuk menghitung masa kerja dan THR proporsional',
+        help='Digunakan untuk menghitung masa kerja, THR proporsional, & pesangon PHK/Pensiun',
+    )
+    termination_date = fields.Date(
+        string='Tanggal Berakhir Kerja / PHK',
+        help='Tanggal efektif PHK, pensiun, atau berakhirnya PKWT',
     )
     tenure_months = fields.Integer(
         string='Masa Kerja (Bulan)',
         compute='_compute_tenure_months',
         store=False,
+    )
+    is_wni = fields.Boolean(
+        string='Warga Negara Indonesia (WNI)',
+        default=True,
+        help='WNI memenuhi syarat kompensasi PKWT (Pasal 15 PP 35/2021) dan JKP (PP 37/2021). '
+             'TKA dikecualikan dari uang kompensasi PKWT.',
+    )
+    bpjs_tk_months_24m = fields.Integer(
+        string='Masa Iur BPJS TK (24 Bln Terakhir)',
+        default=0,
+        help='Jumlah bulan iur aktif BPJS TK dalam 24 bulan terakhir (syarat klaim JKP minimal 12 bulan).',
+    )
+    dplk_employer_balance = fields.Float(
+        string='Manfaat Program Pensiun / DPLK Pemberi Kerja (Rp)',
+        help='Porsi manfaat pensiun dari iuran pemberi kerja untuk offset pesangon/pensiun sesuai Pasal 58 PP 35/2021.',
+    )
+    jp_pension_age = fields.Integer(
+        string='Usia Pensiun BPJS JP (PP 45/2015)',
+        compute='_compute_retirement_info',
+    )
+    company_retirement_date = fields.Date(
+        string='Perkiraan Tanggal Pensiun Perusahaan',
+        compute='_compute_retirement_info',
+    )
+    termination_ids = fields.One2many(
+        'hr.termination',
+        'employee_id',
+        string='Riwayat PHK / Pensiun / PKWT',
     )
 
     # ── Tipe Karyawan ────────────────────────────────────────────────────────
@@ -171,15 +206,28 @@ class HrEmployee(models.Model):
             else:
                 emp.bpjs_tk_jkk_rate = 0.0024
 
-    @api.depends('join_date')
+    @api.depends('join_date', 'termination_date')
     def _compute_tenure_months(self):
         today = fields.Date.today()
         for emp in self:
             if emp.join_date:
-                delta = (today.year - emp.join_date.year) * 12 + (today.month - emp.join_date.month)
+                end_dt = emp.termination_date or today
+                delta = (end_dt.year - emp.join_date.year) * 12 + (end_dt.month - emp.join_date.month)
                 emp.tenure_months = max(delta, 0)
             else:
                 emp.tenure_months = 0
+
+    @api.depends('birthday', 'company_id.nusahr_retirement_age')
+    def _compute_retirement_info(self):
+        today = date.today()
+        default_jp_age = get_bpjs_jp_pension_age(today)
+        for emp in self:
+            emp.jp_pension_age = default_jp_age
+            ret_age = (emp.company_id.nusahr_retirement_age if emp.company_id else 59) or 59
+            emp.company_retirement_date = (
+                emp.birthday + relativedelta(years=ret_age)
+                if emp.birthday else False
+            )
 
     # ────────────────────────────────────────────────────────────────────────
     # Constraints
