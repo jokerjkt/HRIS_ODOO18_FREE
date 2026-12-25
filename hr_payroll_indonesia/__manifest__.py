@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'NusaHR Free — Indonesian HR & Payroll (PPh 21 & BPJS)',
-    'version': '19.0.1.0.0',
+    'version': '19.0.2.0.0',
     'category': 'Human Resources/Payroll',
-    'summary': 'NusaHR Free Edition (Evaluasi 5 Hari): PPh 21 TER PP 58/2023, BPJS 2026, Slip Gaji, Auto-Jurnal GL Odoo Accounting, Dashboard Internal, Absensi Mobile & Kiosk',
+    'summary': 'NusaHR Free Odoo 19 (Evaluasi 5 Hari): PPh 21 TER PP 58/2023, BPJS 2026, PHK/Pensiun/PKWT (PP 35/2021 & MK 168/2023), Auto-Jurnal GL, Dashboard & Mobile/Kiosk',
     'description': """
-NusaHR Free — Modul HR & Payroll Indonesia untuk Odoo 18 (Edisi Gratis / Evaluasi 5 Hari)
+NusaHR Free — Modul HR & Payroll Indonesia untuk Odoo 19 (Edisi Gratis / Evaluasi 5 Hari)
 =========================================================================================
 
 Fitur yang tersedia di NusaHR Free (evaluasi 5 hari):
@@ -13,8 +13,9 @@ Fitur yang tersedia di NusaHR Free (evaluasi 5 hari):
 - Inklusi premi JKK, JKM, dan BPJS Kesehatan perusahaan ke bruto pajak sesuai regulasi terbaru
 - BPJS Ketenagakerjaan (JKK, JKM, JHT, JP batas upah 2026 Rp 11.086.300) & BPJS Kesehatan (cap Rp 12.000.000)
 - Slip Gaji Indonesia, Daftar Pembayaran Gaji, & Bukti Potong 1721-A1/A2 PDF
-- Auto-Jurnal Akuntansi GL langsung ke Odoo Accounting / Invoicing (account.move) saat konfirmasi slip gaji
-- Dashboard Internal NusaHR (Control Center, Dashboard HR, Dashboard Personal) & Panduan 14 Bagian
+- PHK, Pensiun & Kompensasi PKWT (PP 35/2021, Putusan MK 168/2023, PPh 21 Final PP 68/2009, BPJS JP/JKP/JKN, Skala Mikro–Besar + Override Manual)
+- Auto-Jurnal Akuntansi GL langsung ke Odoo Accounting / Invoicing (account.move) saat konfirmasi slip gaji & pesangon
+- Dashboard Internal NusaHR (Control Center, Dashboard HR, Dashboard Personal) & Panduan 15 Bagian
 - Tampilan modern Absensi Mobile (PWA Selfie + GPS) & NusaHR Attendance Kiosk (during trial / PRO)
 
 Membutuhkan NusaHR PRO (modul berbayar terpisah: hr_payroll_indonesia_pro):
@@ -58,6 +59,7 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
         'data/hr_sequence_data.xml',
         'data/hr_shift_type_data.xml',
         # Views (order matters: define actions before they are referenced)
+        'views/res_company_views.xml',
         'views/hr_employee_views.xml',
         'views/hr_department_views.xml',
         'views/hr_contract_views.xml',
@@ -66,6 +68,7 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
         'views/hr_overtime_views.xml',
         'views/hr_thr_views.xml',
         'views/hr_bpjs_rate_views.xml',
+        'views/hr_termination_views.xml',
         # Shift Scheduling views
         'views/hr_shift_type_views.xml',
         'views/hr_shift_rotation_views.xml',
@@ -82,6 +85,7 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
         'report/hr_bukti_potong_report.xml',
         'report/hr_bpjs_report.xml',
         'report/hr_bank_payment_report.xml',
+        'report/hr_termination_report.xml',
         # Wizards
         'wizard/hr_thr_wizard_views.xml',
         'wizard/hr_payslip_generate_views.xml',

@@ -6,3 +6,4 @@ from . import test_payslip
 from . import test_csv_parser
 from . import test_employee
 from . import test_attendance
+from . import test_termination

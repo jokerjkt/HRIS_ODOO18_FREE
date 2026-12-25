@@ -15,6 +15,7 @@ class HelpGuide extends Component {
             { id: "payroll", title: "Payroll & PPh 21 TER", icon: "fa-money" },
             { id: "lembur", title: "Lembur (Overtime)", icon: "fa-clock-o" },
             { id: "thr", title: "THR", icon: "fa-gift" },
+            { id: "phk", title: "PHK, Pensiun & PKWT", icon: "fa-balance-scale" },
             { id: "pinjaman", title: "Pinjaman Karyawan", icon: "fa-credit-card" },
             { id: "shift", title: "Shift Scheduling", icon: "fa-calendar" },
             { id: "absensi", title: "Absensi Device", icon: "fa-qrcode" },
@@ -87,6 +88,19 @@ class HelpGuide extends Component {
                     "Isi Tahun Pajak, Jenis Hari Raya, dan Tanggal Pembayaran THR (minimal H-7 hari raya).",
                     "Klik \"Generate THR\" → tinjau daftar THR di THR → Daftar THR → Konfirmasi.",
                     "Sertakan nilai THR pada slip gaji (atau generate slip THR) agar pemotongan PPh 21 TER bulan tersebut terhitung otomatis.",
+                ],
+            },
+            phk: {
+                title: "PHK, Pensiun & Kompensasi PKWT",
+                regulasi: "PP 35/2021 • Putusan MK 168/2023 • PP 68/2009 • PP 45/2015 • PP 6/2025",
+                note: "Mendukung skala Usaha Mikro/Kecil (mode kesepakatan Pasal 59 & 16(6)) serta Usaha Menengah/Besar (batas minimum PP 35/2021 jo. Putusan MK 168/2023), offset DPLK Pasal 58, checklist BPJS JP (59 th) / JKP (60% upah) / JKN 6 bln, dan PPh 21 Final Sekaligus.",
+                steps: [
+                    "Atur Skala Usaha (Mikro/Kecil/Menengah/Besar), UMK minimum, dan usia pensiun perusahaan di Settings → Companies → tab NusaHR (Skala & BPJS).",
+                    "Buka Employees → PHK & Pensiun → Semua PHK, Pensiun & PKWT → klik \"New\".",
+                    "Pilih Karyawan dan Kategori Penyelesaian (PHK PKWTT / Pensiun Pasal 56 / Kompensasi PKWT Pasal 15-16) serta Alasan PHK.",
+                    "Periksa masa kerja, upah acuan (Pokok + Tunjangan Tetap / lantai UMK), sisa cuti & biaya pulang (UPH), serta offset DPLK pemberi kerja (Pasal 58) — atau isi Override Manual untuk kesepakatan.",
+                    "Cek tab Pajak PPh 21 Final & Pinjaman serta tab Sinkronisasi BPJS (JP 59 th, JKP 60%, JHT 1 bln, BPJS Kes 6 bln).",
+                    "Klik \"Konfirmasi & Posting GL\" untuk membentuk jurnal akuntansi otomatis, lalu \"Tandai Dibayar & Tutup Kontrak\" saat transfer dilakukan.",
                 ],
             },
             pinjaman: {
