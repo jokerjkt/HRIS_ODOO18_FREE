@@ -28,7 +28,7 @@ Add-on Terpisah Berbayar Lainnya (tidak dibundel di modul Free):
     'author': 'Susilo Raden',
     'maintainer': 'Susilo Raden',
     'support': 'susilojkt@gmail.com',
-    'website': 'https://demo.nusahr.id',
+    'website': 'https://nusasolutionsdigital.com',
     'live_test_url': 'https://demo.nusahr.id',
     'price': 0.0,
     'currency': 'USD',
