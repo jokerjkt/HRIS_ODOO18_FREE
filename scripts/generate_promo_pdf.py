@@ -468,7 +468,8 @@ code {{ background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25
         <p style="font-size:13.5px;color:#a7f3d0;margin-top:4px;font-weight:600;">Author &amp; Maintainer: <b>Susilo Raden</b> &bull; Tersedia PDF Bukti Uji UAT (<code>UAT_PROOF_NUSAHR.pdf</code>) &amp; Panduan 15 Topik</p>
       </div>
       <div class="cta-links">
-        <a class="btn-gold" href="mailto:susilojkt@gmail.com">susilojkt@gmail.com</a>
+        <a class="btn-gold" href="https://nusasolutionsdigital.com">nusasolutionsdigital.com</a>
+        <a class="btn-outline" href="mailto:susilojkt@gmail.com">susilojkt@gmail.com</a>
         <a class="btn-outline" href="https://demo.nusahr.id">demo.nusahr.id</a>
       </div>
     </div>
